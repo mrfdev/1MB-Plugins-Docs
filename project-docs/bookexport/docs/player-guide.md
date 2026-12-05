@@ -16,7 +16,8 @@ plugin provides and see the commands available to them.
 2. Hold the book in your **main hand**.
 3. Use `/bookexport stage [title]` to create a draft. A book and quill needs an
    explicit title; a signed written book can use its signed title.
-4. Tell the reviewing staff member which draft was created.
+4. Send the reviewing staff member the filename from your staging confirmation.
+   You can also copy the manifest ID from the confirmation to identify the draft.
 5. Wait for staff to review and publish it. Staging by itself does not make the
    text live.
 6. After publication and a CMI refresh, the text can be opened through the CMI
@@ -56,12 +57,13 @@ configuration.
 | Command | What it does |
 | --- | --- |
 | `/bookexport info` | Shows the introduction, version/build, compatibility, starting commands, and canonical documentation link. |
+| `/bookexport version` | Exact alias for `/bookexport info`. |
 | `/bookexport help` | Shows the commands available to you. |
 | `/bookexport stage [title]` | Always stages the held book for review. A book and quill requires a title. |
 | `/bookexport export [title]` | Uses the server's configured workflow; this normally stages on a current installation. |
 | `/bookexport` | Uses a signed book's title and follows the configured workflow. |
 | `/bookexport list staged [page]` | Lists staged drafts when you have staff listing access. |
-| `/bookexport debug preview [title]` | Shows a no-write preview when you have diagnostic access. |
+| `/bookexport debug preview [title]` | Shows the proposed filename and size with diagnostic access. Using a title also requires custom-title access. |
 
 `/bexport` is an alias for `/bookexport`. Review, approval, publication, history,
 configuration, and other diagnostic commands are staff tools. See the
@@ -127,6 +129,9 @@ plugin configuration. Those values are documented in the
   interactive component behavior.
 - Staff may request changes instead of publishing a draft. Revise the source book
   or follow the reviewer's instructions before staging a replacement.
+- If staff report that a named draft has an interrupted publication under recovery
+  review, do not restage or retry it. BookExport preserves the uncertain transaction
+  for administrators to reconcile without exposing the book text.
 
 ## Related Features
 
