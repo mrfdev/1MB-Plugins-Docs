@@ -181,3 +181,20 @@ test('RecordingMode publishes TPAuto as an optional module under its existing pl
   assert.ok(staffGuide.includes('modules.tpauto.enabled'));
   assert.ok(staffGuide.includes('/docs/plugins/tpauto.md'));
 });
+
+test('Wiki Assistant commands belong in the player index; CMIProbe stays in its testing guide', async () => {
+  const commands = await readFile(path.join(generatedPlugins, '..', 'commands.mdx'), 'utf8');
+  const wikiGuide = await readFile(path.join(generatedPlugins, 'wiki.mdx'), 'utf8');
+  const testerGuide = await readFile(path.join(generatedPlugins, 'cmiprobe.mdx'), 'utf8');
+
+  for (const page of [commands, wikiGuide]) {
+    assert.ok(page.includes('<code>/wiki how do I breed frogs</code>'));
+    assert.ok(page.includes('<code>/wiki choose 1</code>'));
+    assert.ok(!page.includes('<code>/wikiadmin'));
+  }
+  assert.ok(!wikiGuide.includes('/wiki example'));
+  assert.ok(!wikiGuide.includes('No player-facing commands are listed'));
+  assert.ok(!commands.includes('<code>/cmiprobe'));
+  assert.ok(testerGuide.includes('/cmiprobe'));
+  assert.ok(testerGuide.includes('authorized testers'));
+});
