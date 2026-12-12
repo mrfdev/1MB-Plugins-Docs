@@ -17,9 +17,8 @@ This feature does not require a general player command. It appears automatically
 
 ## Getting started
 
-1. Use a client version listed as supported by 1MoreBlock.
-2. Connect to the normal Java server address.
-3. For problems, report the exact client version, loader/modpack, and disconnect text.
+1. Follow [Join 1MoreBlock](/player-guides/getting-started/#join-1moreblock) for the recommended Java version and server address.
+2. For problems, report the exact client version, loader/modpack, and disconnect text.
 
 ## Player notes
 

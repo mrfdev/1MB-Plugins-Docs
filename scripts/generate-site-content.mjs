@@ -2990,8 +2990,16 @@ https://mrfdev.github.io/1MB-Plugins-Docs/
 
 await writeFile(path.join(contentRoot, 'player-guides', 'getting-started.mdx'), `---
 title: Getting Started
-description: What players need to know about the 1MoreBlock plugin docs.
+description: How to join 1MoreBlock and find your first in-game steps.
 ---
+
+## Join 1MoreBlock
+
+Use **Minecraft Java Edition 26.3** to play on 1MoreBlock. In **Multiplayer → Add Server**, enter \`1moreblock.com:25565\` as the server address.
+
+If your launcher starts a newer version, [create a separate 26.3 installation](https://help.minecraft.net/hc/en-us/articles/360034754852-Changing-game-versions-) for joining 1MoreBlock. Don’t use it to open a single-player world you’ve already played in a newer version.
+
+Playing Bedrock Edition? See [Bedrock Access](/player-guides/other-server-features/bedrock-access/).
 
 These docs are here to explain what server features do in normal player language.
 
