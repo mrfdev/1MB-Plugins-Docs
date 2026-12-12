@@ -13,6 +13,37 @@ const publicRepoBlob = 'https://github.com/mrfdev/1MB-Plugins-Docs/blob/main';
 const publicRepoTree = 'https://github.com/mrfdev/1MB-Plugins-Docs/tree/main';
 
 const PLAYER_GUIDE_OVERRIDES = {
+  cmiprobe: {
+    includeInCommandIndex: false,
+  },
+  wiki: {
+    features: [
+      'Ask Minecraft questions and get reviewed answers or links to the Minecraft Wiki.',
+      'Choose a result when more than one topic matches.',
+    ],
+    quickStart: [
+      'Type `/wiki` to see help and examples.',
+      'Try `/wiki how do I breed frogs` to ask a question.',
+      'If several results are shown, choose one with `/wiki choose 1` or the matching number.',
+    ],
+    examples: ['/wiki how do I breed frogs', '/wiki recent'],
+    notes: [
+      'Wait for the in-game cooldown before asking another question.',
+      'Your recent questions are only kept for the current session.',
+    ],
+    commands: ['/wiki', '/wiki help', '/wiki <question or topic>', '/wiki choose <number>', '/wiki recent'],
+    commandDescriptions: {
+      '/wiki': 'Opens Wiki Assistant with examples.',
+      '/wiki help': 'Shows how to ask questions and use choices.',
+      '/wiki <question or topic>': 'Looks up a Minecraft topic or question.',
+      '/wiki choose <number>': 'Selects a numbered result from the choices shown.',
+      '/wiki recent': 'Shows your recent questions for this session.',
+    },
+    commandTableExamples: {
+      '/wiki <question or topic>': '/wiki how do I breed frogs',
+      '/wiki choose <number>': '/wiki choose 1',
+    },
+  },
   hideandsheep: {
     fullSourceGuide: true,
     playerDocument: 'hideandsheep-player-guide.md',
