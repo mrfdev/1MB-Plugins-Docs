@@ -2712,6 +2712,9 @@ ${documentBody || `${heading} documentation is being prepared.`}
       }
 
       for (const command of commandData.playerCommands) {
+        if (entry.manifest.id === 'bookexport' && command === '/bookexport list staged [page]') {
+          continue;
+        }
         commandIndexRows.push({
           slug: entry.manifest.id,
           plugin: entry.manifest.name,
