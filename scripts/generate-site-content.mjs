@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CATEGORY_DEFINITIONS, loadAdditionalEntries, loadRegistry } from './docs-lib.mjs';
+import { CATEGORY_DEFINITIONS, assertPathRelativeToDocs, loadAdditionalEntries, loadRegistry } from './docs-lib.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cmiProjectRoot = path.join(repoRoot, 'project-docs', 'cmi-api');
@@ -2588,7 +2588,13 @@ async function generateAdditionalGuides(entries) {
     const categoryEntries = grouped.get(category);
     for (const entry of categoryEntries) {
       const source = await readFile(entry.playerGuideFile, 'utf8');
-      const body = stripDocumentPreamble(source);
+      const guide = stripDocumentPreamble(source);
+      const body = entry.kind === 'imported'
+        ? rewriteRelativeDocLinks(guide, entry.manifest.player_guide, (resolved, anchor) => {
+            const file = assertPathRelativeToDocs(resolved, `${entry.manifest.id} player guide link`);
+            return `${publicRepoBlob}/project-docs/${entry.manifest.id}/${file}${anchor}`;
+          })
+        : guide;
       const plugin = { name: entry.manifest.name, category: 'Player Fun', file: `${entry.manifest.id}.md` };
       const commandData = extractCommandData(source);
       if (entry.manifest.id === 'player-shop-gui-plus') {
@@ -2800,13 +2806,20 @@ const sharedGuideRoutes = {
   'community-contribution.md': '/player-guides/next-and-guidance/#see-what-your-progress-unlocks',
 };
 
-function rewriteLibraryLinks(markdown, sourceFile) {
-  return markdown.replace(/(\[[^\]]+\]\()([^\s)]+)(\))/g, (match, before, href, after) => {
+function rewriteRelativeDocLinks(markdown, sourceFile, targetFor) {
+  return markdown.replace(/(\[[^\]]+\]\()([^\s)]+)\)( {2,}(?=\r?\n))?/g, (match, before, href, hardBreak) => {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) return match;
     const [file, fragment] = href.split('#', 2);
     if (!file.endsWith('.md')) return match;
     const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(sourceFile), file));
     const anchor = fragment ? `#${fragment}` : '';
+    // Preserve Markdown hard breaks without trailing whitespace on rewritten links.
+    return `${before}${targetFor(resolved, anchor)})${hardBreak ? '\\' : ''}`;
+  });
+}
+
+function rewriteLibraryLinks(markdown, sourceFile) {
+  return rewriteRelativeDocLinks(markdown, sourceFile, (resolved, anchor) => {
     const plugin = guidePlugins.find((entry) => `plugins/${entry.file}` === resolved);
     const staffGuide = Object.entries(PLAYER_GUIDE_OVERRIDES).find(
       ([, override]) => override.staffDocument && `plugins/${override.staffDocument}` === resolved,
@@ -2814,16 +2827,15 @@ function rewriteLibraryLinks(markdown, sourceFile) {
     const playerGuide = Object.entries(PLAYER_GUIDE_OVERRIDES).find(
       ([, override]) => override.playerDocument && `plugins/${override.playerDocument}` === resolved,
     );
-    const target = staffGuide
+    return staffGuide
       ? `/staff-reference/plugins/${staffGuide[0]}/${anchor}`
-      : sharedGuideRoutes[resolved] && (!fragment || resolved.startsWith('plugins/forage'))
+      : sharedGuideRoutes[resolved] && (!anchor || resolved.startsWith('plugins/forage'))
       ? `${sharedGuideRoutes[resolved]}${anchor}`
       : playerGuide
         ? `/player-guides/plugins/${playerGuide[0]}/${anchor}`
-      : plugin && !fragment
+      : plugin && !anchor
         ? `/player-guides/plugins/${slugFromFile(plugin.file)}/`
         : `${publicRepoBlob}/project-docs/cmi-api/docs/${resolved}${anchor}`;
-    return `${before}${target}${after}`;
   });
 }
 

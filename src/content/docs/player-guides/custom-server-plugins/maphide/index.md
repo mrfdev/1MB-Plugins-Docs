@@ -97,7 +97,7 @@ Some menus, scoreboards, or other server features may use MapHide placeholders w
 
 Technical documentation starts in the project README:
 
-[README.md](../README.md)
+[README.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/maphide/README.md)
 
 ## Reference Links
 

@@ -142,6 +142,8 @@ Only reviewed commands belong here.
 
 Open and review configured server lootboxes.
 
+See the [overview](../README.md), [reference](commands.md#lootboxes-commands), and [website](https://example.org/help.md).
+
 ## Commands
 
 | Command | What it does | Example |
@@ -231,10 +233,15 @@ Train the mcMMO skills that are enabled on 1MoreBlock.
     await readFile(path.join(repoRoot, 'project-docs', 'lootbox', 'README.md'), 'utf8'),
     '# Public Lootbox Technical Documentation\n',
   );
-  assert.match(
-    await readFile(path.join(repoRoot, 'src', 'content', 'docs', 'player-guides', 'custom-server-plugins', 'lootbox', 'index.md'), 'utf8'),
-    /Lootboxes Guide/,
+  const playerGuide = await readFile(
+    path.join(repoRoot, 'src', 'content', 'docs', 'player-guides', 'custom-server-plugins', 'lootbox', 'index.md'),
+    'utf8',
   );
+  assert.match(playerGuide, /Lootboxes Guide/);
+  const publicSource = 'https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/lootbox';
+  assert.ok(playerGuide.includes(`[overview](${publicSource}/README.md)`));
+  assert.ok(playerGuide.includes(`[reference](${publicSource}/docs/commands.md#lootboxes-commands)`));
+  assert.ok(playerGuide.includes('[website](https://example.org/help.md)'));
   assert.match(
     await readFile(path.join(repoRoot, 'src', 'content', 'docs', 'player-guides', 'other-server-features', 'mcmmo', 'index.md'), 'utf8'),
     /Official plugin documentation/,

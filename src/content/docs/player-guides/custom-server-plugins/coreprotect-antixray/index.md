@@ -5,7 +5,7 @@ description: "Review CoreProtect ore-break patterns, compare players, and invest
 
 `1MB-AntiXRay` is a staff-facing lookup tool for reviewing suspicious mining activity with data from CoreProtect. Most regular players will never need it, but moderators and admins can use it to inspect ore-breaking patterns, compare two players, and reopen cached reports without rerunning the same query.
 
-Technical overview: [README.md](../README.md)  
+Technical overview: [README.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/README.md)\
 Canonical docs page: <https://docs.1moreblock.com/custom-server-plugins/coreprotect-antixray/>
 
 ## Introduction
@@ -100,8 +100,8 @@ This plugin does not register its own PlaceholderAPI placeholders.
 ## Related Features
 
 - Required dependency: CoreProtect
-- Friendly technical reference: [commands.md](commands.md), [permissions.md](permissions.md), [configuration.md](configuration.md), [installation.md](installation.md), [integrations.md](integrations.md), [troubleshooting.md](troubleshooting.md)
-- Technical overview: [README.md](../README.md)
+- Friendly technical reference: [commands.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/docs/commands.md), [permissions.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/docs/permissions.md), [configuration.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/docs/configuration.md), [installation.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/docs/installation.md), [integrations.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/docs/integrations.md), [troubleshooting.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/docs/troubleshooting.md)
+- Technical overview: [README.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/coreprotect-antixray/README.md)
 
 ## Reference Links
 

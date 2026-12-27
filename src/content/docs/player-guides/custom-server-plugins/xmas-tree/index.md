@@ -90,7 +90,7 @@ XMas Tree can be shown in CMI holograms, scoreboards, PlaceholderAPI-aware menus
 
 ## Technical Documentation
 
-Technical reference: [README](../README.md)
+Technical reference: [README](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/xmas-tree/README.md)
 
 Canonical public docs: [docs.1moreblock.com/custom-server-plugins/xmas-tree/](https://docs.1moreblock.com/custom-server-plugins/xmas-tree/)
 

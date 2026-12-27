@@ -84,10 +84,10 @@ The alert uses mcMMO PlaceholderAPI values behind the scenes, including the tota
 
 Maintainers can review the project documentation in the source repository:
 
-- [Configuration](configuration.md)
-- [Installation](installation.md)
-- [Integrations](integrations.md)
-- [Troubleshooting](troubleshooting.md)
+- [Configuration](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/mcmmo-discord-alerts/docs/configuration.md)
+- [Installation](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/mcmmo-discord-alerts/docs/installation.md)
+- [Integrations](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/mcmmo-discord-alerts/docs/integrations.md)
+- [Troubleshooting](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/mcmmo-discord-alerts/docs/troubleshooting.md)
 
 ## Reference Links
 

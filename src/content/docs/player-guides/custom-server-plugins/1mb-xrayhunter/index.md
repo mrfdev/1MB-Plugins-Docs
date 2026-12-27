@@ -116,13 +116,13 @@ It does enforce a few safety limits:
 
 ## Technical Documentation
 
-- Technical overview: [README.md](../README.md)
-- Commands: [commands.md](commands.md)
-- Permissions: [permissions.md](permissions.md)
-- Configuration: [configuration.md](configuration.md)
-- Installation: [installation.md](installation.md)
-- Integrations: [integrations.md](integrations.md)
-- Troubleshooting: [troubleshooting.md](troubleshooting.md)
+- Technical overview: [README.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/1mb-xrayhunter/README.md)
+- Commands: [commands.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/1mb-xrayhunter/docs/commands.md)
+- Permissions: [permissions.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/1mb-xrayhunter/docs/permissions.md)
+- Configuration: [configuration.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/1mb-xrayhunter/docs/configuration.md)
+- Installation: [installation.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/1mb-xrayhunter/docs/installation.md)
+- Integrations: [integrations.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/1mb-xrayhunter/docs/integrations.md)
+- Troubleshooting: [troubleshooting.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/1mb-xrayhunter/docs/troubleshooting.md)
 - Canonical docs URL: <https://docs.1moreblock.com/custom-server-plugins/1mb-xrayhunter/>
 
 ## Reference Links

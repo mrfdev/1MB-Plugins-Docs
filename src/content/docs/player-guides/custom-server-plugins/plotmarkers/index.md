@@ -65,7 +65,7 @@ PlotMarkers does not provide PlaceholderAPI placeholders.
 
 ## Technical Documentation
 
-Technical documentation is available in the [project README](../README.md).
+Technical documentation is available in the [project README](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/plotmarkers/README.md).
 
 ## Reference Links
 

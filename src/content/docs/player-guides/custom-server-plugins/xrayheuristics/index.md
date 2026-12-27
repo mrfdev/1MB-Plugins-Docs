@@ -74,8 +74,8 @@ The plugin does not expose verified PlaceholderAPI identifiers for players to us
 ## Technical Documentation
 
 - Canonical page: [docs.1moreblock.com/custom-server-plugins/xrayheuristics](https://docs.1moreblock.com/custom-server-plugins/xrayheuristics/)
-- Project technical overview: [../README.md](../README.md)
-- Command reference: [commands.md](commands.md)
+- Project technical overview: [../README.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/xrayheuristics/README.md)
+- Command reference: [commands.md](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/xrayheuristics/docs/commands.md)
 
 ## Reference Links
 
