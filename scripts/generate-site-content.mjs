@@ -3077,9 +3077,9 @@ description: How to join 1MoreBlock and find your first in-game steps.
 
 ## Join 1MoreBlock
 
-Use **Minecraft Java Edition 26.3** to play on 1MoreBlock. In **Multiplayer → Add Server**, enter \`1moreblock.com:25565\` as the server address.
+Use **Minecraft Java Edition 26.4.1** to play on 1MoreBlock. In **Multiplayer → Add Server**, enter \`1moreblock.com:25565\` as the server address.
 
-If your launcher starts a newer version, [create a separate 26.3 installation](https://help.minecraft.net/hc/en-us/articles/360034754852-Changing-game-versions-) for joining 1MoreBlock. Don’t use it to open a single-player world you’ve already played in a newer version.
+If your launcher starts a newer version, [create a separate 26.4.1 installation](https://help.minecraft.net/hc/en-us/articles/360034754852-Changing-game-versions-) for joining 1MoreBlock. Don’t use it to open a single-player world you’ve already played in a newer version.
 
 Playing Bedrock Edition? See [Bedrock Access](/player-guides/other-server-features/bedrock-access/).
 
