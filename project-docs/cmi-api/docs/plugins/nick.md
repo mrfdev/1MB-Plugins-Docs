@@ -44,18 +44,6 @@ Use `/nick clear` to return to your real username. `/nick undo` restores the pre
 
 History keeps a limited rolling list of previous choices. Favorites save selected choices in your available slots. Clearing your active nickname does not erase either collection.
 
-## Legacy Nickname Migration
-
-When Nick first sees a player, it asks CMI for the player's existing CMI nickname and stores a one-time legacy snapshot in shared playerdata. This lets long-time players see what they had before the safer Nick rules took over.
-
-Legacy restores are limited by `legacy.restore-uses`, defaulting to one restore. A player can restore the captured legacy nickname while uses remain, even if that old nickname would fail the new related-name or style rules. After the restore count reaches zero, the legacy entry remains visible but view-only.
-
-Legacy nicknames are intentionally not full participants in the new perk system. They cannot be shared to chat or Discord, cannot be saved as permanent favorites, cannot be rated, and are excluded from `/nick top`. Any new `/nick set`, style, tool, favorite, or preset use moves the player back into the new controlled Nick workflow.
-
-Admins with `onembcmi.nick.admin` see gray `id: ...` lines at the bottom of GUI item lore for preset ids, page ids, tool ids, favorites, history entries, and legacy actions. This makes it easier to match GUI choices to YAML config keys.
-
-Admins can also use `/nick admin review` as a pending review queue. Blocked, duplicate-looking, and unrelated nickname catches can be stored in `stats.yml` with a stable entry id. In-game it opens a GUI of pending entries; console receives a paged text list. `/nick admin review logs` still shows recent Nick log lines, and `/nick admin review resolve <entry-id> <note>` or `dismiss <entry-id> <note>` closes pending review entries without changing player data.
-
 ## Commands
 
 ```text
@@ -152,108 +140,6 @@ onembcmi.nick.style.milestone.pyrofarming_100
 onembcmi.nick.style.milestone.all_skills_1000
 ```
 
-## Config Files
-
-Nick writes commented files under:
-
-```text
-plugins/1MB-CMIAPI/Nick/config.yml
-plugins/1MB-CMIAPI/Nick/rules.yml
-plugins/1MB-CMIAPI/Nick/presets/global.yml
-plugins/1MB-CMIAPI/Nick/presets/gradients.yml
-plugins/1MB-CMIAPI/Nick/presets/unique.yml
-plugins/1MB-CMIAPI/Nick/presets/groups.yml
-plugins/1MB-CMIAPI/Nick/presets/economy.yml
-plugins/1MB-CMIAPI/Nick/presets/milestones.yml
-plugins/1MB-CMIAPI/Nick/presets/moods.yml
-plugins/1MB-CMIAPI/Nick/stats.yml
-plugins/1MB-CMIAPI/Nick/logs/nick.log
-```
-
-`config.yml` controls cooldowns, GUI filler material, CMI command templates, sharing, celebration effects, economy behavior, top-list reward hardening, Style Lab behavior, pending review queue behavior, temporary lock limits, Discord staff alerts, unlock receipts, locked-style showcase visibility, Nick Museum tracking, milestone progress display, and command allow-lists.
-
-Each cleanup/randomizer tool can be individually enabled or disabled in `config.yml`. Disabled tools are hidden from the Tools GUI, removed from tab completion, and blocked if someone tries to run them manually:
-
-```yaml
-tools:
-  stripnumbers:
-    enabled: true
-  lowercase:
-    enabled: true
-  uppercase:
-    enabled: false
-  capitalize:
-    enabled: true
-  initials:
-    enabled: true
-  random:
-    enabled: true
-```
-
-`rules.yml` controls nickname relatedness, duplicate-name checks, blocked staff/server terms, filter patterns, and staff alerts.
-
-The `presets/` files define solid colors, gradients, seasonal styles, group styles, economy unlocks, milestones, and mood colors. Each preset can be enabled, disabled, permission-locked, date-locked, month-locked, bold/italic decorated, or given a money/EXP unlock cost.
-
-Milestone presets are permission-based by design. Jobs, mcMMO, PyroFishing, PyroMining, PyroFarming, BirthdayLanterns, Upgrade, or any other reward system can grant the configured style permission when the player reaches the milestone. Nick can also display configured PlaceholderAPI progress rows with `/nick milestones`, the player head in the GUI, and milestone preset lore; this display is read-only and does not grant permissions by itself.
-
-Important legacy paths:
-
-```yaml
-legacy:
-  enabled: true
-  capture-on-join: true
-  restore-uses: 1
-  reset-if-disabled: true
-```
-
-`legacy.enabled: false` stops legacy restores. When `legacy.reset-if-disabled` is also true, Nick checks joining players and players opening `/nick`; if their current CMI nickname still matches the stored legacy nickname, Nick clears the CMI nickname, sets their legacy restore count to `0`, and sends the configured `commands.legacy-disabled-mail` CMI mail. New Nick-generated names are not touched.
-
-## Data
-
-Per-player Nick data is stored in the shared 1MB-CMIAPI playerdata file under the `nick` section. It tracks:
-
-- current plain nickname, style id, and generated CMI formatted nickname
-- captured legacy CMI nickname, restore count, capture time, and whether the current nickname is legacy
-- last name/style/tool/share/rating timestamps
-- unlocked paid styles
-- timestamped rating history for top reward checks
-- monthly top reward claims
-- temporary admin lock state
-- used styles for Nick Museum collection display
-- opt-in global announcement state
-- sanitized bio
-- rolling nickname history
-- permanent favorite slots
-- anonymous rating map keyed by voter UUID
-
-The separate `stats.yml` stores style use counts for trending/debug output and the pending admin review queue. `logs/nick.log` records successful changes, failed changes, filter catches, staff-impersonation attempts, ratings, clears, admin resets, admin locks, unlock receipts, review resolutions, and top reward claims. `/nick admin review logs` reads this log for paged log review.
-
-## Safety Notes
-
-Nick never uses RCON. It only dispatches reviewed direct console commands and blocks command templates containing command chains, pipes, semicolons, tellraw, execute/function, op/deop, reload/stop, or unsafe angle brackets. Trusted CMI hex tokens generated by Nick are allowed through so gradient nicknames still apply.
-
-Paid style unlocks and monthly top rewards use durable idempotent receipts. Money/EXP and the pre-purchase profile are preserved before a style permission command runs; rejected delivery restores the charge when it is safe to do so, while ambiguous delivery stays unresolved in `/nick debug transactions`.
-
-Player input is sanitized before storage and before display. Bio text preserves `<3`, but removes formatting and unsafe command-looking text.
-
-Duplicate-name checks compare against known Bukkit offline player names so players cannot impersonate another player with a close real-name nickname. The check is intentionally conservative and can be reviewed with `/nick admin inspect <player>`.
-
-## CMI, CMILib, And Hooks
-
-CMI and CMILib are required. Nick delegates final nickname changes through configurable CMI console commands:
-
-```text
-cmi nick {nick} {player} -s
-cmi nick off {player} -s
-cmi broadcast {player} picked a new nickname: {preview}
-cmi mail send {player} Your old legacy nickname is no longer supported by the current /nick system. We cleared it so everyone uses the safer Nick picker. Use /nick to choose a new nickname.
-cmi realname {player}
-```
-
-Vault is optional for money-cost style unlocks. PlaceholderAPI receives the Nick placeholders through the shared library. DiscordSRV can be used by configuring `share.discord-command` or the optional staff alert command. The default Discord alert channel id is `1186634863827234836`, but the command remains configurable because DiscordSRV command syntax may be server-specific. LuckPerms can grant group, event, milestone, and bypass permissions.
-
-The default nickname announcement uses `cmi broadcast`, and Nick adds that prefix to the runtime allow-list when the configured announcement command still uses it. Other custom announcement commands still need a matching entry in `commands.allowed-prefixes`.
-
 ## Placeholders
 
 ```text
@@ -272,11 +158,3 @@ The default nickname announcement uses `cmi broadcast`, and Nick adds that prefi
 %onembcmi_nick.legacy.restores_remaining%
 %onembcmi_nick.current.legacy%
 ```
-
-## Future Notes
-
-Offline legacy nickname migration is shelved for a future pass. The current live-safe flow captures legacy nicknames as players join or open `/nick`; a later offline tool could scan CMI storage in bulk if that becomes worth the risk.
-
-Nameplate support is intentionally deferred. When the nickname flow is stable on live, investigate whether per-player nameplates can be changed without breaking glow, scoreboard, tab list, or CMI nameplate behavior. A future prefix/nameplate pass could add safe tools for staff-managed player prefixes and suffixes, plus player-selectable unlocked prefixes from groups, events, milestones, or seasonal rewards.
-
-Chat bubble tinting is also deferred: a future pass can investigate matching chat bubble color to the player's active Nick style.

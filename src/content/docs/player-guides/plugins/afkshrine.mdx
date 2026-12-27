@@ -252,11 +252,7 @@ Unclaimed points expire after **six calendar months**. `/afkshrine claim` protec
 
 When points expire, the player receives a private message such as: “100 of your oldest unclaimed AFKShrine points expired. Unclaimed points expire after six months. Use /afkshrine claim regularly to keep your points. Remaining pending: 30.” The command in this message is clickable. Offline players receive the message when they return; notification is recorded after the expiry has been saved.
 
-Existing pending balances do not contain reliable per-award dates. They receive one six-month grace period from the server's first rollout of this feature, recorded in `plugins/1MB-CMIAPI/AFKShrine/pending-expiry.yml`. Returning late or restarting the server does not reset this date. Future awards are grouped into daily expiry buckets in each player's `afkshrine.points.pending-expiry` ledger. They expire after the entire six-month anniversary day in the configured timezone, giving up to one extra day of grace and never expiring points early. Saved deadlines remain fixed if the timezone later changes.
-
-`pending-expiry.enabled` defaults to `true`. Turning it off pauses cleanup but retains the original deadlines; reenabling it checks overdue points again. Expiry is checked before claiming, for online players every minute, and in background scans at startup and daily for offline balances. File scans and expiry/notification writes run off the server thread and use the shared player store's atomic per-player update. Normal point earnings, claims, and rollback snapshots include the dated ledger. Expired points never enter the claimed balance or community contribution; existing claimed tokens, completed quests/milestones, lifetime earnings, streaks, and leaderboard totals stay intact.
-
-`/afkshrine admin audit <player>` shows the next deadline, total expired points, unnotified expired points, and last processing time. The ledger retains notification state across restarts. A crash between displaying and acknowledging a notice may repeat that notice, but does not deduct points twice. Malformed or inconsistent point ledgers fail closed, and an initialized expiry policy is never silently recreated or restored from an older backup. Staff should restore its original file and restart the feature if policy recovery is needed. Gameplay acceptance should cover a mixed old/fresh balance, claim at the deadline, offline return, and restart with an undelivered notice before live deployment.
+Older points without a recorded earning date have a one-time grace period. Claim them as soon as possible.
 
 ### Why did my AFK session earn no tokens?
 
@@ -290,4 +286,4 @@ Follow the message for missing tokens, access, inventory space, or AutoSell prot
 
 ## Full Reference
 
-The [full synced AFKShrine reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/afkshrine.md) is available for exact technical details.
+Read the [public AFKShrine reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/afkshrine.md) on GitHub.

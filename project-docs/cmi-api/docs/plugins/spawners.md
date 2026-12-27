@@ -86,8 +86,8 @@ Examples:
 /spawners progress
 /spawners admin gui
 /spawners admin setupcommands
-/spawners admin give mrfloris rabbit 1
-/spawners admin give mrfloris cow 4
+/spawners admin give Alex rabbit 1
+/spawners admin give Alex cow 4
 /spawners admin disable cow
 /spawners admin enable cow
 /spawners admin setprice rabbit 400000
@@ -142,31 +142,6 @@ Paper exposes some unusual spawnable entity ids that should not become player sh
 
 Hostile or risky mobs can be listed under the angry category, which is browsable but disabled by default. Boss or extreme-risk ids such as wither, ender dragon, warden, and giant live in `spawners.restricted.entities` instead. Restricted spawners only appear in game for senders with `onembcmi.spawners.restricted` or the configured restricted permission, and buying remains controlled separately by `spawners.restricted.enabled`.
 
-## CMI Spawner Permissions
-
-Each spawner uses CMI's existing permission model:
-
-```text
-cmi.placespawner.<type>
-cmi.dropspawner.<type>
-```
-
-The shop checks `cmi.placespawner.<type>` before a player can buy that spawner. The setup export includes both place and drop nodes so test groups can match the live server's expected behavior.
-
-Run this after editing tiers:
-
-```text
-/spawners admin setupcommands
-```
-
-It writes:
-
-```text
-plugins/1MB-CMIAPI/Spawners/exports/luckperms-spawners-setup.txt
-```
-
-Review the file, then run the generated LuckPerms commands from console.
-
 ## Event Spawners
 
 The event section is meant for seasonal spawner sales:
@@ -190,122 +165,6 @@ plugins/1MB-CMIAPI/Spawners/stock.yml
 `stock.yml` tracks per-year event totals and per-spawner totals when stock caps are enabled. Use `events.<event>.global-stock-per-year` for a whole seasonal pool and `events.<event>.per-spawner-stock-per-year` for each spawner type in that event. Set either value to `-1` for unlimited stock.
 
 If the plugin is uninstalled, already-created spawner items remain normal Paper spawner items with their stored creature type. Annual purchase limits, stock caps, Discord logs, and shop disable switches require the plugin to be installed.
-
-## Admin GUI
-
-Admins with `onembcmi.spawners.gui` can run:
-
-```text
-/spawners admin gui
-```
-
-They also see an admin-only **Admin Index** button on the normal `/spawners` main GUI, so they can start from the same page players use.
-
-The admin GUI can toggle angry buying, restricted buying, event buying, stock tracking, sell section, pickaxe section, purchase confirmations, friendly tier enabled states, and seasonal event enabled states. It also includes:
-
-- a per-spawner editor for disabling or enabling an id without removing it from a category
-- move buttons for friendly tiers, angry spawners, restricted spawners, and seasonal event groups
-- per-spawner price override controls with small and shift-click steps
-- category price controls for friendly base, angry, restricted, event, buyback, and pickaxe prices
-- paginated tier management that scales when future LuckPerms groups are added
-- stock review for the current event year
-
-Normal player clicks still buy or confirm purchases. Admin shift-clicks on shop entries open the same per-spawner editor.
-
-## Confirmations And Logs
-
-Spawner and pickaxe purchases open a confirmation screen before money is withdrawn. The final purchase handler re-checks permissions, stock, balance, and inventory space after the confirmation click, so stale GUI clicks cannot bypass the current config state.
-
-When enabled, DiscordSRV logs are sent through the configured console command:
-
-```yaml
-discord-log:
-  enabled: true
-  command: discordsrv broadcast
-  channel-id: '#1393795584217059370'
-  log-buys: true
-  log-sells: true
-  log-admin-give: true
-```
-
-The Discord log message is sanitized before dispatch and supports `{action}`, `{actor}`, `{player}`, `{type}`, `{type_id}`, `{amount}`, `{price}`, `{category}`, and `{tier}`.
-
-## Config
-
-Main file:
-
-```text
-plugins/1MB-CMIAPI/Spawners/config.yml
-```
-
-Important paths:
-
-```yaml
-gui:
-  title: Spawners
-  filler-material: GLOBAL
-  info-ctext-command: cmi ctext spawners {player}
-  back-command: menu
-  use-spawn-egg-icons: true
-  available-spawners-glint: true
-shop:
-  require-use-permission: true
-  require-buy-permission: true
-  require-cmi-place-permission: true
-  cmi-place-permission-format: cmi.placespawner.{type}
-  cmi-drop-permission-format: cmi.dropspawner.{type}
-  confirmation:
-    enabled: true
-    spawners: true
-    pickaxe: true
-economy:
-  enabled: true
-  provider: Vault
-  base-friendly-price: 350000.0
-  tier-price-increase: 0.2
-  angry-price: 750000.0
-  restricted-price: 1000000.0
-  event-price: 750000.0
-spawners:
-  disabled-ids: []
-  price-overrides:
-    rabbit: 400000.0
-  blocked-entity-ids:
-  - armor_stand
-  - mannequin
-  auto-discovery:
-    include-uncategorized-friendly: true
-    auto-tier-id: rogue
-    exclude-from-friendly:
-    - zombie
-    - wither
-    - ender_dragon
-    - warden
-  angry:
-    enabled: false
-    browsable: true
-  restricted:
-    enabled: false
-    browsable: true
-    permission: onembcmi.spawners.restricted
-    entities:
-    - wither
-    - ender_dragon
-    - warden
-events:
-  enabled: true
-  purchase-limit-per-year: 1
-  stock:
-    enabled: true
-    show-in-lore: true
-sell:
-  enabled: false
-  price: 150000.0
-pickaxe:
-  enabled: false
-```
-
-All defaults are commented when written. Existing values are preserved on reload, and missing defaults are added safely.
 
 ## Permissions
 
@@ -334,31 +193,3 @@ The actual spawner unlocks are not `onembcmi` permissions. They are CMI permissi
 cmi.placespawner.rabbit
 cmi.dropspawner.rabbit
 ```
-
-## Safety Notes
-
-Spawners uses the shared hardened GUI service: custom holders, cancelled unsafe clicks/drags, delayed close actions, and same-slot click debouncing. Spawner purchases, pickaxe purchases, and buybacks use durable idempotent receipts. Exact delivery or consumed items are escrowed before the Vault withdrawal/deposit, and compensation clears escrow before closing the receipt. Uncertain operations remain visible through `/spawners debug transactions`.
-
-Purchases also have their own short action lock, check inventory space before taking money, refund on inventory failure, and never trust client-side item movement inside the GUI.
-
-Spawn egg icons and the hidden-enchant glint are visual shop indicators only. Purchased items are still generated as real Paper spawner items with PDC identity and a stored spawned entity type.
-
-Command dispatch is limited to fixed configured commands with only the online Paper player name inserted. Command strings containing semicolons, pipes, angle brackets, or newlines are rejected.
-
-The plugin does not use RCON. It writes an audit log for buy, sell, admin-give, and setup-export actions:
-
-```text
-plugins/1MB-CMIAPI/Spawners/logs/spawners.log
-```
-
-DiscordSRV staff logging is optional and command-based. It only dispatches when DiscordSRV is loaded and the configured command root exists.
-
-## CMI, CMILib, LuckPerms, Vault, And Paper API
-
-CMI and CMILib are required because this project loads through the shared 1MB-CMIAPI library environment. CMI remains responsible for spawner place/drop permissions and is expected to be the economy manager behind Vault.
-
-LuckPerms is optional at runtime but used for the player-head primary group display when available. Vault is used for balance checks, withdrawals, and deposits so CMI's economy provider can remain the money backend. DiscordSRV is optional and only used for staff-channel buy/sell/admin-give logs.
-
-Paper APIs used include runtime `EntityType` discovery, `Material.SPAWNER`, `BlockStateMeta`, `CreatureSpawner#setSpawnedType`, Adventure item names/lore, PDC item metadata, and inventory GUI handling through the shared library.
-
-[Documentation index](../README.md)

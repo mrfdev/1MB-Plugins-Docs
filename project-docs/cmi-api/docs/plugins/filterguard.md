@@ -1,7 +1,5 @@
 # FilterGuard
 
-> Since build 561, FilterGuard is the Guard module inside the `1MB-CMIAPI-ContentGuard` jar. Its commands, aliases, permissions, placeholders, prefix, config, translations, alerts, and enforcement behavior remain compatible. See [ContentGuard](contentguard.md) for parent lifecycle and migration controls.
-
 ## Purpose
 
 FilterGuard extends CMI chat-filter style checks to other player-written text surfaces: signs, wall signs, hanging signs, wall hanging signs, books, anvils, item names, entity name tags, and CMI nicknames.
@@ -114,86 +112,3 @@ onembcmi.filterguard.admin.reload
 %onembcmi_filterguard.last.player%
 %onembcmi_filterguard.cache.size%
 ```
-
-## Config
-
-Important config paths:
-
-```text
-enabled
-debug
-config-version
-output.page-size
-recent.max
-rules.max-regex-length
-text.max-length
-alerts.anvil-duplicate-window-millis
-surfaces.signs.enabled
-surfaces.signs.action
-surfaces.wall-signs.enabled
-surfaces.wall-signs.action
-surfaces.hanging-signs.enabled
-surfaces.hanging-signs.action
-surfaces.wall-hanging-signs.enabled
-surfaces.wall-hanging-signs.action
-surfaces.books.enabled
-surfaces.books.action
-surfaces.anvils.enabled
-surfaces.anvils.action
-surfaces.item-names.enabled
-surfaces.item-names.action
-surfaces.entity-names.enabled
-surfaces.entity-names.action
-surfaces.nicknames.enabled
-surfaces.nicknames.action
-```
-
-Actions:
-
-```text
-log
-alert
-cancel
-cancel-and-alert
-```
-
-All four sign variants, books, anvils, item names, entity name tags, and nicknames default to `cancel-and-alert`. Minecraft still closes the sign or book editor before the cancellable event is delivered, but the rejected text is not saved to the sign or book. A rejected name tag remains in the player's hand and the entity keeps its previous name.
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- Observes `CMIPlayerNickNameChangeEvent` for nickname filtering.
-
-CMI:
-
-- Reads `plugins/CMI/Settings/ChatFilter.yml`.
-- Uses CMI ChatFilter deny rules as the rule source.
-- Does not edit CMI config.
-
-CMILib:
-
-- CMILib remains a required runtime dependency through the CMI stack and shared library.
-
-Paper:
-
-- Uses `SignChangeEvent` for signs, wall signs, hanging signs, and wall hanging signs.
-- Uses `PlayerEditBookEvent` for books.
-- Uses `PrepareAnvilEvent` for anvil and item-name rename checks.
-- Uses Paper command, filesystem, YAML, and Adventure MiniMessage APIs.
-
-## Data
-
-FilterGuard keeps recent detections in memory for the current runtime. It does not write playerdata in version 1.
-
-## Safety
-
-Start with `alert` actions while testing. Move to `cancel` or `cancel-and-alert` only after staff have verified that the CMI ChatFilter rules behave correctly on the target text surfaces.
-
-FilterGuard limits text length and regex length before evaluating loaded rules.
-
-## Shared Library Usage
-
-FilterGuard uses `1MB-CMIAPI-LIB` for feature registration, strict permission checks, config defaults, translation defaults, MiniMessage output styling, PlaceholderAPI routing, tab filtering, paginated list rendering, shared cache paths, and debug metadata.
-
-[Plugin index](README.md)

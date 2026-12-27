@@ -319,10 +319,10 @@ Nick placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_nick.current.plain%
-papi parse mrfloris %onembcmi_nick.current.style%
-papi parse mrfloris %onembcmi_nick.rating.average%
-papi parse mrfloris %onembcmi_nick.legacy.available%
+papi parse Alex %onembcmi_nick.current.plain%
+papi parse Alex %onembcmi_nick.current.style%
+papi parse Alex %onembcmi_nick.rating.average%
+papi parse Alex %onembcmi_nick.legacy.available%
 ```
 
 EmoteMenu placeholders:
@@ -352,11 +352,11 @@ EmoteMenu placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_emotemenu.emotes.count%
-papi parse mrfloris %onembcmi_emotemenu.aliases.imported.count%
-papi parse mrfloris %onembcmi_emotemenu.aliases.enabled.count%
-papi parse mrfloris %onembcmi_emotemenu.last.emote%
-papi parse mrfloris %onembcmi_emotemenu.actions.count%
+papi parse Alex %onembcmi_emotemenu.emotes.count%
+papi parse Alex %onembcmi_emotemenu.aliases.imported.count%
+papi parse Alex %onembcmi_emotemenu.aliases.enabled.count%
+papi parse Alex %onembcmi_emotemenu.last.emote%
+papi parse Alex %onembcmi_emotemenu.actions.count%
 ```
 
 PvPToggle placeholders:
@@ -393,9 +393,9 @@ Legacy PvPToggle compatibility placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_pvptoggle.pvp.enabled%
-papi parse mrfloris %onembcmi_pvptoggle.cooldown.remaining%
-papi parse mrfloris %PvPToggle_pvp_enabled%
+papi parse Alex %onembcmi_pvptoggle.pvp.enabled%
+papi parse Alex %onembcmi_pvptoggle.cooldown.remaining%
+papi parse Alex %PvPToggle_pvp_enabled%
 ```
 
 Boosters placeholders:
@@ -441,9 +441,9 @@ Legacy Boosters compatibility placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_boosters.mcmmo.active%
-papi parse mrfloris %onembcmi_boosters.jobs.timeleft%
-papi parse mrfloris %onembboosters_points_rate%
+papi parse Alex %onembcmi_boosters.mcmmo.active%
+papi parse Alex %onembcmi_boosters.jobs.timeleft%
+papi parse Alex %onembboosters_points_rate%
 ```
 
 MobHat placeholders:
@@ -472,9 +472,9 @@ MobHat placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_mobhat.active%
-papi parse mrfloris %onembcmi_mobhat.active.type%
-papi parse mrfloris %onembcmi_mobhat.runtime.spawned%
+papi parse Alex %onembcmi_mobhat.active%
+papi parse Alex %onembcmi_mobhat.active.type%
+papi parse Alex %onembcmi_mobhat.runtime.spawned%
 ```
 
 PlayerTodo placeholders:
@@ -502,10 +502,10 @@ PlayerTodo placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_todo.open%
-papi parse mrfloris %onembcmi_todo.remaining%
-papi parse mrfloris %onembcmi_todo.latest%
-papi parse mrfloris %onembcmi_todo.lifetime_completed%
+papi parse Alex %onembcmi_todo.open%
+papi parse Alex %onembcmi_todo.remaining%
+papi parse Alex %onembcmi_todo.latest%
+papi parse Alex %onembcmi_todo.lifetime_completed%
 ```
 
 Refer placeholders:
@@ -532,9 +532,9 @@ Refer placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_refer.claimed_referrer%
-papi parse mrfloris %onembcmi_refer.pending.count%
-papi parse mrfloris %onembcmi_refer.eligible.referrer%
+papi parse Alex %onembcmi_refer.claimed_referrer%
+papi parse Alex %onembcmi_refer.pending.count%
+papi parse Alex %onembcmi_refer.eligible.referrer%
 ```
 
 TPAuto module placeholders in RecordingMode:
@@ -558,9 +558,9 @@ TPAuto module placeholders in RecordingMode:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_tpauto.active%
-papi parse mrfloris %onembcmi_tpauto.state%
-papi parse mrfloris %onembcmi_tpauto.cmi.accepting_tpa%
+papi parse Alex %onembcmi_tpauto.active%
+papi parse Alex %onembcmi_tpauto.state%
+papi parse Alex %onembcmi_tpauto.cmi.accepting_tpa%
 ```
 
 Menu placeholders:
@@ -581,9 +581,9 @@ Menu placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_menu.enabled%
-papi parse mrfloris %onembcmi_menu.buttons.count%
-papi parse mrfloris %onembcmi_menu.pages%
+papi parse Alex %onembcmi_menu.enabled%
+papi parse Alex %onembcmi_menu.buttons.count%
+papi parse Alex %onembcmi_menu.pages%
 ```
 
 NameMC placeholders:
@@ -634,9 +634,9 @@ Legacy NameMC compatibility placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembnamemc_verified%
-papi parse mrfloris %onembnamemc_reward_claimed_at%
-papi parse mrfloris %onembcmi_namemc.total_rewarded%
+papi parse Alex %onembnamemc_verified%
+papi parse Alex %onembnamemc_reward_claimed_at%
+papi parse Alex %onembcmi_namemc.total_rewarded%
 ```
 
 Exchange placeholders:
@@ -671,9 +671,9 @@ Exchange-specific placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_exchange.ready_exchanges%
-papi parse mrfloris %onembexchange_exchange.summer_event.status%
-papi parse mrfloris %onembexchange_exchange.summer_event.missing_summary%
+papi parse Alex %onembcmi_exchange.ready_exchanges%
+papi parse Alex %onembexchange_exchange.summer_event.status%
+papi parse Alex %onembexchange_exchange.summer_event.missing_summary%
 ```
 
 VoteTokens placeholders:
@@ -695,10 +695,10 @@ VoteTokens placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_votetokens.current_tier%
-papi parse mrfloris %onembcmi_votetokens.next_unlock%
-papi parse mrfloris %onembcmi_votetokens.token.diamond.count%
-papi parse mrfloris %onembcmi_votetokens.extra_token.lapis.count%
+papi parse Alex %onembcmi_votetokens.current_tier%
+papi parse Alex %onembcmi_votetokens.next_unlock%
+papi parse Alex %onembcmi_votetokens.token.diamond.count%
+papi parse Alex %onembcmi_votetokens.extra_token.lapis.count%
 ```
 
 DiscordChat placeholders:
@@ -725,12 +725,12 @@ DiscordChat placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_discordchat.points%
-papi parse mrfloris %onembcmi_discordchat.streak%
-papi parse mrfloris %onembcmi_discordchat.next_milestone%
-papi parse mrfloris %onembcmi_discordchat.event_active%
-papi parse mrfloris %onembcmi_discordchat.prefix%
-papi parse mrfloris %onembcmi_discordchat.suffix%
+papi parse Alex %onembcmi_discordchat.points%
+papi parse Alex %onembcmi_discordchat.streak%
+papi parse Alex %onembcmi_discordchat.next_milestone%
+papi parse Alex %onembcmi_discordchat.event_active%
+papi parse Alex %onembcmi_discordchat.prefix%
+papi parse Alex %onembcmi_discordchat.suffix%
 ```
 
 For CMI chat formats, use these dot-separated prefix/suffix tokens. See the [DiscordChat CMI setup](plugins/discordchat.md#showing-cosmetics-in-cmi-chat).
@@ -747,9 +747,18 @@ The GameTypes module in `1MB-Lib-BentoBox` keeps the existing placeholder namesp
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_gametypes_detected%
-papi parse mrfloris %onembcmi_gametypes_world%
+papi parse Alex %onembcmi_gametypes_detected%
+papi parse Alex %onembcmi_gametypes_world%
 ```
+
+BentoBox Island Coins:
+
+```text
+%onembcmi_bentobox.balance%
+papi parse Alex %onembcmi_bentobox.balance%
+```
+
+Returns the online viewer's shared Island Coin balance as a whole number. The placeholder uses committed ledger data refreshed about every five seconds while the BentoBox island modules are active. The result is blank while the balance is unavailable.
 
 PassportDiscovery placeholders:
 
@@ -1105,6 +1114,8 @@ Profile module placeholders in StaffCenter:
 
 ```text
 %onembcmi_profile.enabled%
+%onembcmi_profile.client.enabled%
+%onembcmi_profile.client.inspections%
 %onembcmi_profile.last.target%
 %onembcmi_profile.last.uuid%
 %onembcmi_profile.last.result%

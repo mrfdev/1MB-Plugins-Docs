@@ -51,6 +51,8 @@ npm run build
 
 `npm run docs:sync` remains the compatibility-named workflow for the 1MB Library source. It imports the sibling `../1MB-Library` checkout into `project-docs/cmi-api/` and regenerates the complete site without changing other namespaces.
 
+The Library importer reads the source project's `public-docs/library.json`. It exports reviewed files and named guide sections, including public versions of mixed documents. Unlisted files stay out of the mirror. See [how to review a Library import](docs/adding-projects.md#library-guide-selection).
+
 When the private 1MB Library source lives elsewhere:
 
 ```bash

@@ -63,7 +63,7 @@ Useful examples:
 /sellstreak info
 /sellstreak goals
 /sellstreak top
-/sellstreak admin inspect mrfloris
+/sellstreak admin inspect Alex
 /sellstreak admin setgoal DIAMOND 16
 /sellstreak admin setgoal minecraft:emerald 32
 ```
@@ -108,89 +108,3 @@ onembcmi.sellstreaks.admin.reload
 %onembcmi_sellstreaks.runtime.reward_total%
 %onembcmi_sellstreaks.cache.size%
 ```
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- `CMIPlayerItemsSellEvent` provides the player, sell type, total amount, total payment, per-material amounts, and per-material payments.
-
-CMI:
-
-- CMI remains the source of truth for selling and worth values.
-- `CMI#getWorthManager()` and `WorthItem#getSellPrice()` provide configured worth values for goal display.
-- CMI economy is used through Vault when Vault's active economy provider is CMI.
-
-CMILib:
-
-- `CMIMaterial` normalizes CMI sell-event material keys and strictly parses admin goal material names.
-- Future GUI work can use CMILib inventory helpers once the command-first behavior is tested.
-
-Paper:
-
-- Paper command, event, YAML, service-manager, and Adventure MiniMessage APIs are used.
-
-## Config
-
-Important config paths:
-
-```text
-enabled
-debug
-output.page-size
-rewards.enabled
-rewards.use-vault-economy
-rewards.variety-thresholds
-rewards.goal-money
-rewards.daily-player-cap
-anti-spam.max-one-item-streak
-tracking.ignored-materials
-goals.default-materials
-top.limit
-```
-
-## Data
-
-Daily market goals:
-
-```text
-plugins/1MB-CMIAPI/SellStreaks/goals.yml
-```
-
-Shared long-lived playerdata:
-
-```yaml
-uuid: "player-uuid"
-name: "PlayerName"
-sellstreaks:
-  date: "2026-04-25"
-  sell-events: 4
-  total-items: 176
-  total-payment: 512.0
-  reward-payment: 125.0
-  one-item-spam-streak: 0
-  rewards:
-    - "variety-3"
-  completed-goals:
-    - "DIAMOND"
-  materials:
-    DIAMOND:
-      amount: 16
-      payment: 704.0
-```
-
-## Safety
-
-SellStreaks only rewards after real CMI sell events. It does not fake sell events, edit CMI worth values, remove items, execute arbitrary commands, or change CMI sell behavior. Every payout uses a durable idempotency receipt tied to its claim id. Reward-cap/profile state is saved before the Vault deposit; a rejected deposit rolls the claim back, while an uncertain boundary stays visible through `/sellstreak debug transactions`.
-
-Admin material input is strictly normalized through CMILib material parsing. Economy rewards can be disabled with `rewards.enabled` or `rewards.use-vault-economy`. Use `tracking.ignored-materials` for materials that should not count toward streaks, goals, top lists, or rewards. Use `rewards.daily-player-cap` to limit daily SellStreak payouts per player.
-
-## Future Social Rewards
-
-The campfire `/sit` social reward idea is still intentionally left for a separate gameplay pass. It likely belongs as a small social bonus system with its own cooldowns, region/world filters, item reward list, and anti-farm rules, rather than being mixed into the CMI sell-event handler during pre-test polish.
-
-## Shared Library Usage
-
-SellStreaks uses `1MB-CMIAPI-LIB` for feature registration, strict permission checks, config defaults, translation defaults, MiniMessage output styling, PlaceholderAPI routing, paginated list rendering, shared `PlayerDataStore` UUID load/save, plugin-scoped playerdata cleanup, and debug metadata.
-
-[Plugin index](README.md)

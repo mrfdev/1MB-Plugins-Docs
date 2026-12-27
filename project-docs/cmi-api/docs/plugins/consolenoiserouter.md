@@ -6,22 +6,6 @@ ConsoleNoiseRouter is a server-management plugin that listens to CMI console mes
 
 The goal is to make CMI-related console output easier to review without mutating gameplay state.
 
-## Feature Ideas
-
-- Listen to CMI async console message events.
-- Classify messages with strict configured patterns.
-- Store recent matching messages in cache.
-- Track per-level counts for info, ignored, debug, warn, and error.
-- Show total and recent classified counts by level.
-- Provide a debug page showing recent messages by category.
-- Paginate recent output and allow filtering by level.
-- Inspect one recent record by sequence number.
-- Search recent sanitized message text, level, or matching rule with strict input.
-- Dump recent records to the feature cache directory for support/debug sessions.
-- Allow staff to mark a pattern as ignored or watched in a future behavior pass.
-- Produce a concise digest for server startup or reload.
-- Support dry-run pattern testing before saving config changes.
-
 ## Commands
 
 ```text
@@ -91,65 +75,3 @@ onembcmi.consolenoiserouter.admin.reload
 %onembcmi_consolenoiserouter.count.info%
 %onembcmi_consolenoiserouter.cache.size%
 ```
-
-## Levels
-
-```text
-error
-warn
-debug
-ignored
-info
-```
-
-Patterns are configured through `patterns.<level>` config lists. Version 1 observes, classifies, redacts, and reports; it does not hide or suppress console output.
-
-## Config
-
-Important config paths:
-
-```text
-enabled
-recent.max
-message.max-length
-output.recent-per-page
-dump.max-records
-test.records
-ignored.record
-log-to-cache.enabled
-log-to-cache.file
-patterns.error
-patterns.warn
-patterns.debug
-patterns.ignored
-```
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- `CMIAsyncConsoleMessageEvent`
-
-CMILib:
-
-- shared message formatting and debug output
-- optional log helpers if useful
-
-CMI:
-
-- CMI emits the console message event. This plugin should classify and display, not suppress aggressively in version 1.
-
-Paper:
-
-- command output for console and staff players
-- async safety: do not touch unsafe Bukkit APIs from async event context without scheduling back to the main thread
-
-## Safety
-
-Patterns should be allowlisted and config changes should be strict. Console messages are sanitized before display and cache dumps redact IPv4-looking values and `password=`, `token=`, `secret=`, or `key=` style values.
-
-## Shared Library Usage
-
-ConsoleNoiseRouter uses `1MB-CMIAPI-LIB` for feature registration, config-backed recent buffer sizing, translation defaults, permission checks, tab filtering, and global debug/config commands.
-
-[Plugin index](README.md)

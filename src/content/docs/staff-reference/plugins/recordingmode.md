@@ -1,6 +1,6 @@
 ---
 title: "RecordingMode Administration"
-description: "Setup, permissions, recovery, and operation of RecordingMode."
+description: "Staff guide to RecordingMode commands and permissions."
 ---
 
 ## Purpose
@@ -38,9 +38,9 @@ TPAuto lets authorized players automatically accept supported incoming CMI telep
 
 When you are recording with TPA requests muted, that quiet setting takes precedence over TPAuto. Automatic acceptance pauses and your TPAuto preference stays saved. With CMI option restoration enabled, ending recording restores the acceptingTPA value captured before applying the quiet settings.
 
-TPAuto starts dormant on a fresh installation. An upgrade imports the standalone TPAuto `enabled` setting when `modules.tpauto.enabled` is first added to `RecordingMode/config.yml`. Use `/recording admin module tpauto` to check or `/recording admin module tpauto <true|false>` to change that switch with `onembcmi.recordingmode.admin`. The module keeps the existing `TPAuto/config.yml`, translations, `tpauto` section in shared UUID playerdata, and `onembcmi.tpauto.*` permissions.
+The `modules.tpauto.enabled` setting controls whether this module is available. If it is off, recording preferences still work.
 
-See the [TPAuto module reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/tpauto.md) and [stopped-server upgrade steps](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/installation.md#upgrade-tpauto-to-recordingmode).
+See the [TPAuto module reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/tpauto.md) for individual controls.
 
 ## Player FAQ
 
@@ -128,100 +128,3 @@ TPAuto commands use the [existing TPAuto permissions](https://github.com/mrfdev/
 %onembcmi_recordingmode.active.count%
 %onembcmi_recordingmode.cache.size%
 ```
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- `CMIUser#getOptionState` captures existing CMI player option states.
-- `CMIUser#setOptionState` applies recording mode to `acceptingPM`, `acceptingTPA`, and `acceptingMoney`.
-- `CMIStaffMessageEvent` removes active recording players from CMI staff-message receivers when `staffmsg` is off.
-- NotableMsg reads the shared `recordingmode.preferences.notablemsg` playerdata key and skips active recording recipients when it is off.
-- ScheduledTips is controlled through the shared `ScheduledTipsControl` library service when that jar is installed.
-- Live `/map` visibility is handled through the optional `1MB-MapHide` plugin by dispatching its `/bmpc hide <player>` and `/bmpc show <player>` commands from console. RecordingMode does not compile against BlueMap or the MapHide project directly.
-
-CMILib:
-
-- CMILib is a runtime dependency through CMI and the shared library stack.
-
-Paper:
-
-- Paper command, event, YAML, and Adventure MiniMessage output APIs are used.
-- Player input is restricted to known channels and boolean values.
-
-## Config
-
-Important config paths:
-
-```text
-enabled
-modules.tpauto.enabled
-defaults.msg
-defaults.tpa
-defaults.money
-defaults.staffmsg
-defaults.notablemsg
-defaults.tips
-defaults.bluemap
-bluemap.enabled
-bluemap.plugin-name
-bluemap.command-root
-bluemap.allowed-command-roots
-bluemap.show-on-disable
-restore.previous-cmi-options
-apply-active-state-on-join
-enforce-private-messages.enabled
-enforce-private-messages.block-sender-when-msg-off
-enforce-private-messages.commands.direct
-enforce-private-messages.commands.reply
-enforce-private-messages.commands.cmi-root
-```
-
-Defaults describe whether a channel remains enabled while recording mode is active. For example, `defaults.tpa: true` means TPA requests stay enabled during recording.
-
-Player-facing channel names are intentionally narrow: `msg`, `tpa`, `money`, `staffmsgs`, `notablemsgs`, `tips`, and `map`. The saved config/playerdata keys remain `staffmsg`, `notablemsg`, and `bluemap` for compatibility with existing RecordingMode data.
-
-The player command for map visibility is `/recording set map <on|off>`. `defaults.bluemap: false` means the player is hidden from the live `/map` during recording mode. If `1MB-MapHide` is not installed or `bluemap.enabled` is false, the channel is shown as unavailable and is not tab-suggested.
-
-`bluemap.command-root` is only the command root, usually `bmpc`; RecordingMode always appends the safe `hide|show <player>` action itself instead of accepting arbitrary console command templates. The root must also exist in `bluemap.allowed-command-roots`, which defaults to only `bmpc`.
-
-`enforce-private-messages.*` provides the command-level guard for servers where CMI allows operators or staff to bypass `acceptingPM`. Keep this enabled for the strictest recording mode behavior.
-
-## Data
-
-The Shared Library loads saved UUID data before normal login and retains a durable snapshot for online reads. RecordingMode can restore existing preferences while another feature saves the same player file. If the shared profile cannot be safely loaded, login asks the player to reconnect rather than restoring privacy settings from empty defaults. This requires the matching suite-wide Shared Library build.
-
-Shared long-lived playerdata:
-
-```yaml
-uuid: "player-uuid"
-name: "PlayerName"
-recordingmode:
-  active: true
-  preferences:
-    msg: false
-    tpa: false
-    money: false
-    staffmsg: false
-    notablemsg: false
-    tips: false
-    bluemap: false
-  previous:
-    msg: true
-    tpa: true
-    money: true
-```
-
-## Security Notes
-
-- The command requires explicit permissions; player permissions default to false.
-- The only console command integration is the optional, sanitized `1MB-MapHide` bridge: `<command-root> hide|show <player>`.
-- Only known channels can be changed by players: `msg`, `tpa`, `money`, `staffmsgs`, `notablemsgs`, `tips`, and `map`.
-- Private-message command enforcement only reads the command root and target player token; it does not store private message text.
-- Staff-message filtering only removes that player from the receiver set; it does not alter the original message.
-
-## Shared Library Usage
-
-RecordingMode uses `1MB-CMIAPI-LIB` for feature registration, strict permission checks, config defaults, translation defaults, MiniMessage output styling, PlaceholderAPI routing, tab filtering, shared `PlayerDataStore` UUID load/save, plugin-scoped playerdata cleanup, and debug metadata.
-
-[Plugin index](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/README.md)

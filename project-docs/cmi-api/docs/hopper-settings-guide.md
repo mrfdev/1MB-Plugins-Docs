@@ -1,7 +1,5 @@
 # Hopper Settings Guide
 
-This page explains hopper-related settings in practical terms for 1MB staff. Use it with [Hopper Testing Plan](hopper-testing-plan.md), Hoppers, SparkReviewer, and Spark profiles.
-
 ## Core Hopper Behavior
 
 A normal hopper has five storage slots. A hopper can:
@@ -24,11 +22,13 @@ Minecraft runs at 20 ticks per second when healthy. So:
 
 ## Transfer Rate Math
 
-With:
+Use the Paper 26.4.1 world settings for this calculation.
 
 ```yaml
-hopper-transfer: 8
-hopper-amount: 1
+tick-rates:
+  hopper-transfer: 8
+hopper:
+  amount: 1
 ```
 
 One hopper can move at most one item every 8 ticks.
@@ -73,15 +73,23 @@ hopper-check: 8 -> 2.5 checks/second
 
 `hopper-check` affects pickup/pull responsiveness. Raising it can reduce repeated checks, but water-stream sorters and fast collectors may behave differently.
 
-## Spigot Hopper Settings
+## Hopper Timing in Paper 26.4.1
+
+Paper 26.4.1 keeps hopper timing, transfer amount and chunk loading settings in `config/paper-world-defaults.yml`. A loaded dimension can override those defaults in its own `paper-world.yml`, such as `spawn/dimensions/minecraft/overworld/paper-world.yml`. ServerCheck labels the defaults and each loaded dimension separately.
 
 ```yaml
-ticks-per:
+tick-rates:
   hopper-transfer: 8
   hopper-check: 1
-hopper-amount: 1
-hopper-can-load-chunks: false
+hopper:
+  amount: 1
+  can-load-chunks: false
 ```
+
+## Timing and transfer settings
+
+For an older configuration, compare the effective values with the Paper paths
+above. Keep all related settings under their existing YAML sections.
 
 `hopper-transfer`
 
@@ -95,12 +103,12 @@ hopper-can-load-chunks: false
 - Paper default is `1`
 - test `2` or `4` only if Spark proves hopper checking is hot
 
-`hopper-amount`
+`hopper.amount`
 
 - controls how many items can move per transfer
 - keep at `1` for sorter compatibility
 
-`hopper-can-load-chunks`
+`hopper.can-load-chunks`
 
 - controls whether hoppers can keep/load chunks
 - keep `false`
@@ -116,13 +124,7 @@ hopper:
   ignore-occluding-blocks: false
 ```
 
-These live in:
-
-```text
-config/paper-world-defaults.yml
-<world>/paper-world.yml
-config/paper-worlds/<world>/paper-world.yml
-```
+The defaults live in `config/paper-world-defaults.yml`. Per-world overrides live in `paper-world.yml` inside the directory Paper uses for that loaded world.
 
 `cooldown-when-full`
 
@@ -171,51 +173,6 @@ runtime:InventoryMoveItemEvent
 ```
 
 If listeners exist, treat `disable-move-event: true` as risky until each plugin is checked.
-
-## MobFarmManager HopperControl
-
-The observed MFM config:
-
-```yaml
-HopperControl:
-  Enabled: true
-  Default: 8
-  SlowestRate: 40
-  AdjustEvery: 30
-```
-
-Meaning:
-
-`Enabled`
-
-- turns MFM dynamic hopper throttling on or off
-
-`Default`
-
-- the normal hopper transfer rate before throttling
-- keep `8` for vanilla-like behavior
-
-`SlowestRate`
-
-- the slowest MFM may make an intensive hopper
-- `20` means one item per second
-- `40` means one item every two seconds
-
-`AdjustEvery`
-
-- how often MFM reevaluates a hopper based on actual transfers
-- lower values react sooner but may shift behavior more often
-
-Throughput examples:
-
-```text
-Default: 8      -> 150 items/minute while normal
-SlowestRate: 20 -> 60 items/minute when throttled
-SlowestRate: 30 -> 40 items/minute when throttled
-SlowestRate: 40 -> 30 items/minute when throttled
-```
-
-The safest pattern is to keep `Default: 8` and test dynamic values, so normal sorters stay vanilla-like.
 
 ## Clogged Hoppers
 
@@ -321,7 +278,7 @@ Use Spark to identify the bottleneck, such as hopper ticking, plugin events, ite
 
 `/servercheck hoppers configs`
 
-- use this to review Paper, Spigot, MFM, Spark-adjacent clues, and `InventoryMoveItemEvent` listeners
+- use this to review Paper defaults, loaded world overrides, MobFarmManager, and `InventoryMoveItemEvent` listeners
 
 `/servercheck hoppers deps`
 
@@ -365,44 +322,3 @@ Use Spark to identify the bottleneck, such as hopper ticking, plugin events, ite
 
 - writes a latest Markdown report and, when enabled, a timestamped archive plus report index to the Hoppers cache folder
 - includes Discord-friendly `yml` code blocks for summary, recommendations, top chunks, region groups, player-adjacent pressure, suspicious hoppers, config signals, config drift, repeat hotspot history, attached Spark URLs, notes, sanitized latest.log context, and MFM presets
-
-## Practical Defaults For 1MB
-
-Keep unless measured evidence says otherwise:
-
-```yaml
-ticks-per:
-  hopper-transfer: 8
-  hopper-check: 1
-hopper-amount: 1
-hopper-can-load-chunks: false
-```
-
-Keep:
-
-```yaml
-hopper:
-  cooldown-when-full: true
-  disable-move-event: false
-  ignore-occluding-blocks: false
-```
-
-Good first MFM copy-test:
-
-```yaml
-HopperControl:
-  Enabled: true
-  Default: 8
-  SlowestRate: 20
-  AdjustEvery: 20
-```
-
-Riskier copy-tests:
-
-```yaml
-hopper:
-  disable-move-event: true
-  ignore-occluding-blocks: true
-```
-
-Only try those after reading `/servercheck hoppers configs` and checking Spark.

@@ -1,7 +1,5 @@
 # FilterLab
 
-> Since build 561, FilterLab is the Lab module inside the `1MB-CMIAPI-ContentGuard` jar. Its commands, aliases, permissions, placeholders, config, translations, and simulation behavior remain compatible. See [ContentGuard](contentguard.md) for parent lifecycle and migration controls.
-
 ## Purpose
 
 FilterLab is a staff-only test bench for safely simulating CMI `Settings/ChatFilter.yml` rules before relying on them live.
@@ -86,52 +84,3 @@ onembcmi.filterlab.admin.reload
 %onembcmi_filterlab.last_result%
 %onembcmi_filterlab.cache.size%
 ```
-
-## Config
-
-Important config paths:
-
-```text
-enabled
-debug
-output.page-size
-recent.max
-test.max-message-length
-rules.max-regex-length
-```
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- Observes `CMIPlayerChatFilterEvent`.
-- Observes `CMIPlayerChatFilterCapsEvent`.
-
-CMI:
-
-- Reads `plugins/CMI/Settings/ChatFilter.yml`.
-- Uses CMI ChatFilter config as the source of truth for deny and caps settings.
-- Does not write CMI config or run CMI commands.
-
-CMILib:
-
-- CMILib remains a required runtime dependency through the CMI stack and shared library.
-
-Paper:
-
-- Observes Paper chat events for runtime counters.
-- Uses Paper command, filesystem, YAML, and Adventure MiniMessage APIs.
-
-## Data
-
-FilterLab keeps recent simulations in memory for the current runtime. It does not persist playerdata or change chat-filter config.
-
-## Safety
-
-FilterLab is a simulation tool. It does not send the tested text to public chat, does not cancel chat, does not punish players, and limits test input length before regex checks.
-
-## Shared Library Usage
-
-FilterLab uses `1MB-CMIAPI-LIB` for feature registration, strict permission checks, config defaults, translation defaults, MiniMessage output styling, PlaceholderAPI routing, tab filtering, paginated list rendering, shared cache paths, and debug metadata.
-
-[Plugin index](README.md)

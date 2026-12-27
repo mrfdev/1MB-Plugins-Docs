@@ -34,9 +34,9 @@ It is different from PlaceholderProbe: PlaceholderProbe is for ad hoc single-pla
 Examples:
 
 ```text
-/_placeholders health check mrfloris
+/_placeholders health check Alex
 /_placeholders health list
-/_placeholders health export mrfloris
+/_placeholders health export Alex
 /_placeholders health debug placeholders
 /_placeholders health debug all
 ```
@@ -68,60 +68,3 @@ All nodes default to false. The direct server console may run the read-only `che
 %onembcmi_placeholderhealth.checks.run%
 %onembcmi_placeholderhealth.exports.written%
 ```
-
-## Config
-
-Important paths:
-
-```text
-enabled
-debug
-check.warn-slow-micros
-check.max-output-length
-check.empty-is-error
-check.samples-per-page
-export.file-prefix
-samples.order
-samples.<id>.placeholder
-samples.<id>.player-required
-samples.<id>.allow-empty
-```
-
-Default samples include global 1MB placeholders, Forage hologram-focused placeholders, StartupDoctor result state, and a CMI user placeholder.
-
-## Data
-
-Exports are written to:
-
-```text
-plugins/1MB-CMIAPI/PlaceholderHealth/reports/
-```
-
-The plugin keeps only the latest report in memory during runtime. It does not write playerdata or modify external plugin files.
-
-## CMI / CMILib Usage
-
-CMI:
-
-- CMI remains the source for CMI placeholders such as `%cmi_user_name%`.
-- PlaceholderHealth only asks PlaceholderAPI to parse configured CMI placeholders.
-
-CMILib:
-
-- CMILib is part of the required CMI runtime stack.
-
-PlaceholderAPI:
-
-- `PlaceholderAPI.setPlaceholders(...)` resolves configured samples.
-- Missing or unresolved output is reported as warn/error depending on the sample settings.
-
-Paper:
-
-- Paper command, plugin metadata, and filesystem APIs are used.
-- Player target input is limited to online Minecraft names.
-
-## Safety
-
-PlaceholderHealth is passive and report-only. It accepts no free-form placeholder strings from command input, never runs commands from placeholder output, and never writes to CMI, PlaceholderAPI, hologram, or leaderboard configuration.
-
-[Plugin index](README.md)

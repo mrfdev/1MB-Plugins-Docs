@@ -1,11 +1,5 @@
 # Plugin Documentation
 
-Each feature plugin gets its own page here.
-
-Every feature jar exposes `/<plugin-command> info` with a player-friendly introduction, a logical starter command, a help command, and a public docs link under `https://docs.1moreblock.com/player-guides/plugins/<slug>/`. Technical metadata such as category, build details, private repository URLs, and full debug/support strings belongs on `/<plugin-command> debug`.
-
-Every feature jar that does not implement a local debug command inherits `/<plugin-command> debug` from the shared library. The fallback is permission locked to `onembcmi.<plugin>.admin` and includes overview, health, hooks, commands, permissions, placeholders, config, and all pages with pagination in game. Console senders receive full shared paginated lists in one command.
-
 ## Starter Plugins
 
 | Category | Plugin | Purpose |
@@ -15,6 +9,7 @@ Every feature jar that does not implement a local debug command inherits `/<plug
 | Player Fun | [Wiki Assistant](wiki.md) | Deterministic `/wiki` references from reviewed local knowledge, validated article links, explicit ambiguity choices, safe Wiki search fallback, and a privacy-preserving wishlist with owner-verified link-only promotion. |
 | Player Fun | [AFKShrine](afkshrine.md) | Visual AFK effects, permission-gated particle presets, postcards, reward/weather/seasonal quest tracking, readiness checks, and staff reports. |
 | Player Fun | [RecordingMode](recordingmode.md) | Per-player recording quiet mode for messages and requests, tips, optional map hiding, and the optional TPAuto module. |
+| Player Fun | [Global Chest Finder](chestfinder.md) | Where enabled, find your items in loaded chests, barrels and placed shulker boxes that you privately locked with Bolt. |
 | Player Fun | [Chunks](chunks.md) | `/chunks` preset-only server-side view-distance menu with persistent CMI/LuckPerms preferences, reset, safe in-game preset administration, and unchanged simulation distance. |
 | Player Fun | [SellStreaks](sellstreaks.md) | CMI sell streaks, daily market goals, and varied-material rewards. |
 | Player Fun | [ScheduledTips](scheduledtips.md) | Per-player weighted tips with world, permission and playtime targeting, preference menus, earned hide controls, optional paid skips and live booster reminders. |
@@ -40,7 +35,6 @@ Every feature jar that does not implement a local debug command inherits `/<plug
 | Player Fun | [Halloween Ghost Hunt](ghosthunt.md) | `/ghosthunt` Halloween weekend edition in the shared Event Hunts jar with four six-Ghost waves on October 29–November 1, four wave kits with catch-up plus an all-24 bonus, claims and point-shop purchases through November 10, one-of-three Bat/Fox/Cat unlocks, nine head skins, private holograms/rising capture effects, coordinate-free hints, immutable snapshots, and isolated debug data. |
 | Player Fun | [Halloween Virus](halloweenvirus.md) | Dormant `/hv` fall adventure in Event Hunts: world-specific infected mobs, 23 authentic pottery fragments, a collection GUI, balanced drops, and one recoverable completion reward per edition. [Staff administration](halloweenvirus-administration.md) covers setup and rollout. |
 | Player Fun | [Door Hunt](doors.md) | Dormant-by-default `/doors` Trick-or-Treat GUI in the shared Event Hunts jar, covering daily progress, hints, stats, journal, quests, a claim-later Treat Bag, direct milestone rewards, a once-per-season candy exchange, seasons, all 60 imported doors, compatibility aliases, and rollbackable standalone import. |
-| Player Fun | [Event Hunts Roadmap](event-hunts-roadmap.md) | Greenlight-required quality-of-life backlog for the shared Event Hunts host, including a read-only activation preflight, module registry, adaptive `/hunt` GUI, shared status and GUI components, theme packs, and possible player/staff improvements. |
 | Player Fun | [DropParty](dropparty.md) | `/dropparty` dormant-by-default scheduled/manual sulfur-geyser events with schedule and staff GUIs, CMI arena travel, exact approved loot, movement anti-idle checks, durable cross-world vaults, recoverable claims, stats, and non-destructive mini flares. |
 | Player Fun | [Advent](advent.md) | December elf discoveries and Santa-only daily unlocks, delayed reward claims, stories, passports, community progress and optional Christmas activities. |
 | Player Fun | [Hide and Sheep](hideandsheep.md) | Dormant `/sheep` community searches for Woolbur, Charlie the Vote Llama's nephew, with saved staff setups, eight costumes and custom sheep, scaled target and normal-size decoys, round-specific joining and fair-play restrictions, podium and decoy points, statistics, mapped-world rewards, and a lore book. |
@@ -53,6 +47,8 @@ Every feature jar that does not implement a local debug command inherits `/<plug
 | Player Fun | [Menu](menu.md) | Configurable `/menu` GUI for server discovery, travel, economy, progression, and CMI ctext info. |
 | Staff / Moderation | [StaffCenter](staffcenter.md) | CMI staff dashboard, WarningLens moderation review, and Profile identity lookup and reports in one JAR. |
 | Staff / Moderation | [ContentGuard](contentguard.md) | Independently switchable FilterLab simulation and FilterGuard enforcement modules in one jar. |
+| Staff / Moderation | [1MB-CoreProtect](coreprotect.md) | Four independently switchable mining investigation modules. |
+| Staff / Moderation | [JoinGuard](joinguard.md) | Staff review of unusual activity after a player joins. |
 | Staff / Moderation | [TeamMsg](teammsg.md) | Independently switchable 1MBStaffMsg and NotableMsg communication modules in one jar. |
 | Server Management | [CmdCostDashboard](cmdcostdashboard.md) | CMI command cost usage, fee, and confusion dashboard. |
 | Server Management | [CMIConfig](cmiconfig.md) | Owner GUI for selected CMI/CMILib config toggles with backups and reload prompts. |
@@ -72,103 +68,5 @@ Every feature jar that does not implement a local debug command inherits `/<plug
 | Generic / Dev | [CMIProbe](cmiprobe.md) | CMI, CMILib, event, and command smoke probe for test templates. |
 | Generic / Dev | [CMIDatabase](cmidatabase.md) | Internal key/value database for CMI aliases, event commands, and placeholders. |
 | Generic / Dev | [Placeholders](placeholders.md) | Production `%onemb_*%` provider plus independently switchable Catalog, Probe, and Health modules behind `/_placeholders`. |
+| Generic / Dev | [NoSplitLines](nosplitlines.md) | Optional tooltip formatting for reviewed inventory menus on Paper 26.4.1. |
 | Generic / Dev | [PermissionProbe](permissionprobe.md) | Owner-only read-only permission diagnosis, passive denial recording, watch summaries, scoped reports, Markdown exports, command explainers, feature/player access summaries, player/group comparisons, context-aware LuckPerms source traces, expected-profile checks, wildcard/orphan scans, and Bukkit metadata. |
-
-## Page Checklist
-
-Every plugin page should cover purpose, feature behavior, commands, example commands, permissions, placeholders, config, data/cache writes, CMI-API usage, CMILib/CMI runtime usage, Paper API usage, optional hooks, and security notes.
-
-The page should be written for future server staff, not only developers. It should explain what the plugin is for, how it behaves in game, how to test it, how to operate it safely, and what a staff member should expect to see in chat, console, PlaceholderAPI, `/1mblib debug plugin <id> all`, and the plugin's own help/status pages.
-
-Every real plugin's generated public guide should include an `Available features include:` bullet list inside its `How Players Use It`, `How Staff Use It`, `How Testers Use It`, or `How The Server Uses It` section. Keep the list focused on capabilities that are available now. Roadmap pages describe possible future work and must not be presented as current feature guides.
-
-Every active player-facing guide should include a short `## Player FAQ` section with feature-specific questions and answers. Cover getting started, claims or purchases, progress and resets, and common blocked actions where relevant. Verify answers against the implementation, label configurable defaults, and give players a useful next command. Keep staff-only operations and roadmap ideas out of these entries. The public guide generator should preserve the FAQ on the corresponding player page.
-
-Keep docs and runtime metadata together. If a plugin change adds, removes, renames, or changes behavior for a command, permission, placeholder, config path, hook, data path, jar name, version, or build number, update the plugin page and any affected global docs in the same change.
-
-Build-number docs should be refreshed with `gradle refreshBuildDocs`; `gradle build` runs `verifyBuildMetadata` and fails when generated build constants or documented jar examples drift from `gradle.properties`.
-
-Useful pages to check during a feature pass:
-
-- root `README.md`
-- `docs/features.md`
-- `docs/commands.md`
-- `docs/permissions.md`
-- `docs/placeholders.md`
-- `docs/installation.md`
-- `docs/release.md`
-- `checklist.md`
-- the feature's own `docs/plugins/<plugin>.md`
-
-## Naming
-
-Runtime jars use this shape:
-
-```text
-1MB-Lib-<Feature>-v<version>-<build>-j25-26.2.jar
-```
-
-Examples:
-
-```text
-1MB-Lib-Core-v1.0.4-866-j25-26.3.jar
-1MB-Lib-AFKShrine-v1.0.4-866-j25-26.3.jar
-1MB-Lib-RecordingMode-v1.0.4-866-j25-26.3.jar
-1MB-Lib-SellStreaks-v1.0.4-866-j25-26.3.jar
-1MB-Lib-ScheduledTips-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Visit-v1.0.4-866-j25-26.3.jar
-1MB-Lib-PassportDiscovery-v1.0.4-866-j25-26.3.jar
-1MB-Lib-SocialGatherings-v1.0.4-866-j25-26.3.jar
-1MB-Lib-JourneyMap-v1.0.4-866-j25-26.3.jar
-1MB-Lib-KitStreaks-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Nick-v1.0.4-866-j25-26.3.jar
-1MB-Lib-EmoteMenu-v1.0.4-866-j25-26.3.jar
-1MB-Lib-PvPToggle-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Boosters-v1.0.4-866-j25-26.3.jar
-1MB-Lib-NameMC-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Exchange-v1.0.4-866-j25-26.3.jar
-1MB-Lib-VoteTokens-v1.0.4-866-j25-26.3.jar
-1MB-Lib-DiscordChat-v1.0.4-866-j25-26.3.jar
-1MB-Lib-BentoBox-v1.0.4-866-j25-26.3.jar
-1MB-Lib-BirthdayLanterns-v1.0.4-866-j25-26.3.jar
-1MB-Lib-LavaBoots-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Spawners-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Collect-v1.0.4-866-j25-26.3.jar
-1MB-Lib-EventHunts-v1.0.4-866-j25-26.3.jar
-1MB-Lib-DropParty-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Appreciation-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Forage-v1.0.4-866-j25-26.3.jar
-1MB-Lib-AutoSell-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Advent-v1.0.4-866-j25-26.3.jar
-1MB-Lib-HideAndSheep-v1.0.4-866-j25-26.3.jar
-1MB-Lib-MobHat-v1.0.4-866-j25-26.3.jar
-1MB-Lib-PlayerTodo-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Refer-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Menu-v1.0.4-866-j25-26.3.jar
-1MB-Lib-StaffCenter-v1.0.4-866-j25-26.3.jar
-1MB-Lib-ContentGuard-v1.0.4-866-j25-26.3.jar
-1MB-Lib-TeamMsg-v1.0.4-866-j25-26.3.jar
-1MB-Lib-CmdCostDashboard-v1.0.4-866-j25-26.3.jar
-1MB-Lib-CMIConfig-v1.0.4-866-j25-26.3.jar
-1MB-Lib-ConsoleNoiseRouter-v1.0.4-866-j25-26.3.jar
-1MB-Lib-EconomyGuardian-v1.0.4-866-j25-26.3.jar
-1MB-Lib-ServerCheck-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Placeholders-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Potions-v1.0.4-866-j25-26.3.jar
-1MB-Lib-SchedulerCheck-v1.0.4-866-j25-26.3.jar
-1MB-Lib-Upgrade-v1.0.4-866-j25-26.3.jar
-1MB-Lib-EndCrystals-v1.0.4-866-j25-26.3.jar
-1MB-Lib-AntiFire-v1.0.4-866-j25-26.3.jar
-1MB-Lib-EventRecorder-v1.0.4-866-j25-26.3.jar
-1MB-Lib-PermissionProbe-v1.0.4-866-j25-26.3.jar
-1MB-Lib-WarpAudit-v1.0.4-866-j25-26.3.jar
-1MB-Lib-WorthAudit-v1.0.4-866-j25-26.3.jar
-1MB-Lib-CMIProbe-v1.0.4-866-j25-26.3.jar
-1MB-Lib-CMIDatabase-v1.0.4-866-j25-26.3.jar
-```
-
-[Documentation index](../README.md)
-
-## Advent
-
-[Advent](advent.md) adds the daily elf hunt and Santa workshop as a separate dormant feature. [The Advent 2026 plan](../plans/advent-2026.md) records preparation, owner decisions and acceptance work.

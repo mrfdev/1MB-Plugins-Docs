@@ -52,8 +52,8 @@ Each `/tpauto` action also works under `/recording tpauto`. The RecordingMode ho
 /tpauto on
 /tpauto status
 /tpauto off
-/tpauto admin inspect mrfloris
-/tpauto admin set mrfloris on
+/tpauto admin inspect Alex
+/tpauto admin set Alex on
 /tpauto debug set config accept.tpahere true
 /tpauto debug set config accept.delay-ticks 2
 /tpauto debug set config notifications.requester true
@@ -94,86 +94,7 @@ onembcmi.tpauto.admin.reload
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_tpauto.active%
-papi parse mrfloris %onembcmi_tpauto.state%
-papi parse mrfloris %onembcmi_tpauto.cmi.accepting_tpa%
-```
-
-## Config
-
-RecordingMode reads module activation from `modules.tpauto.enabled` in `plugins/1MB-CMIAPI/RecordingMode/config.yml`. The first upgrade copies the stored standalone `enabled` setting when that host switch is first created. Use the host switch for subsequent changes to module activation.
-
-TPAuto settings such as allowed request types and notifications are still written to:
-
-```text
-plugins/1MB-CMIAPI/TPAuto/config.yml
-```
-
-`default-enabled` sets the starting preference for a player whose UUID has no saved TPAuto data. Player commands can change their own preference once the module is active.
-
-Important settings:
-
-```yaml
-default-enabled: false
-accept:
-  tpa: true
-  tpahere: true
-  tpaall: false
-  delay-ticks: 2
-  command-template: cmi tpaccept {requester}
-  require-toggle-permission-during-accept: true
-notifications:
-  target: true
-  requester: false
-cmi-options:
-  enable-accepting-tpa-on-toggle: true
-```
-
-`accept.command-template` is intentionally strict. It may use `{requester}`, `{target}`, and `{action}`, but it rejects MiniMessage, quotes, newlines, and unsupported command characters. The safest value is the default.
-
-## Data
-
-TPAuto stores per-player state in the shared playerdata file:
-
-```text
-plugins/1MB-CMIAPI/CMIAPILIB/playerdata/<uuid>.yml
-```
-
-Section:
-
-```yaml
-tpauto:
-  name: mrfloris
-  enabled: true
-  updated-at: 2026-05-05T06:00:00Z
-  last:
-    requester: SomePlayer
-    action: tpa
-    accepted-at: 2026-05-05T06:05:00Z
-```
-
-## CMI / CMILib / CMI-API Usage
-
-- Uses `CMIPlayerTeleportRequestEvent` from CMI-API to detect incoming teleport requests.
-- Uses `TeleportManager.TpAction` to distinguish `tpa`, `tpahere`, and `tpaall`.
-- Uses `CMIUser#getOptionState` and `CMIUser#setOptionState` for CMI's `acceptingTPA` option when available.
-- Uses the shared `1MB-CMIAPI-LIB` feature registry, playerdata helper, config comments, MiniMessage output, debug pages, and PlaceholderAPI routing.
-
-## Security Notes
-
-- The feature is permission-gated and disabled for normal players unless you grant `onembcmi.tpauto.use`.
-- Player names are validated with the normal Minecraft username pattern before being used in the accept command.
-- The plugin does not run arbitrary player input as console.
-- The accept command runs as the target player, so CMI still controls the actual accept behavior.
-- `tpaall` auto-accepting is disabled by default because it can be surprising on busy servers.
-
-## Installation
-
-Follow the [stopped-server upgrade steps](../installation.md#upgrade-tpauto-to-recordingmode). Install the complete tested suite including `1MB-Lib-RecordingMode`, with CMI and CMILib available. Keep the existing TPAuto settings, translations, and shared playerdata. Remove the old standalone TPAuto JAR from the plugin load path.
-
-Check the module with `/recording admin module tpauto`. Enable it with `/recording admin module tpauto true` where desired. Grant `onembcmi.tpauto.use` to the ranks that should have it, then test with two players:
-
-```text
-/recording tpauto on
-/tpa <playerWithTPAuto>
+papi parse Alex %onembcmi_tpauto.active%
+papi parse Alex %onembcmi_tpauto.state%
+papi parse Alex %onembcmi_tpauto.cmi.accepting_tpa%
 ```

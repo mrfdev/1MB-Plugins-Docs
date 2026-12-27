@@ -45,36 +45,3 @@ By default, returning players become eligible **45 seconds after joining**, with
 There is at most one automatic opportunity per login and a default **six-hour gap between delivered welcomes**, remembered through the shared guidance history. First-time players get no return welcome. If there is nothing useful, the service stays quiet. A player who asks for the summary instead receives a friendly empty-state message and can browse `/next` for ideas.
 
 A skipped, expired, hidden, paused, quiet or unavailable welcome is not replayed later in the session. Death also suppresses delivery. Reloading the library while players are online does not create new login opportunities. This coordinator covers participating optional 1MB guidance; existing server login messages, external plugins and required action or reward receipts retain their own behavior.
-
-## Server settings and integration
-
-These Shared Library settings are added with defaults while preserving existing configuration:
-
-| Setting | Default | Bounds / behavior |
-| --- | --- | --- |
-| `guidance.welcome.enabled` | `true` | Allows automatic focused welcomes. The requested summary remains available. |
-| `guidance.welcome.delay-seconds` | `45` | 0–300 seconds after joining. Shared join grace still applies. |
-| `guidance.welcome.window-seconds` | `90` | 10–300 seconds after the delay; includes waiting for saved data and delivery. |
-| `guidance.welcome.repeat-minutes` | `360` | 1–10,080 minutes between delivered welcomes. Shared minimum repeat and frequency limits may be longer. |
-
-The global `enabled`, `next.enabled` and `guidance.enabled` settings also gate automatic welcomes. Players need `onembcmi.global.next` and `onembcmi.global.guidance`, plus the participating feature's normal access. `/next welcome` uses next-step access, and the welcome toggle uses guidance access. No new permission node is required.
-
-The source is `welcome`, with the stable hint key **`welcome:resume`**. The dedicated toggle reuses its saved hide/restore preference, so existing Hidden/Recent pages and controls agree. Guidance history and preferences remain in the existing asynchronous guidance store; the goal stays in the focus store. No new player profile schema is introduced. Invalid saved data fails closed. As with other optional hints, a crash before a delivery-history save finishes can allow a later repeat; this channel grants no rewards.
-
-`WelcomeService` is the only join coordinator. Providers contribute cached snapshots through the existing focus and next-step registries; they must not send their own welcome. `NextStep.forWelcome(true)` is an explicit opt-in for a `CONTINUE` card with verified ongoing or paused progress. The seven-argument constructor remains available and defaults to no continuation opt-in. `READY` cards continue to mean earned, currently claimable rewards after the existing delivery-safety checks.
-
-Selection, lifecycle checks, rendering and navigation run on Paper's main thread. Reading providers must stay bounded and nonblocking. They must not load profiles, query databases or services, load chunks, assign goals, persist progress or perform gameplay. The existing dedicated focus and guidance stores do their disk work asynchronously. The settings button uses the shared inventory holder, session identity, input guards, deferred click checks and save confirmation.
-
-API verification used the live [Paper documentation index](https://docs.papermc.io/llms.txt), official [scheduling guidance](https://docs.papermc.io/paper/dev/scheduler/) and exact-target [Paper 26.2 PlayerJoinEvent API](https://jd.papermc.io/paper/26.2/org/bukkit/event/player/PlayerJoinEvent.html).
-
-## Verification
-
-`WelcomeSelectionTest` covers priority, empty input, explicit opt-in, completed/paused pins, one additional reward, refreshed snapshots and timing boundaries. The isolated `welcomeProbeJar` exercises real Paper command, inventory and scheduler paths with synthetic players and private data stores, including the real AutoSell, Passport, JourneyMap and PlayerTodo providers, dormant Forage, delayed delivery, repeat persistence, stale links, settings changes and unreadable focus data.
-
-Tracking: [COMM-10, issue #46](https://github.com/mrfdev/1MB-Library/issues/46). Real-client presentation, the surrounding server login messages and gameplay acceptance remain on the [focused welcome checklist](../checklist.md#focused-welcome-comm-10-order-11). The probe is test-only and must be removed after the server stops.
-
-Local verification completed on 2026-09-07 in canonical **build 618**: **1,257 JUnit tests**, zero failures/errors, one existing skip; **79 isolated Paper checks** passed. All **64 managed JARs** matched the canonical artifacts before and after. The server stopped cleanly and the temporary probe was removed. See the [verification evidence](../.scratch/communication/verification-618/README.md). Public-docs publication and owner client acceptance remain pending.
-
-## Collect community contributions
-
-Collect also contributes a started, unfinished community goal as a verified continuation. A pinned community goal has the usual priority, uses the shared total and identifies your own saved contribution. Completed goals do not become unfinished return work. See [Community contribution](community-contribution.md).

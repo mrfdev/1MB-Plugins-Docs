@@ -1,6 +1,6 @@
 ---
 title: "StaffCenter Administration"
-description: "Setup, permissions, recovery, and operation of StaffCenter."
+description: "Staff guide to StaffCenter commands and permissions."
 ---
 
 StaffCenter is the single `1MB-Lib-StaffCenter` JAR for the staff dashboard, WarningLens moderation review, and Profile identity review. It uses the `1MB-CMIAPI-StaffCenter` Paper identity and shares the CMI and CMILib integrations across the three tools.
@@ -10,6 +10,8 @@ StaffCenter is the single `1MB-Lib-StaffCenter` JAR for the staff dashboard, War
 | StaffCenter | `/staffcenter inspect <player>` | CMI-backed dashboard with permission-gated moderation, balance, locations, and homes. |
 | [WarningLens](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/warninglens.md) | `/staffcenter warnings inspect <player>` | Warning counts, punishment context, and recent observed moderation events. |
 | [Profile](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/profile.md) | `/staffcenter profile <target>` | Java and Bedrock identity context, known names, staff notes, and Markdown reports. |
+
+[Profile join history](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/profile.md#join-history) defaults to on when Profile is active. Use `/profile client status` to check it. [Online inspection](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/profile.md#online-client-diagnostics) starts dormant and has its own temporary switch, `/profile client enable`.
 
 The dashboard and WarningLens inspect CMI state without issuing punishments. Authorized Profile users can record staff notes and other review context in shared playerdata.
 
@@ -21,6 +23,7 @@ The dashboard and WarningLens inspect CMI state without issuing punishments. Aut
 - Show online/offline status, UUID, current name, and last known name data.
 - Show CMI AFK state, vanish state, jail state, mute/shadow mute state, balance, warning count, playtime, and rank where available.
 - Show last known location and death location if permission allows.
+- Show a read-only mining summary from [1MB-CoreProtect](/player-guides/plugins/coreprotect/) when available.
 - Show recent StaffCenter lookups during this server runtime.
 - Filter recent lookup history by inspected section.
 - Show total and recent lookup counts by section.
@@ -48,6 +51,7 @@ The dashboard and WarningLens inspect CMI state without issuing punishments. Aut
 /staffcenter dashboard <action>
 /staffcenter warnings <action>
 /staffcenter profile <action>
+/staffcenter profile client status
 /staffcenter admin module <dashboard|warnings|profile> <true|false>
 /staffcenter admin reload [dashboard|warnings|profile]
 ```
@@ -57,17 +61,17 @@ The `<player>` shortcut prints the text dashboard. Use `/staffcenter inspect <pl
 Useful examples:
 
 ```text
-/staffcenter Notch
-/staffcenter inspect Notch all
-/staffcenter inspect Notch moderation
-/staffcenter inspect Notch locations
+/staffcenter Alex
+/staffcenter inspect Alex all
+/staffcenter inspect Alex moderation
+/staffcenter inspect Alex locations
 /staffcenter recent
 /staffcenter stats
-/staffcenter find Notch
+/staffcenter find Alex
 /staffcenter dump all
 /staffcenter modules
 /staffcenter warnings recent warn
-/staffcenter profile history Notch
+/staffcenter profile history Alex
 ```
 
 Global library examples:
@@ -88,11 +92,18 @@ onembcmi.staffcenter.view.location
 onembcmi.staffcenter.view.economy
 onembcmi.staffcenter.view.moderation
 onembcmi.staffcenter.view.homes
+onembcmi.staffcenter.view.mining
 onembcmi.staffcenter.admin
 onembcmi.staffcenter.admin.reload
 ```
 
 `onembcmi.staffcenter.use` grants access to `/staffcenter modules`. `onembcmi.staffcenter.admin` grants the host module switches and admin reload. Routed commands keep the permissions documented by [WarningLens](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/warninglens.md#permissions) and [Profile](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/profile.md#permissions), including separate grants for warning reasons, IP signals, public ban-list signals, and profile edits.
+
+### Mining review
+
+Use `/staffcenter inspect <player>` or the `all` section. Alongside the usual `use` and `inspect` permissions, the viewer needs `onembcmi.staffcenter.view.mining` (registered by 1MB-CoreProtect) and the corresponding investigation permissions. The add-on checks each grant before showing the latest alert, open case count or links to statistics, veins, live suspicion, markers, history and cases. Opening a link checks access again. A score calls for review and does not establish wrongdoing.
+
+The dashboard uses the inspected CMI account's UUID and a cached summary. It never requests a history scan or adds case notes to lookup records, exports or placeholders. The dashboard continues to work without the add-on and omits unavailable tools. To hide mining for everyone, set `summary.show-mining` to `false` and run `/staffcenter reload`.
 
 ## Placeholders
 
@@ -110,75 +121,3 @@ onembcmi.staffcenter.admin.reload
 ```
 
 WarningLens and Profile keep the `%onembcmi_warninglens.*%` and `%onembcmi_profile.*%` placeholder namespaces.
-
-## Config
-
-Host controls in `plugins/1MB-CMIAPI/StaffCenter/host.yml`:
-
-```text
-enabled
-modules.staffcenter.enabled
-modules.warninglens.enabled
-modules.profile.enabled
-```
-
-Dashboard settings stay in `plugins/1MB-CMIAPI/StaffCenter/config.yml`:
-
-```text
-summary.show-balance
-summary.show-warnings
-summary.show-playtime
-locations.enabled
-homes.max
-recent.max
-output.recent-per-page
-dump.max-records
-```
-
-On migration, each missing module switch takes its value from the corresponding legacy `enabled` setting when present. On a fresh installation the host and Profile start active, and the dashboard and WarningLens start dormant. Use `/staffcenter modules` to check the configured and runtime states, then `/staffcenter admin module <dashboard|warnings|profile> <true|false>` to change one switch. Use `/staffcenter admin reload <dashboard|warnings|profile>` after editing that module's retained configuration. `/staffcenter debug reload` reloads the host and its modules, and `/staffcenter dashboard debug reload` reloads just the dashboard. `/1mblib config staffcenter` shows host controls. `/staffcenter dashboard debug config` shows the dashboard settings.
-
-## Upgrade and Data
-
-Stop Paper, back up the existing suite and `plugins/1MB-CMIAPI/`, and install the complete tested suite containing `1MB-Lib-StaffCenter`. Move any standalone Profile and WarningLens JARs out of the plugin load path before restarting.
-
-| Data | Location relative to `plugins/1MB-CMIAPI/` |
-| --- | --- |
-| Host and module switches | `StaffCenter/host.yml` |
-| Dashboard settings | `StaffCenter/config.yml` |
-| Module settings | `WarningLens/config.yml`, `Profile/config.yml` |
-| Translations | `CMIAPILIB/translations/staffcenter.yml`, `CMIAPILIB/translations/warninglens.yml`, `CMIAPILIB/translations/profile.yml` |
-| Dumps and exports | `CMIAPILIB/cache/plugins/staffcenter/`, `CMIAPILIB/cache/plugins/warninglens/`, `CMIAPILIB/cache/plugins/profile/` |
-| Profile notes and identity history | `CMIAPILIB/playerdata/<uuid>.yml` under `profile.*` |
-
-Keep these directories in place. Dashboard lookup history and recent observed WarningLens events are kept in memory during the server session. Existing exports remain on disk. See the [installation guide](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/installation.md#upgrade-to-the-combined-staffcenter) for the rollout and rollback steps.
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- `CMIUser`
-- player manager lookups
-- warning, jail, vanish, AFK, economy, rank, playtime, and home data where exposed safely
-
-CMILib:
-
-- Required alongside CMI for the shared integration stack.
-
-CMI:
-
-- CMI remains the source of truth for player status, moderation state, homes, warnings, and economy.
-
-Paper:
-
-- command sender support for player and console
-- modern text output
-
-## Safety
-
-Review and report access should stay limited to staff with the specific permissions required for those actions. Keep exported profiles and moderation history in restricted staff storage.
-
-## Shared Library Usage
-
-StaffCenter uses `1MB-CMIAPI-LIB` for feature registration, config-backed display toggles, translation defaults, permission checks, tab filtering, and global debug/config commands.
-
-[Plugin index](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/README.md)

@@ -4,6 +4,7 @@ import { cp, mkdir, readFile, realpath, rename, rm, writeFile } from 'node:fs/pr
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { publishLibraryGuides } from './library-guides.mjs';
 import {
   loadRegistry,
   assertSafeRelativePath,
@@ -140,18 +141,30 @@ async function syncProject(project, explicitSource = null) {
   await mkdir(stagingRoot, { recursive: true });
 
   try {
-    const publicReadme = manifest?.public_readme
-      ? path.join(docsRoot, assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`))
-      : path.join(sourceRoot, 'README.md');
-    if (!await pathIsFile(publicReadme)) {
-      throw new Error(`Public README is missing for ${project.id}: ${publicReadme}`);
+    if (project.id === 'cmi-api') {
+      await publishLibraryGuides(sourceRoot, stagingRoot, publicDocsExclusions);
+      for (const required of [
+        'README.md', 'plugins/README.md', 'player-navigation.md', 'features.md',
+        'commands.md', 'permissions.md', 'placeholders.md',
+      ]) {
+        if (!await pathIsFile(path.join(stagingRoot, 'docs', required))) {
+          throw new Error(`Library selection is missing docs/${required}`);
+        }
+      }
+    } else {
+      const publicReadme = manifest?.public_readme
+        ? path.join(docsRoot, assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`))
+        : path.join(sourceRoot, 'README.md');
+      if (!await pathIsFile(publicReadme)) {
+        throw new Error(`Public README is missing for ${project.id}: ${publicReadme}`);
+      }
+      await cp(publicReadme, path.join(stagingRoot, 'README.md'));
+      await cp(docsRoot, path.join(stagingRoot, 'docs'), {
+        recursive: true,
+        filter: (source) => !source.endsWith('.DS_Store')
+          && !isExcludedDoc(source, docsRoot, publicDocsExclusions),
+      });
     }
-    await cp(publicReadme, path.join(stagingRoot, 'README.md'));
-    await cp(docsRoot, path.join(stagingRoot, 'docs'), {
-      recursive: true,
-      filter: (source) => !source.endsWith('.DS_Store')
-        && !isExcludedDoc(source, docsRoot, publicDocsExclusions),
-    });
 
     for (const requiredPrivateDoc of project.requiredPrivateDocs ?? []) {
       const guardedTarget = path.join(stagingRoot, 'docs', requiredPrivateDoc);
@@ -168,12 +181,15 @@ async function syncProject(project, explicitSource = null) {
     const requiredExclusionSummary = (project.requiredPrivateDocs ?? []).length > 0
       ? project.requiredPrivateDocs.map((entry) => `\`docs/${entry}\``).join(', ')
       : 'none';
-    const readmeSource = manifest?.public_readme
+    const readmeSource = project.id === 'cmi-api' ? 'public-docs/README.md' : manifest?.public_readme
       ? `docs/${assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`)}`
       : 'README.md';
+    const coverage = project.id === 'cmi-api'
+      ? '- Copied files: reviewed public guides and selected sections only\n- Required private exclusions checked: ' + project.requiredPrivateDocs.length
+      : `- Copied files: public \`README.md\` and \`docs/\`\n- Source-declared private docs exclusions: ${exclusionSummary}\n- Public-repository required private docs exclusions: ${requiredExclusionSummary}`;
     await writeFile(
       path.join(stagingRoot, 'SYNCED_FROM.md'),
-      `# Synced Source\n\nThis namespace is a public documentation-only copy from the source project registered as \`${project.id}\`.\n\n- Project: \`${project.name}\`\n- Project id: \`${project.id}\`\n- Source repository: \`${project.repository ?? 'not published'}\`\n- Source commit: \`${sourceCommit}\`\n- Source state: \`${sourceState}\`\n- Public README source: \`${readmeSource}\`\n- Copied files: public \`README.md\` and \`docs/\`\n- Source-declared private docs exclusions: ${exclusionSummary}\n- Public-repository required private docs exclusions: ${requiredExclusionSummary}\n- Excluded on purpose: source code, jars, servers, databases, task logs, and internal checklists\n\nOnly \`project-docs/${project.id}/\` is replaced when this source is synchronized. Other project namespaces remain untouched.\n`,
+      `# Synced Source\n\nThis namespace is a public documentation-only copy from the source project registered as \`${project.id}\`.\n\n- Project: \`${project.name}\`\n- Project id: \`${project.id}\`\n- Source repository: \`${project.repository ?? 'not published'}\`\n- Source commit: \`${sourceCommit}\`\n- Source state: \`${sourceState}\`\n- Public README source: \`${readmeSource}\`\n${coverage}\n- Excluded on purpose: source code, jars, servers, databases, task logs, and internal checklists\n\nOnly \`project-docs/${project.id}/\` is replaced when this source is synchronized. Other project namespaces remain untouched.\n`,
     );
 
     await rm(targetRoot, { recursive: true, force: true });

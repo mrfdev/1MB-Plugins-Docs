@@ -107,10 +107,10 @@ Global library examples:
 /kitstreak claim all
 /kitstreak claim daily 7
 /kitstreak top daily
-/kitstreak admin inspect mrfloris
-/kitstreak admin reset mrfloris track daily
-/kitstreak admin reset mrfloris kit starter
-/kitstreak admin reset mrfloris all
+/kitstreak admin inspect Alex
+/kitstreak admin reset Alex track daily
+/kitstreak admin reset Alex kit starter
+/kitstreak admin reset Alex all
 /kitstreak admin reload
 ```
 
@@ -163,86 +163,11 @@ Default access:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_kitstreaks.current.streak%
-papi parse mrfloris %onembcmi_kitstreaks.current.health%
-papi parse mrfloris %onembcmi_kitstreaks.track.daily.streak%
-papi parse mrfloris %onembcmi_kitstreaks.kit.starter.best%
+papi parse Alex %onembcmi_kitstreaks.current.streak%
+papi parse Alex %onembcmi_kitstreaks.current.health%
+papi parse Alex %onembcmi_kitstreaks.track.daily.streak%
+papi parse Alex %onembcmi_kitstreaks.kit.starter.best%
 ```
-
-## Config
-
-Generated at:
-
-```text
-plugins/1MB-CMIAPI/KitStreaks/config.yml
-```
-
-Important config keys:
-
-```yaml
-enabled: true
-debug: false
-time:
-  zone: Europe/Amsterdam
-output:
-  page-size: 8
-tracking:
-  tracked-kits: []
-  ignored-kits:
-  - vote_tokens
-  ignored-kit-prefixes:
-  - vote_tier_
-  count-events-without-items: true
-  one-streak-step-per-day: true
-guidance:
-  reminders-enabled: true
-streak:
-  max-gap-days: 1
-  default-track: daily
-tracks:
-- "daily|Daily Kit Path|*|7,14,21,28,365|Claim any tracked CMI kit on schedule for long-term milestones."
-- "starter|Starter Kit Path|starter,newbie,tools|7,14,21,28|Prepared track for starter-style kits if those names exist."
-- "events|Event Kit Path|event,seasonal,holiday|7,14,21,28|Prepared track for event and seasonal kits."
-rewards:
-  enabled: false
-  require-claim: true
-  descriptions: []
-  commands:
-  - "daily|7|cmi money give {player} 250"
-  - "daily|28|cmi toast {player} -t:goal -icon:chest 28 day kit streak"
-top:
-  limit: 10
-```
-
-Track format:
-
-```text
-id|display name|kit selectors|milestones|description
-```
-
-`kit selectors` can be:
-
-- `*` for all tracked kits
-- a comma-separated list of normalized CMI kit names, such as `starter,newbie,tools`
-
-Reward command format:
-
-```text
-track|milestone-days|console command;second console command
-```
-
-Optional player-facing descriptions use the `rewards.descriptions` list, for example `daily|7|A bonus supply bundle`. Keep descriptions aligned with reward commands. Missing descriptions use a generic reward label, never a guessed amount.
-
-Reward command placeholders:
-
-```text
-{player}
-{uuid}
-{track}
-{milestone}
-```
-
-Rewards are disabled by default. With `rewards.enabled: true` and `rewards.require-claim: true`, players use `/kitstreak claim`. With `rewards.require-claim: false`, configured reward commands run once when the milestone is earned.
 
 ## How Streaks Work
 
@@ -266,105 +191,3 @@ With `tracking.one-streak-step-per-day: true`, repeated claims of the same kit o
 `streak.max-gap-days` controls how strict streak continuation is. The default `1` means a player must claim on consecutive calendar days. Higher values can create a softer rhythm for event kits or weekly-style tracks. A value of `3` permits two extra missed dates; the midnight after the third date closes the continuation window. Boundaries use `time.zone`, including daylight-saving changes.
 
 VoteTokens reward kits are ignored by default through `tracking.ignored-kit-prefixes: [vote_tier_]`. These kits are CMI-kit delivery commands for GUI trades, not player `/kit` claims, so they should not advance KitStreaks even when an operator or admin has access to the kit.
-
-## Data
-
-KitStreaks writes to shared long-lived playerdata:
-
-```yaml
-uuid: "player-uuid"
-name: "PlayerName"
-kitstreaks:
-  total-claims: 12
-  last-kit: "starter"
-  last-track: "daily"
-  last-claim-at: "2026-04-26T00:00:00Z"
-  claimed-rewards:
-  - "daily:7"
-  tracks:
-    daily:
-      current: 7
-      best: 7
-      total-claims: 9
-      last-date: "2026-04-26"
-      last-at: "2026-04-26T00:00:00Z"
-      last-kit: "starter"
-      days:
-      - "2026-04-20"
-      - "2026-04-21"
-      earned-milestones:
-      - "7"
-  kits:
-    starter:
-      current: 3
-      best: 3
-      total-claims: 3
-```
-
-## CMI / CMILib Usage
-
-CMI:
-
-- Uses `CMIUserKitAcquireEvent` to detect CMI kit claims.
-- Uses `CMI.getInstance().getKitsManager().getKitMap()` for `/kitstreak kits` discovery and tab completion.
-- Does not edit CMI kit config, kit cooldowns, or CMI kit usage data.
-
-CMILib:
-
-- CMILib is a required runtime dependency through the project stack.
-- This first pass does not use CMILib GUI APIs.
-
-Paper:
-
-- Uses Paper/Bukkit listeners, commands and shared GUI/session handling. A minute-based reminder check reads cached state; new guidance profile loads use a bounded background worker.
-- Uses Adventure/MiniMessage output through shared message helpers.
-
-Shared Library:
-
-- Feature registration and dependency health.
-- Permission checks.
-- Config defaults and reload.
-- Translation defaults.
-- Placeholder routing.
-- Paginated list rendering.
-- Shared UUID playerdata load/save.
-- Plugin-scoped playerdata cleanup support.
-
-## Safety Notes
-
-- Kit, track, and reward ids are normalized to lowercase letters, numbers, `_`, and `-`.
-- Player-facing commands never execute arbitrary typed command text.
-- Reward commands are trusted admin config only and have length limits.
-- Manual and automatic milestone rewards share one durable idempotency receipt per player/reward id. Claim state is saved before commands run, and interrupted delivery remains visible through `/kitstreak debug transactions`.
-- Admin reset can remove all KitStreaks playerdata or just one track/kit section.
-- The plugin stores only its own `kitstreaks` section in shared playerdata.
-- CMI remains the source of truth for whether a kit can actually be claimed.
-
-## Testing Checklist
-
-```text
-/kitstreak info
-/kitstreak status
-/kitstreak tracks
-/kitstreak kits
-/kitstreak calendar daily
-/kitstreak rewards
-/kitstreak claim all
-/kitstreak top daily
-/kitstreak admin inspect mrfloris
-/kitstreak admin reload
-/1mblib debug plugin kitstreaks all
-papi parse mrfloris %onembcmi_kitstreaks.track.daily.streak%
-```
-
-Manual things to verify:
-
-- Claim a real CMI kit and confirm `/kitstreak status` updates.
-- Trigger a VoteTokens reward kit such as `vote_tier_2_layer_1_item_3` and confirm KitStreaks does not update.
-- Claim the same kit twice on the same day and confirm the streak does not double-step when configured.
-- Check `/kitstreak calendar daily` after several claims.
-- Add a real kit name to a custom track and confirm that track updates.
-- Enable rewards on a disposable test server and confirm a milestone reward can only be claimed once.
-- Confirm `/1mblib debug plugin kitstreaks all` lists current commands, permissions, placeholders, and config.
-
-[Plugin index](README.md)

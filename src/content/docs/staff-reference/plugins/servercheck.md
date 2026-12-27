@@ -1,6 +1,6 @@
 ---
 title: "ServerCheck Administration"
-description: "Setup, permissions, recovery, and operation of ServerCheck."
+description: "Staff guide to ServerCheck commands and permissions."
 ---
 
 ServerCheck packages PluginVersions, UpdateSmoke, StartupDoctor, Hoppers, SparkReviewer, and WorldSnapshot in the `1MB-Lib-ServerCheck` JAR. Use it to check dependencies, run post-update checks, investigate server performance, and compare world settings. Hoppers and SparkReviewer share one Spark profiling controller.
@@ -65,16 +65,6 @@ The host summary requires `onembcmi.servercheck.use`. Host debug, reload, and mo
 
 ServerCheck imports a module's legacy `enabled` value when its lifecycle setting is first created and the old config exists. It then uses the switch in `plugins/1MB-CMIAPI/ServerCheck/config.yml`. On a fresh installation, PluginVersions and Hoppers start active. UpdateSmoke, StartupDoctor, SparkReviewer, and WorldSnapshot start dormant. Each bare WorldSnapshot compatibility command captures a fresh baseline when the module is active. Both command routes use the existing `onembcmi.worldsnapshot.*` grants.
 
-## Data
-
-Each module continues to use its existing settings under `plugins/1MB-CMIAPI/<ModuleName>/`. Their translations stay under `plugins/1MB-CMIAPI/CMIAPILIB/translations/`, and StartupDoctor and UpdateSmoke reports stay under `plugins/1MB-CMIAPI/CMIAPILIB/cache/plugins/` in their respective subdirectories. PluginVersions keeps the existing database, inventory history, manually curated URLs, and exports at their configured paths. Hoppers keeps its reports, notes, attachments, and hotspot history in `CMIAPILIB/cache/plugins/hoppers/`. SparkReviewer keeps its named snapshots and reports in `CMIAPILIB/cache/plugins/sparkreviewer/`. WorldSnapshot keeps its dumps in `CMIAPILIB/cache/plugins/worldsnapshot/`. Existing module placeholders retain their identifiers, including the dedicated `%pluginversions_*%` expansion.
-
-## Upgrade
-
-Stop Paper and install the complete tested suite containing `1MB-Lib-ServerCheck`. Move the standalone WorldSnapshot JAR out of the plugin load path. If you are upgrading from before the earlier merges, also move out the standalone Hoppers, SparkReviewer, PluginVersions, UpdateSmoke, and StartupDoctor JARs. Keep all existing data directories, translations, and cache reports. After restarting Paper, use `/servercheck status` to verify the imported module states. To roll back, stop Paper and restore the previous complete suite. Review the legacy enable settings before restarting.
-
-[PluginVersions reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/pluginversions.md) · [UpdateSmoke reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/updatesmoke.md) · [StartupDoctor reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/startupdoctor.md)
+## Module references
 
 [Hoppers reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/hoppers.md) · [SparkReviewer reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/sparkreviewer.md) · [WorldSnapshot reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/worldsnapshot.md)
-
-[WorldSnapshot upgrade](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/installation.md#upgrade-worldsnapshot-to-servercheck) · [Hoppers and SparkReviewer upgrade](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/installation.md#upgrade-hoppers-and-sparkreviewer-to-servercheck)

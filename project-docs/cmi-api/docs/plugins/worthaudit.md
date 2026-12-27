@@ -41,9 +41,3 @@ The host reads `plugins/1MB-CMIAPI/WorthAudit/config.yml`. On first setup, it im
 | Reports and previews | `CMIAPILIB/cache/plugins/worthhelper/` and `CMIAPILIB/cache/plugins/worthdrift/` |
 
 Sale statistics cover the current server session. Shop previews write to the audit cache for review in the ShopGUI+ catalog workflow. `shop skip` updates the audit config, and `sales ignore` updates the ignored-material data.
-
-## Upgrade from separate JARs
-
-During the stopped-server suite update, remove the standalone WorthHelper and WorthDrift JARs and install WorthAudit with the rest of the tested suite. Keep the directories above and update saved commands and runbooks to use `/worthaudit`. The original guide pages below document the two modules inside WorthAudit.
-
-[Recipe and trade settings](worthhelper.md) · [Sale and shop settings](worthdrift.md)

@@ -45,13 +45,3 @@ Reward previews distinguish a saved milestone, no separate payout, disabled payo
 The reminder uses the shared `/guidance` service: Normal/Fewer spacing, Off, Later, Hide, channel choice and RecordingMode quiet controls all apply. Shared saved delivery history and the current runtime's remembered date suppress repeat reminders for that calendar date; reconnecting or reloading does not intentionally reset that history. Queued reminders recheck the date, track, claim state, permissions, feature availability and configuration before delivery. A claim that secures the day invalidates an old queued reminder.
 
 The due hint appears as **A kit streak day is due** in guidance controls. Its stable key is `kitstreaks:due`. Requested guide/status replies and acknowledgement of a recorded claim remain available with optional hints off.
-
-## Availability and storage
-
-Dormant, disabled or invalid KitStreaks cannot contribute actionable guidance. Debug does not bypass those gates. New guidance profile reads use a bounded background worker; rendering and CMI/player checks stay on the server thread. A newer cached claim or staff edit takes precedence over a background read. Closed/replaced views, quit/reconnect and lifecycle changes invalidate stale callbacks.
-
-An unreadable profile gives a retry/help message instead of an invented zero streak. Failed claim persistence suppresses the secured acknowledgement and further guidance until a successful save. Existing gameplay and reward persistence keep their established behavior; no new reward or claim is performed by a preview or reminder.
-
-This is the KitStreaks adoption of COMM-09. Other streak features can adopt the same calendar and shared reminder pattern after their own qualifying-action rules are reviewed.
-
-Tracking: [issue #45](https://github.com/mrfdev/1MB-Library/issues/45). Local verification and real-client acceptance are recorded in [the checklist](../checklist.md#streak-guidance-comm-09-order-10).

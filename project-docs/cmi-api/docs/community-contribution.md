@@ -49,30 +49,3 @@ The community view requires Collect **use** and **stats** access. Item navigatio
 The goal identity includes the event id, dates, target, multiplier and effective force-open/date-test definition. A changed event or goal definition invalidates old actions and pins through the shared guidance checks. Week changes keep the same event goal while changing the current accepted items. Old pins remain available for review; they never silently become another event's goal.
 
 The page uses the shared server-owned inventory/session handling, cancelled unsupported input and deferred actions. Buttons recheck current access and event state. Opening the page, following its information links, using `/next` or pinning a goal does not submit items, trade keepsakes, claim a reward or advance progress.
-
-## Server and implementation notes
-
-Existing Collect settings remain authoritative:
-
-- `community.enabled`: allows the community goal.
-- `community.target-score`: the shared target, default `100000`; guidance requires a positive value.
-- `community.point-booster`: the configured base-item multiplier, default `1.10`; guidance requires a finite value.
-- `community.display-on-index`: shows the community entry on the Collect overview. The command remains available when this tile is hidden.
-
-No new score store, reward journal or player schema is introduced. A background index reads existing UUID profiles on activation/reload, then every successful Collect profile save replaces that player's indexed totals. Submissions, duplicate exchanges, explicit resets and score caps therefore use the same saved data. Saves that happen during a read take precedence over the earlier snapshot. Old reads cannot publish after a replacement load or shutdown.
-
-Aggregate discovery includes profiles with backup or quarantine records, so a missing or corrupt established profile cannot silently disappear and reduce the community total on retry. An incomplete read makes the whole guidance snapshot unavailable until repaired. This may require staff to restore a shared profile before community guidance can resume.
-
-All new views and next/focus/welcome providers read the index on the main thread without file scans, profile creation, new submissions or gameplay effects. Disk reads run separately and return to the main thread before touching players or menus. This communication change preserves Collect's existing transaction and scoring implementation; it does not migrate those older action/storage paths. Restore or externally edit profiles only through the normal stopped-server recovery workflow, then restart Collect to reload its data.
-
-There is no new optional hint provider or notification budget. The one shared focused welcome handles return guidance. Contribution receipts are direct results of player actions, so optional-hint settings do not hide a successful submission or recovery response.
-
-API checks used the live [Paper documentation index](https://docs.papermc.io/llms.txt), official [scheduling guidance](https://docs.papermc.io/paper/dev/scheduler/) and the exact [Paper 26.2 PlayerInventory API](https://jd.papermc.io/paper/26.2/org/bukkit/inventory/PlayerInventory.html).
-
-## Verification
-
-The focused tests cover real remaining work, floor percentages, crossing boundaries, multiplier precision, no-benefit goals, score caps, cache replacement and reset, saves during reads, stale load generations and corrupt/missing profiles with recovery data. The isolated `communityProbeJar` uses synthetic players, real Paper inventories and private Collect transactions to check views, safe navigation, focus/welcome integration, finalized submissions/exchanges, rejected actions and item metadata.
-
-Canonical suite build **620** synchronized all **64 managed JARs** and passed **1,280 tests** with zero failures/errors and one existing skip. The maintained Paper **26.2 build 121** server passed **65 isolated community checks** and stopped cleanly on **2026-09-07**. The temporary probe was removed; the original plugin inventory and managed-JAR hashes were unchanged. These checks use private synthetic profiles; real-client presentation and gameplay acceptance remain pending.
-
-Tracking: [COMM-11, issue #47](https://github.com/mrfdev/1MB-Library/issues/47). Real-client presentation and gameplay acceptance are tracked in the [community contribution checklist](../checklist.md#community-contribution-comm-11-order-12). The probe is test-only and must be removed after the test server stops.

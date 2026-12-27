@@ -39,9 +39,9 @@ Useful examples:
 ```text
 /economyguardian
 /economyguardian status
-/economyguardian player mrfloris
+/economyguardian player Alex
 /economyguardian player .BedrockPlayer
-/economyguardian player 00000000-0000-0000-0009-01abcdef1234
+/economyguardian player <player-uuid>
 /economyguardian anomalies
 /economyguardian anomalies 2
 /economyguardian reload
@@ -83,63 +83,3 @@ onembcmi.economyguardian.admin.reload
 %onembcmi_economyguardian.last.signal%
 %onembcmi_economyguardian.cache.size%
 ```
-
-## Config
-
-Important config paths:
-
-```text
-enabled
-debug
-output.page-size
-recent.max
-anomalies.max
-thresholds.spike-absolute
-thresholds.negative-absolute
-thresholds.spike-percent
-thresholds.path-events
-thresholds.path-total
-```
-
-Path-volume warnings include the payment that reaches both the event-count and absolute-total thresholds. With the defaults, ten deposits of 5,000 flag the tenth deposit. Both totals accumulate for each action/source pair during the current runtime; they are not a time-window or per-item detector. Concurrent CMI events update and classify each path together.
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- `CMIUserBalanceChangeEvent` provides target user, source user, action type, previous balance, and new balance.
-
-CMI:
-
-- CMI remains the source of truth for balances and economy actions.
-- EconomyGuardian only observes and reports the event data CMI exposes.
-- Paper 26.3 items such as poplar need no item whitelist here. The plugin does not parse `Worth.yml` or inspect sold materials.
-- AutoSell payouts through the installed CMI Vault provider generate balance-change events. These are generic `Deposit/system` observations, without the sold material or an AutoSell-specific source label.
-
-CMILib:
-
-- CMILib remains a required runtime dependency through the CMI stack and shared library.
-
-Vault:
-
-- Vault loaded state is displayed for support context, but version 1 does not mutate balances through Vault.
-
-Paper:
-
-- Paper command, plugin metadata, event, filesystem, YAML, and Adventure MiniMessage APIs are used.
-
-## Data
-
-EconomyGuardian keeps runtime records in memory. It exposes cache size through the shared cache path but does not write long-term economy history in version 1.
-
-Player lookup uses only those runtime records. Names match exactly, ignoring case while retaining Bedrock prefixes; partial names and nicknames are not resolved. The latest observed name replaces the lookup name after a rename, and the UUID retains the accumulated history. UUID input must use its full canonical form. Unknown or ambiguous identities do not select an account, and events without an authoritative target UUID are ignored. Lookup does not query Mojang or another profile service. Player summaries display the recorded UUID; name completion requires both `use` and `view` permissions.
-
-## Safety
-
-EconomyGuardian is read-only. It does not cancel CMI events, modify balances, issue payments, edit CMI worth values, or execute configured commands.
-
-## Shared Library Usage
-
-EconomyGuardian uses `1MB-CMIAPI-LIB` for feature registration, strict permission checks, config defaults, translation defaults, MiniMessage output styling, PlaceholderAPI routing, tab filtering, paginated list rendering, shared cache paths, and debug metadata.
-
-[Plugin index](README.md)

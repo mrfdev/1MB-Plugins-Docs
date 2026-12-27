@@ -108,7 +108,7 @@ Use `/sheep debug cleanup <uuid|player>` with the feature admin permission or di
 A supplied UUID must be the player's actual canonical server UUID. A name must exactly match a locally known real username, ignoring case and preserving any Floodgate prefix such as `.`. Nicknames, ambiguous matches and unknown names are rejected; no external identity lookup or name-based LuckPerms command is used. An actual UUID can repair an offline record even when the name is no longer in the local cache.
 
 ```text
-/sheep debug cleanup mrfloris
+/sheep debug cleanup Alex
 /sheep debug cleanup .BedrockPlayer
 /sheep debug cleanup <actual-server-uuid>
 ```
@@ -240,59 +240,6 @@ The wardrobe GUI lets staff cycle custom scale, inversion, rotating colours, and
 
 A custom target must have scale from 0.5 through 2.0, at least 0.15 away from normal scale 1.0. It must use inversion, rotating colours, or both. Its base dye colour applies before rotation. The same costume is applied to the normal-size decoys, so size remains the dependable clue.
 
-## Reward shop
-
-The menu separates **Point exchanges** into their own row, with **Item kits** below. Offers stay in their category when other offers are disabled. Each offer and its confirmation page show the reward type, cost in Hide and Sheep points, and a preview of what the player receives. Kit previews read the configured CMI template; unavailable templates are clearly labelled.
-
-The generated offers are modest reviewable starting values; tune them to the live server's economy before enabling public claims.
-
-| Offer | Cost in sheep points | Delivery |
-| --- | ---: | --- |
-| `discord-points` | 40 | 10 DiscordChat points |
-| `afk-points` | 40 | 10 AFKShrine tokens |
-| `forage-points` | 40 | 25 Forage points |
-| `autosell-points` | 100 | 1 AutoSell Broker Point |
-| `appreciation-points` | 200 | 1 Appreciation Point |
-| `pocket-snacks` | 6 | `hideandseek_pocket_snacks`: 2 cookies and 1 apple |
-| `picnic` | 20 | `hideandseek_picnic` kit |
-| `wool-basket` | 25 | `hideandseek_wool_basket` kit |
-| `trail-kit` | 35 | `hideandseek_trail_kit` kit |
-| `garden` | 45 | `hideandseek_garden` kit |
-| `shepherd` | 60 | `hideandseek_shepherd` kit |
-
-Offers use `rewards.offers.<id>.enabled`, `cost`, and the applicable `amount` or `kit` settings. The receiving feature must be installed and available. Point transfers use its supported receipt-backed provider. The Broker and Appreciation rates are conservative starting values that staff can tune: one Broker Point costs the same as one default first-place award, while one Appreciation Point costs the same as two. These exchanges credit points only; they do not grant AutoSell sales, broker levels, streaks, Appreciation activity, or sending allowances.
-
-**Woolbur's Pocket Snacks** is the first of six item kits. Its default 6-point cost is affordable after clearing three normal-regular decoys, without finding Woolbur. The supplied template contains two **Woolbur's Pocket Cookies** and one **Woolbur's Crunchy Apple**; staff may customize it, and the shop previews the actual loaded contents. Players may purchase it repeatedly whenever they have enough points and meet the normal claim requirements.
-
-**Every kit claim also requires active Forage and its inventory save-proof service**, alongside CMI's loaded item definitions. This does not require the recipient to own or stand at a Forage Camp. Missing or unsupported save-proof integration blocks the purchase before spending. Command acceptance and an inventory readback alone are not treated as durable delivery.
-
-`config/cmi/kits/hideandseek.yml` contains the six item-only templates for staff review. Install it in CMI's `Kits` directory and load it using the normal CMI configuration workflow. The templates disable ordinary CMI kit access so this shop owns payment and delivery. The shop snapshots exact item stacks and checks whether the entire kit fits before delivery; before/after inventory evidence is retained with its receipt. A provider checkpoint verifies that Paper and, where applicable, Multiverse-Inventories have durably saved the resulting inventory before the receipt is finalized. Checkpoint markers belong to player/provider state, not the reward items. Review them in game before changing their contents or making them live. They contain no newly added unique item identity markers.
-
-Reward claims recheck permission, current world, current offer, balance, provider availability, inventory capacity, and the shared reward-delivery guard. Item claims require AutoSell to be off. Costs and reservations are persisted before delivery. Kit readback enters a reviewable inventory-save state while provider proof is pending; automatic checking finalizes it once the saved inventory is proven. Provider-confirmed cancellation before any effect refunds the cost. Ambiguous outcomes remain reviewable instead of issuing the reward twice.
-
-The supplied templates give 13 selected stacks light-blue Woolbur names and one or two short lore lines, with italics disabled. Only `minecraft:custom_name` and `minecraft:lore` are added; these decorations do not change quantities or gameplay behavior. No unique identifiers or custom PDC are added. Staff can inspect complete loaded items without delivery or payment with `/forage admin kits preview hideandseek_pocket_snacks` (substitute any of the six kit IDs above). Close kit editors before replacing the file, then use CMI's normal configuration reload; `cmi reload kits` is not a dedicated kit-only reload in reviewed CMI 9.8.10.5 or 9.8.11.0. The [25 October integration update record](../compatibility-tests/java-cmi-update-2026-10-25.md) tracks the current provider review and runtime checks.
-
-### Reward world mapping
-
-Map each logical game mode to its actual world names with `rewards.worlds.<logical>`. Names must match the server's loaded worlds. Event world selection is separate.
-
-```yaml
-rewards:
-  worlds:
-    end: [end]
-    nether: [nether]
-    wild: [wild]
-    general: [general]
-    cave: [cave]
-    acid: [acid]
-    oneblock: [oneblock]
-    skyblock: [skyblock]
-    skygrid: [skygrid]
-    chunkblock: [chunkblock]
-```
-
-For a local test setup, use actual names such as `wild: [world]`, `nether: [world_nether]`, and `end: [world_the_end]`. A production server may map `wild: [wild]`. Other unmapped worlds cannot claim rewards. Use exact mappings; a world's environment alone does not authorize claims.
-
 ## Permissions
 
 | Permission | Default | Meaning |
@@ -322,53 +269,6 @@ These values are registered through the Shared Library's PlaceholderAPI expansio
 
 Player values return zero when no player context or ready ledger is available. Placeholder reads use committed in-memory state and perform no filesystem or network lookup. Shared debug catalogs also list these values; `/1mblib debug plugin hideandsheep all` provides the feature's registered metadata.
 
-## Configuration and files
-
-```text
-plugins/1MB-CMIAPI/HideAndSheep/config.yml
-plugins/1MB-CMIAPI/HideAndSheep/state.yml
-plugins/1MB-CMIAPI/HideAndSheep/state.yml.backup
-plugins/1MB-CMIAPI/HideAndSheep/participation.yml
-plugins/CMI/Kits/hideandseek.yml
-```
-
-| Settings | Purpose |
-| --- | --- |
-| `enabled` | Defaults to false; feature lifecycle switch. |
-| `event.spawn.*` (`world`, `x`, `y`, `z`, `yaw`, `pitch`) | Prepared arrival position. Prefer `setspawn` for safe input. |
-| `saved-setups` | Named snapshots of complete round preparation. Manage through `/sheep admin setup`; separate from the progression ledger. |
-| `event.radius` | Horizontal radius, default 128. |
-| `event.duration-seconds` | Search duration, default 360, excluding gathering. |
-| `event.gathering-seconds` | Arrival countdown, default 120; 0 skips it, maximum 600. |
-| `event.first-points` | First-place prize, default 100. |
-| `event.decoys` | Normal-size decoy count, 1–16; default 12. |
-| `event.preset` | Selected costume ID or `custom`; fresh defaults use the `normal_regular` custom costume. |
-| `event.custom.scale`, `upside-down`, `rainbow`, `color` | Custom design fields. |
-| `rewards.worlds.<role>` | Exact permitted reward-world names. |
-| `rewards.offers.<id>.*` | Offer enablement, cost, amount, or kit ID. |
-| `gui.filler-material` | Defaults to `LIGHT_BLUE_STAINED_GLASS_PANE`. |
-
-`participation.yml` contains only the feature's admission leases, withdrawal records and cleanup state; it is separate from points and reward receipts. It does not contain snapshots of a player's other LuckPerms settings. The progression ledger is long-lived data, not disposable cache. Back up config, ledger, and provider journals coherently. Stop the server before manual ledger maintenance. Installing the kit file is a separate reviewed configuration step; suite JAR synchronization does not overwrite CMI configurations or player data. Preserve live kit customizations during this update; the round presets and reset do not replace CMI kit files.
-
-## Persistence and recovery
-
-Player statistics and balances live with event records and reward receipts in one durable ledger. A successful find atomically records the place, points, participation, and wallet change. A reward reservation atomically records its debit and receipt. Filesystem writes run on a bounded serialized worker; Bukkit world, player, entity, and inventory work remains on the server thread.
-
-A decoy clear atomically records the globally cleared sheep, its frozen per-decoy award, participation, and wallet change. The decoy disappears and the celebration starts only after that save succeeds. Ledger schema 5 stores each event's `initial-decoys`, `decoy-points`, reward policy, and gathering/search boundary. The rate is frozen when the round is created, including before gathering, so clearing sheep or later configuration edits cannot change it. Older schema 1–4 records migrate without changing historical awards, balances, or claims: the previous per-decoy rule retains its three-point rate, and rounds under the former first-clear-per-player rule retain their original three-point and zero-point clears. Only newly created rounds use the new count-based rates. Earlier builds cannot read schema 5. A rollback requires a reviewed matching data snapshot, not simply replacing the JAR or overwriting a ledger containing newer rewards.
-
-On restart:
-
-- A gathering or searching event becomes interrupted; neither countdown nor search resumes automatically.
-- Interrupted admission leases are cleaned up against LuckPerms. Pending or failed removal remains recoverable; new entry cannot silently bypass it.
-- A reserved reward whose delivery was never attempted is refunded.
-- An attempted delivery requires review.
-- A confirmed durably delivered reward finalizes without being issued again.
-- Finalized and refunded receipts remain settled.
-
-A malformed authoritative ledger blocks play and purchases. It is not treated as empty progress and does not silently revert to an older balance. Backups remain for careful staff inspection. Restore only a coherent event/wallet/receipt state with the server stopped.
-
-Use `/sheep admin claims [player-uuid]` and `/sheep admin receipt <claim-uuid>` to inspect holds. Use `/sheep admin retry <claim-uuid>` to check the original receipt. A kit retry verifies save proof only and never issues the items again. Waiting kit saves are also checked automatically and finalize after provider proof, including after re-enabling the feature. A native point check requires the original recipient online and eligible. DiscordChat can retry under its original permanent receipt identity. AFKShrine, Forage, AutoSell, and Appreciation only settle a native receipt that proves the original credit completed; absent, compacted, or unresolved evidence requires staff reconciliation without another credit. For a held item delivery, establish whether the player actually received the kit before choosing a resolution. Finalization accepts a delivered reward without issuing it again. Refund is appropriate only when delivery did not happen. Never refund merely because a receipt is pending. Resolve only a `REVIEW` receipt with `/sheep admin resolve <claim-uuid> delivered|refund <evidence note...>` and record the evidence behind that decision.
-
 ## Player FAQ
 
 ### How do I join?
@@ -394,21 +294,3 @@ Spending reduces the available balance. Lifetime earned points, participation, a
 ### Why is my reward blocked?
 
 Check the message for its required world, available points, integration status, inventory space, or AutoSell setting. A previous unresolved delivery blocks another purchase. Ordinary inventory-save waits finalize automatically when proof arrives; ambiguous receipts require staff reconciliation.
-
-## Integrations and API use
-
-The Shared Library supplies feature lifecycle, metadata, permissions, help/debug routes, placeholder registration, hardened GUI sessions, and reward safety. LuckPerms provides the temporary participation subgroup and is required for joining, with UUID-only API operations. CMI supplies reviewed kit item definitions. DiscordChat, AFKShrine, AutoSell, and Appreciation are optional point providers. Forage provides its point exchange and the inventory save-proof service required for all item-kit claims. If Forage is unavailable, event gameplay and other available point exchanges can continue, but kit claims fail closed. PlaceholderAPI is optional for placeholder use; WorldGuard is not required.
-
-Paper's supported API provides sheep scale, dye colours, Adventure names, entity identity, bounding boxes, cancellation-aware listeners, safe chunk/travel operations, and the in-game book, boss bar, sounds, and chat. No NMS or reflective server internals are used. Event props are non-persistent, protected from alteration, and cleaned up on finish or shutdown. Ordinary reward item metadata is retained.
-
-The GUI uses server-owned inventory/session identity and validates action state on every click. Shift-click, drag, number-key swaps, double-clicks, creative actions, offhand swaps, stale sessions, close, quit, and disabled-feature actions are handled by the shared GUI guard.
-
-## Test and operating checklist
-
-Test dormant startup, explicit enabling, rejected unprepared start, gathering travel with no scoring or sheep, the full search timer after gathering, zero-countdown starts, cancelled countdowns, every preset, one custom design, protected interaction, all three places, duplicate touches, empty and partially completed timeouts, interruption, reconnect, and cleanup. Confirm summaries and balances match the accepted finds. Test an unjoined bystander, pending entry, leave and attempted same-round rejoin, death, world change, reconnect, stale cleanup by actual UUID and exact Java/Bedrock name, and expiry/restart recovery. Check CMI wildcard staff, WorldEdit command and compass shortcuts, already-pending TPA, flight, speed, vanish, ender pearls and elytra. Verify that cleanup preserves unrelated LuckPerms data and all earned points.
-
-Review each CMI kit in game. Test point transfers, unavailable integrations, full inventories, AutoSell, all world mappings, stale menu clicks, and interrupted receipt reconciliation. Automated tests and server startup do not replace visual gameplay acceptance with connected Java and Bedrock players.
-
-Compile with the installed Oracle JDK 25 and Java 25 bytecode through `scripts/gradle-oracle.sh`; automated tests and the maintained Paper 26.3 server use the installed Oracle JDK 27. The scripts discover and validate the current installed patch versions on each invocation. Stop that server before `scripts/build-all.sh`; distribute only the complete numbered suite. Stage a manual live handoff with `gradle stageTestedJarsForLive` after gameplay acceptance.
-
-[Documentation index](README.md)

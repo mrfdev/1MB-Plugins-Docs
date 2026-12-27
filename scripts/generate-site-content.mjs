@@ -13,6 +13,37 @@ const publicRepoBlob = 'https://github.com/mrfdev/1MB-Plugins-Docs/blob/main';
 const publicRepoTree = 'https://github.com/mrfdev/1MB-Plugins-Docs/tree/main';
 
 const PLAYER_GUIDE_OVERRIDES = {
+  '1mb-cmiapi-lib': {
+    intro: 'The 1MB Library Core provides shared commands, translations, menus and guidance for the feature plugins.',
+  },
+  discordchat: {
+    intro: 'Linked players can earn DiscordChat EXP by taking part in conversations in the server chat channel.',
+  },
+  chestfinder: {
+    fullSourceGuide: true,
+    includeInCommandIndex: false,
+    commands: [],
+    description: 'Search your own privately locked containers where Chest Finder is enabled.',
+    summary: 'Optional search for items in your own locked storage, where enabled.',
+  },
+  coreprotect: {
+    fullSourceGuide: true,
+    includeInCommandIndex: false,
+    description: 'Review ore history and mining reports with the tools available to authorized staff.',
+    summary: 'Mining history and ore reports for authorized staff.',
+  },
+  joinguard: {
+    fullSourceGuide: true,
+    includeInCommandIndex: false,
+    description: 'How authorized staff can review a JoinGuard alert in context.',
+    summary: 'Staff review of unusual activity after a player joins.',
+  },
+  nosplitlines: {
+    fullSourceGuide: true,
+    includeInCommandIndex: false,
+    description: 'How item names and descriptions appear in supported inventory menus.',
+    summary: 'Keeps tooltip text together on supported menu buttons.',
+  },
   cmiprobe: {
     includeInCommandIndex: false,
   },
@@ -901,7 +932,7 @@ For Java players, we recommend a compatible [Fabric Loader](https://fabricmc.net
       '`/chunks 32` is not supported. Simulation distance is managed separately by the server.',
       'Choosing Reset follows each world\'s default; it is not a promise of one fixed distance in every world.',
       'Wait for confirmation and the short cooldown before changing again. Contact staff if an operation stays unavailable.',
-      'Staff: use the full technical reference below for installation, permissions, preset administration, placeholders, and recovery.',
+      'Staff can find permissions, placeholders and session controls in the public reference below.',
     ],
   },
   recordingmode: {
@@ -1858,13 +1889,13 @@ function quickStartSteps(plugin, commandData) {
     if (plugin.category === 'Generic / Dev') {
       return [
         'Review the available checks above and confirm the tool belongs on the authorized test server.',
-        'Open the full reference for exact tester commands, permissions, output, and safety notes.',
+        'Check the public reference for the available diagnostics and access requirements.',
       ];
     }
     if (plugin.category !== 'Player Fun') {
       return [
         'Review the available staff features above and confirm the tool is appropriate for the current task.',
-        'Open the full reference for exact commands, permissions, configuration, and safety notes.',
+        'Check the public reference for commands and access requirements.',
       ];
     }
     return [
@@ -2490,7 +2521,7 @@ function examplesList(examples, hasCommands) {
   if (!examples.length) {
     return hasCommands
       ? '- No separate examples are listed yet. Use the command examples above as a starting point.'
-      : '- Open the full reference below for exact permission-gated commands and examples.';
+      : '- See the public reference below for details about this feature.';
   }
   return examples.map((example) => `- \`${example}\``).join('\n');
 }
@@ -2956,7 +2987,7 @@ ${markdownList(notes, Boolean(override.notes))}
 
 ## Full Reference
 
-The [full synced ${plugin.name} reference](${publicRepoBlob}/project-docs/cmi-api/docs/plugins/${plugin.file}) is available for exact technical details.
+Read the [public ${plugin.name} reference](${publicRepoBlob}/project-docs/cmi-api/docs/plugins/${plugin.file}) on GitHub.
 `);
 
   if (override.staffDocument) {
@@ -2965,7 +2996,7 @@ The [full synced ${plugin.name} reference](${publicRepoBlob}/project-docs/cmi-ap
     await mkdir(staffDirectory, { recursive: true });
     await writeFile(path.join(staffDirectory, `${slug}.md`), `---
 title: ${JSON.stringify(`${plugin.name} Administration`)}
-description: ${JSON.stringify(`Setup, permissions, recovery, and operation of ${plugin.name}.`)}
+description: ${JSON.stringify(`Staff guide to ${plugin.name} commands and permissions.`)}
 ---
 
 ${rewriteLibraryLinks(stripDocumentPreamble(staffMarkdown), `plugins/${override.staffDocument}`)}

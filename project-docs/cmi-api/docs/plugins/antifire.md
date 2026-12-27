@@ -1,25 +1,5 @@
 # AntiFire
 
-AntiFire is the 1MB-CMIAPI migration of the standalone `1MB-AntiFire` plugin. It prevents unwanted fire spread and block burn damage, lets temporary fire remain visible briefly before removing it, and preserves controlled permanent fireplaces.
-
-The feature targets Java 25 bytecode and Paper 26.3 STABLE. Each Paper update should receive a startup and behavior smoke test before live deployment.
-
-- Player guide: https://docs.1moreblock.com/player-guides/plugins/antifire/
-- Public staff and technical reference: https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/antifire.md
-
-The former standalone player-guide URL redirects to the canonical 1MB-CMIAPI feature page. The old `project-docs/antifire/` namespace is retired; current public technical documentation is published only inside `project-docs/cmi-api/` so the two copies cannot drift.
-
-## Migration Notes
-
-- Install `1MB-Lib-AntiFire-v1.0.4-866-j25-26.3.jar`. It shares the CMI-API build number and release pipeline, but it does not require CMI, CMILib, or `1MB-CMIAPI-Lib` at runtime.
-- Remove or disable the old standalone `1MB-AntiFire-*.jar`; both versions own `/_antifire` and must not run together.
-- The only registered command remains `/_antifire`. No `/antifire` alias is added.
-- Runtime configuration now lives at `plugins/1MB-CMIAPI/AntiFire/config.yml`.
-- When the new config does not exist, AntiFire copies values from `plugins/1MB-AntiFire/config.yml` automatically before adding missing defaults and comments. It does not overwrite an existing shared config or delete the legacy file.
-- The legacy `onembantifire.*` permission nodes remain accepted so existing LuckPerms grants continue working.
-- AntiFire uses Paper's `STARTUP` load phase and declares `loadbefore` for CMI, CMILib, and `1MB-CMIAPI-Lib`. Its listeners, scheduler, config, and `/_antifire` command are owned locally, so a failure in any later dependency cannot prevent fire protection from enabling.
-- When `1MB-CMIAPI-Lib` loads later, it discovers AntiFire through a typed Paper service and exposes a read-only summary in `/1mblib status`, `/1mblib doctor`, support bundles, and the shared PlaceholderAPI expansion. The library cannot reload, toggle, or write AntiFire config.
-
 ## Commands
 
 ```text
@@ -93,28 +73,6 @@ Examples:
 /papi parse me %onembcmi_antifire.permanent.soul_fire%
 ```
 
-## Configuration
-
-AntiFire's local `YamlConfiguration` loader preserves existing values and comments, adds missing defaults safely, and applies comments to previously undocumented keys on first creation, reload, restart, and command-driven edits. File I/O happens only during lightweight startup, explicit reload, and explicit toggle operations on the server thread; it is not part of the fire-event path or repeating cleanup scan.
-
-```text
-enabled
-debug.enabled
-prevent-fire-spread
-prevent-block-burn
-extinguish-enabled
-extinguish-delay-ticks
-check-interval-ticks
-track-player-placed-fire
-track-lightning-fire
-track-lava-fire
-track-other-ignite-fire
-allow-permanent-soul-fire
-startup-log
-```
-
-Boolean settings accept friendly command values such as `true`, `false`, `on`, `off`, `yes`, `no`, `1`, and `0`. Tick settings accept whole numbers and clamp values below 1 to 1. Changes made through `/_antifire toggle` are saved and applied immediately. Disk edits take effect after `/_antifire reload`; no full server restart is required.
-
 ## Protection Behavior
 
 - Natural fire spread is cancelled when `prevent-fire-spread` is enabled.
@@ -124,19 +82,3 @@ Boolean settings accept friendly command values such as `true`, `false`, `on`, `
 - Soul fire on soul sand or soul soil remains permanent only when `allow-permanent-soul-fire` is enabled.
 - AntiFire does not currently prevent fire damage to players or mobs.
 - Protection listeners use `EventPriority.HIGHEST`; MONITOR is reserved for read-only observation.
-
-## Build And Data
-
-```text
-Jar: 1MB-Lib-AntiFire-v1.0.4-866-j25-26.3.jar
-Java target: 25
-Paper API target: 26.3.build.261-stable
-Config: plugins/1MB-CMIAPI/AntiFire/config.yml
-Load phase: STARTUP
-Runtime dependencies: none
-Optional read-only observer: 1MB-CMIAPI-Lib
-```
-
-Credits for the original standalone plugin and this migration are listed in [Credits](../credits.md).
-
-[Plugin documentation index](README.md)

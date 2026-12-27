@@ -3,6 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkLibraryGuide } from './library-guides.mjs';
 import {
   CATEGORY_DEFINITIONS,
   assertPathRelativeToDocs,
@@ -106,6 +107,18 @@ async function validatePublishedPrivacy(registry) {
     }
     for (const file of await listPublishedFiles(namespace)) {
       const contents = await readFile(file);
+      if (project.id === 'cmi-api') {
+        const relative = path.relative(repoRoot, file);
+        if (!/\.(?:md|txt)$/.test(file) || contents.includes(0)) {
+          problem(`Unexpected file in Library guides: ${relative}`);
+          continue;
+        }
+        try {
+          checkLibraryGuide(contents.toString('utf8'), relative);
+        } catch (error) {
+          problem(error.message);
+        }
+      }
       // Scan text regardless of extension while avoiding binary documentation assets.
       if (contents.includes(0)) {
         continue;

@@ -110,15 +110,17 @@ Available features include:
 - `/pvp toggle`
 - `/pvp on`
 - `/pvp off`
-- `/pvp mrfloris`
-- `/pvp status mrfloris`
-- `/pvp toggle mrfloris`
+- `/pvp Alex`
+- `/pvp status Alex`
+- `/pvp toggle Alex`
 
 ## Player FAQ
 
 ### How do I choose whether to fight other players?
 
 Use `/pvp on`, `/pvp off`, or `/pvp status`. In normal worlds both players must have PvP enabled and be eligible before player damage is allowed.
+
+Repeating `/pvp on` or `/pvp off` reports that the requested state is already set. If PvP is currently unavailable, `/pvp on` explains why instead. Staff commands targeting another player also distinguish an existing state from a new change.
 
 ### Why can I not turn PvP off right now?
 
@@ -136,6 +138,10 @@ No. It controls supported player-versus-player damage. Mobs, falls, lava, and ot
 
 The server can disable PvP when you become ineligible, for example by entering creative mode, enabling god mode or vanish, or moving to a world where PvP is disabled.
 
+### Do I need to enable PvP again after dying?
+
+No. Death and temporary protection preserve your chosen PvP setting. Fighting remains blocked while you are dead or temporarily ineligible. Once you respawn and are eligible again, PvP and its particles resume automatically if your setting is still on. The respawn world's rules still apply.
+
 ## Good To Know
 
 - Some commands may be hidden until your group, event progress, or unlocks allow them.
@@ -143,4 +149,4 @@ The server can disable PvP when you become ineligible, for example by entering c
 
 ## Full Reference
 
-The [full synced PvPToggle reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/pvptoggle.md) is available for exact technical details.
+Read the [public PvPToggle reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/pvptoggle.md) on GitHub.

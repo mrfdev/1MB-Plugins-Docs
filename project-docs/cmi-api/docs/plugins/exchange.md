@@ -28,17 +28,6 @@ It depends on the trade’s use limit. Some are repeatable and others are one-ti
 
 Keep the failure message and trade name and contact staff. An unfinished delivery can block another attempt until they review it; opening the menu again does not resolve that delivery.
 
-## Migration Notes
-
-- The current jar is `1MB-Lib-Exchange-v1.0.4-866-j25-26.3.jar`.
-- The public command is `/exchange`.
-- The old standalone command `/_trade` is not registered by this feature plugin.
-- Runtime config lives at `plugins/1MB-CMIAPI/Exchange/config.yml`.
-- Trade definitions live at `plugins/1MB-CMIAPI/Exchange/Exchanges/*.yml`.
-- Player usage data lives at `plugins/1MB-CMIAPI/Exchange/playerData/<uuid>.yml`.
-- Audit logs live at `plugins/1MB-CMIAPI/Exchange/logs/`.
-- PlaceholderAPI uses the clean `onembexchange` identifier.
-
 ## Commands
 
 ```text
@@ -115,8 +104,8 @@ Keep the failure message and trade name and contact staff. An unfinished deliver
 /exchange debug set config settings.trade-click-cooldown-ms 1000
 /exchange debug index
 /exchange debug summer_event
-/exchange debug player mrfloris
-/exchange debug summer_event reset mrfloris
+/exchange debug player Alex
+/exchange debug summer_event reset Alex
 /exchange create winter_event
 /exchange clone summer_event autumn_event
 /exchange capture floatie-token summer_event
@@ -136,7 +125,7 @@ Keep the failure message and trade name and contact staff. An unfinished deliver
 /exchange toggle summer_event false
 /exchange command add summer_event success console:cmi kit summer %player%
 /exchange command clear summer_event fail
-/exchange test summer_event mrfloris
+/exchange test summer_event Alex
 ```
 
 `/exchange admin` is the preferred administration namespace. All existing direct management forms, including `/exchange create`, `/exchange set`, and `/exchange reload`, remain supported for compatibility.
@@ -216,272 +205,7 @@ Common trade fields:
 Example checks:
 
 ```text
-papi parse mrfloris %onembcmi_exchange.ready_exchanges%
-papi parse mrfloris %onembexchange_exchange.summer_event.status%
-papi parse mrfloris %onembexchange_exchange.summer_event.missing_summary%
+papi parse Alex %onembcmi_exchange.ready_exchanges%
+papi parse Alex %onembexchange_exchange.summer_event.status%
+papi parse Alex %onembexchange_exchange.summer_event.missing_summary%
 ```
-
-## Config
-
-Config path:
-
-```text
-plugins/1MB-CMIAPI/Exchange/config.yml
-```
-
-The config is generated through the shared comment-aware 1MB-CMIAPI settings layer. Missing defaults are added, comments are re-applied on reload, and existing admin values are preserved.
-
-Important keys:
-
-```text
-enabled
-debug
-settings.admin-permission
-settings.trade-permission-prefix
-settings.global-alias
-settings.global-command
-settings.locale-file
-settings.player-exp-placeholder
-settings.player-balance-placeholder
-settings.close-on-success
-settings.send-plugin-result-messages
-settings.trade-click-cooldown-ms
-settings.hide-completed-on-direct-open
-settings.blacklisted-worlds
-gui.use-global-filler-material
-gui.filler.material
-gui.info-book.material
-gui.trade-button.material
-gui.back-button.material
-gui.close-button.material
-gui.previous-page.material
-gui.next-page.material
-gui.page-indicator.material
-gui.ready-status.material
-gui.missing-status.material
-gui.locked-status.material
-gui.reward-preview.material
-global-commands.open-index
-global-commands.open-trade
-global-commands.info
-global-commands.success
-global-commands.fail
-```
-
-Safe scalar values can be changed in game through:
-
-```text
-/exchange debug set config settings.trade-click-cooldown-ms 1000
-/exchange debug set config settings.close-on-success false
-```
-
-List values such as command hooks and world lists should be edited in the file and applied with `/exchange reload`.
-
-## Trade File Format
-
-Trade files live in:
-
-```text
-plugins/1MB-CMIAPI/Exchange/Exchanges/
-```
-
-Example:
-
-```yaml
-id: summer_event
-enabled: true
-sort-order: 0
-category: summer
-display-name: "<#F6D365><bold>Summer Event Trade</bold></#F6D365>"
-description:
-  - "<gray>Bring event tokens here.</gray>"
-permission: "onembcmi.exchange.summer_event"
-completion-permission: "onembcmi.exchange.completed.summer_event"
-max-trades: 1
-hide-when-completed: true
-allowed-worlds:
-  - global
-money-cost: 0
-exp-cost: 0
-start-date: ""
-end-date: ""
-ctext-file: "summer-event"
-requirements: []
-icon-item: null
-reward-item: null
-commands:
-  open: []
-  info: []
-  success:
-    - "console:lp user %player_uuid% permission set onembcmi.exchange.completed.summer_event true"
-    - "console:cmi kit summer %player%"
-  fail: []
-```
-
-New exchanges are created disabled. Configure and test them first, then use `/exchange toggle <trade> true` as the final activation step.
-
-Use `/exchange capture requirements <trade>` while all required items are in your main inventory outside the hotbar. This captures an AND-style collection: the player must provide every captured stack.
-
-Use `/exchange capture floatie-token <trade>` while holding a secure EventFloaties token in your main hand. This command:
-
-- rejects ordinary nautilus shells and cosmetically renamed items
-- requires the `eventfloaties:floatie_id` PDC identity written by EventFloaties
-- replaces the trade's requirements with that one held token stack
-- uses the held stack amount as the number of tokens consumed per exchange
-- matches future cosmetic name, lore, and CustomModelData changes by authoritative floatie id
-
-Use `/exchange capture icon <trade>` and `/exchange capture reward <trade>` while holding the preview item in your main hand. `capture reward` sets the GUI preview only; add a success command to deliver the actual reward.
-
-## Summer Floatie Token Trades
-
-Create the real token through EventFloaties first:
-
-```text
-/floatie admin give mrfloris duck 1
-```
-
-Hold that token in your main hand. To exchange one Duck token for one Heavy Core:
-
-```text
-/exchange create floatie_duck_heavy_core
-/exchange capture floatie-token floatie_duck_heavy_core
-/exchange set display floatie_duck_heavy_core <gradient:#34d5ff:#ffd166><bold>Duck Token: Heavy Core</bold></gradient>
-/exchange set description floatie_duck_heavy_core Trade one Duck floatie token for a Heavy Core.
-/exchange set category floatie_duck_heavy_core summer_floaties
-/exchange set permission floatie_duck_heavy_core onembcmi.exchange.summer_floaties
-/exchange set max floatie_duck_heavy_core unlimited
-/exchange set worlds floatie_duck_heavy_core global
-```
-
-Hold a Heavy Core and set the GUI preview:
-
-```text
-/exchange capture reward floatie_duck_heavy_core
-```
-
-Add the actual payout and feedback:
-
-```text
-/exchange command add floatie_duck_heavy_core success console:minecraft:give %player% minecraft:heavy_core 1
-/exchange command add floatie_duck_heavy_core success message:<gradient:#34d5ff:#ffd166><bold>Floatie trade complete!</bold></gradient> <gray>You received a Heavy Core.</gray>
-```
-
-Review and dry-run before public access:
-
-```text
-/exchange debug floatie_duck_heavy_core
-/lp user <player-uuid> permission set onembcmi.exchange.summer_floaties true
-/exchange toggle floatie_duck_heavy_core true
-/exchange test floatie_duck_heavy_core mrfloris
-/exchange open floatie_duck_heavy_core
-```
-
-Grant the shared summer exchange permission to players only after the trade passes:
-
-```text
-/lp group default permission set onembcmi.exchange.summer_floaties true
-```
-
-For a Nether Star instead, use `minecraft:nether_star` in the reward preview and success command.
-
-Each captured floatie-token trade accepts one specific floatie id. To accept Duck, Swan, Crocodile, and other tokens for the same reward, create or clone one exchange per floatie type and capture that type's real token. To require one of every token in a single bundle trade, place one of each token in main-inventory slots outside the hotbar and run `/exchange capture requirements <trade>`.
-
-## Command Hooks
-
-Configured commands can use these prefixes:
-
-```text
-console:
-player:
-message:
-actionbar:
-```
-
-Typical CMI examples:
-
-```text
-console:cmi msg %player% !<green>Exchange complete.</green>
-console:cmi titlemsg %player% &6Exchange Complete \n &fReward unlocked
-console:cmi sound ENTITY_PLAYER_LEVELUP -v:0.8 %player% -s
-console:cmi kit summer %player%
-```
-
-Supported replacement examples:
-
-```text
-%player%
-%player_name%
-%player_uuid%
-%exchange_id%
-%exchange_name%
-%category%
-%required_items%
-%money_cost%
-%exp_cost%
-%missing_summary%
-%remaining_exchanges%
-%current_world%
-```
-
-Any PlaceholderAPI placeholder can also be resolved where the plugin has a player context.
-
-## Data
-
-```text
-plugins/1MB-CMIAPI/Exchange/playerData/<uuid>.yml
-plugins/1MB-CMIAPI/Exchange/logs/trades-YYYY-MM-DD.log
-```
-
-Player data records usage counts by trade id. This is what enforces `max-trades`, supports `/exchange debug player <player>`, and lets admins reset one trade for one player.
-
-Audit logs record admin changes and trade attempts with useful context such as trade id, player, status, costs, and missing requirements.
-
-Every completed trade also has a durable idempotent receipt under `transactions/`. Before any mutation, Exchange stores exact before/after storage inventory, money/EXP state, usage count, and configured costs in payload escrow. It revalidates those exact values at apply time, checkpoints every reward command, and clears escrow only after delivery. Automatic compensation restores the exact cost state when safe; ambiguity remains visible through `/exchange debug transactions`.
-
-## CMI, CMILib, And CMI-API Usage
-
-Exchange depends on CMI, CMILib, and `1MB-CMIAPI-Lib`. It uses the shared 1MB-CMIAPI feature registry, MiniMessage output, config comments, debug metadata, runtime paths, and PlaceholderAPI registration path.
-
-CMI is used mainly through configured command hooks, so server owners can keep using CMI kits, ctext, titlemsg, sounds, messages, economy commands, and LuckPerms reward commands from trade definitions.
-
-## Paper API Usage
-
-Exchange uses Paper/Bukkit command APIs, custom inventory holders, inventory click and drag events, scheduler tasks, item serialization, player inventory APIs, YAML configuration, plugin metadata, and PlaceholderAPI hooks when available.
-
-GUI inventories use a custom `InventoryHolder` bound to the opening player's UUID, random session nonce, session id, and exact inventory instance. They cancel every click and drag while the managed menu is open, accept only registered plain left-click buttons, reject stale or foreign sessions, and defer accepted actions to the next tick for Paper custom-inventory safety. Quit, kick, world change, page replacement, and shutdown invalidate the session; delayed closes and refreshes remain bound to the originating session.
-
-## Security Notes
-
-- `/exchange` is player-facing and only opens configured GUI menus.
-- All admin mutation commands require `onembcmi.exchange.admin`.
-- GUI clicks are cancelled and only the opening player, current nonce/session id, and exact plugin-owned top inventory can activate a button.
-- Every accepted menu action has a one-at-a-time session guard. The confirm button also has a per-player click cooldown and a dedicated in-flight trade guard.
-- Trade execution uses a request token plus durable idempotency receipt, exact cost escrow, and authoritative revalidation immediately before applying inventory, money, EXP, and usage changes.
-- Dynamic command alias input is sanitized before command dispatch.
-- Inline admin values reject line breaks and NUL characters.
-- Trade ids are restricted to lowercase letters, numbers, underscores, and hyphens.
-- Config edits through debug are limited to known scalar config paths.
-- Command hooks are trusted server-owner config. Keep them limited to safe CMI/LuckPerms/Vault/server automation.
-- Remove the old standalone plugin before testing so two jars do not manage the same exchange files and GUI flow.
-
-## Testing Checklist
-
-```text
-/exchange
-/exchange info
-/exchange help
-/exchange open summer_event
-/exchange open category summer
-/exchange debug all
-/exchange debug config
-/exchange debug summer_event
-/exchange test summer_event mrfloris
-/exchange reload
-papi parse mrfloris %onembexchange_exchange.summer_event.status%
-```
-
-[Plugin index](README.md) | [Documentation index](../README.md)
-
-## LuckPerms recipient UUIDs
-
-LuckPerms user actions use `%player_uuid%` (or `%uuid%`). Existing `%player%` and `%player_name%` targets are converted before payment, including the disabled Vote Token example. Known-recipient CMI UUID placeholders are resolved locally before PlaceholderAPI. Unknown recipients block the trade without spending items or money. See the [suite UUID audit](../luckperms-uuid-audit.md) for local identity resolution, aliases, and recovery behavior.

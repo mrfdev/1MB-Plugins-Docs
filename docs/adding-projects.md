@@ -118,6 +118,18 @@ Do not publish the upstream generic island or shortened OneBlock aliases as 1Mor
 
 `npm run docs:validate` checks curated BentoBox manifests and guides for deprecated player roots and postfix admin forms.
 
+## Library guide selection
+
+The `cmi-api` importer requires a selection file in the Library checkout, `public-docs/library.json`. It maps published paths to one of three choices.
+
+- `"public"` reads a dedicated version from the same path under `public-docs/`. This is required for the project README.
+- `"full"` imports an entire reviewed guide from `docs/`.
+- An array lists exact level-two headings. The title stays in the output. Select its exact `"# Title"` to include the introduction as well. Each selected section includes all its subsections.
+
+Approve changes to selected text and links at the source. New files and unselected sections stay out. A missing selection file, a missing or repeated selected heading, or a private path stops the import. Automated checks flag some sensitive values. Always review examples, screenshots, links and the complete diff before publishing.
+
+Start with a clean checkout of the latest public branch. Compare its Library guides with the incoming selection and keep newer public corrections in the source before regenerating. Verify the source revision, clean status and exclusion count in the Library sync marker.
+
 ## Public-Safety Rules
 
 - Verify commands, permissions, placeholders, versions, and behavior from the source project.
@@ -139,7 +151,7 @@ Do not publish the upstream generic island or shortened OneBlock aliases as 1Mor
 3. Commit and push the source project's code and documentation.
 4. Pull the latest `1MB-Plugins-Docs/main`.
 5. Import only the changed project namespace.
-6. Confirm `SYNCED_FROM.md` lists the expected source and required exclusions.
+6. Confirm `SYNCED_FROM.md` identifies the expected source and the required exclusions were checked.
 7. Run `npm test`.
 8. Run `npm run docs:generate`, `npm run docs:check`, and `npm run docs:validate`.
 9. Run `npm run build` and review the complete diff, including removed and newly added files.

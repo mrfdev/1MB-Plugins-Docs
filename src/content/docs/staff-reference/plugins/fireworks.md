@@ -1,25 +1,9 @@
 ---
 title: "Fireworks Administration"
-description: "Setup, permissions, recovery, and operation of Fireworks."
+description: "Staff guide to Fireworks commands and permissions."
 ---
 
 Fireworks is an independently authored, staff-managed catalogue and creator for cosmetic celebration items. Players activate the items they receive without a command or permission. Administration uses `/_fireworks`; normal players have no command surface, shop, editor, or permission requirement for use.
-
-The feature installs dormant. Existing UltimateFireworks items are **not automatically migrated**. No default legacy mappings are supplied, and compatibility with the owner's actual UltimateFireworks 3.2.8 items still requires item samples and acceptance testing.
-
-Player instructions are in [Fireworks player guide](/player-guides/plugins/fireworks/). Legacy takeover and live activation require the owner's separate migration review.
-
-## Runtime and files
-
-- Paper target: **26.3**, within the repository's explicitly approved **STABLE** channel, with build **175** as the baseline. Build with JDK **25.0.4.1**, keeping Java 25 bytecode; the maintained Paper server uses Java **27**.
-- Dependencies: CMI, CMILib, and the suite Shared Library. Optional integrations: UltimateFireworks coexistence detection and WorldGuard protection.
-- Feature JAR: `1MB-Lib-Fireworks-v<version>-<build>-j25-26.3.jar`. Paper runtime identity: `1MB-CMIAPI-Fireworks`; compatibility aliases include `OneMBCMIAPIFireworks` and `1MB-Lib-Fireworks`.
-- Settings: `plugins/1MB-CMIAPI/Fireworks/config.yml`.
-- Catalogue: `plugins/1MB-CMIAPI/Fireworks/catalogue.yml`, with immutable published revisions and per-ID activation status.
-- Messages use the Shared Library translations and MiniMessage conventions. Delivery receipts use its durable operation journal.
-- No metrics, ParticleAPI, old Minecraft compatibility, text fireworks, shop, economy charge, executable effect scripts, or arbitrary console-command effects.
-
-Catalogue file I/O and receipt persistence run asynchronously. Bukkit player, inventory, world, entity, and GUI actions run on the server thread. A failed catalogue read or write blocks new item use until a successful reload. Saves publish the new in-memory catalogue only after an atomic file replacement succeeds.
 
 ## Commands and permissions
 
@@ -81,85 +65,3 @@ Marked items are guarded against accidental vanilla placement and use through di
 Paper's crossbow-load event does not identify the selected ammunition, so loading a crossbow is refused while any managed firework rocket is in the player's inventory. Move special rockets into storage before loading a crossbow with ordinary ammunition.
 
 A denied activation leaves the item intact. A show that has already begun is a consumed cosmetic action: disconnect, death, a world change, unload, shutdown, or crash can end it without replay or an automatic item refund. Cooldowns survive reconnects in the same runtime; they do not persist through a server restart.
-
-## Configuration and protection
-
-Defaults deliberately require an operator review before gameplay activation:
-
-```yaml
-enabled: false
-commands:
-  root: _fireworks
-coexistence:
-  allow-native-testing: false
-legacy:
-  takeover-enabled: false
-  mappings: []
-delivery:
-  max-amount: 64
-protection:
-  excluded-worlds: []
-  verified-unprotected-worlds: []
-```
-
-WorldGuard, when installed, must be enabled and supply a working public build/placement query. The engine checks the anchor and eighteen bounded extent samples without an automatic operator bypass. A failed or virtual protection result blocks activation. These samples do not prove that every cosmetic particle stays inside an arbitrarily shaped region.
-
-Without WorldGuard, a world must be explicitly listed in `protection.verified-unprotected-worlds` after the owner has reviewed its claims and event protections. Known unsupported claim providers also require that explicit world review. This setting is an operator acknowledgement, **not an integration with those claim systems**. Even a reviewed world still respects installed WorldGuard checks and vanilla spawn protection. Excluded worlds always win. World names or namespaced world keys can be used.
-
-Do not populate the review list blindly. On a server with protected plots or claims, test the actual installed protection plugins, adjacent region boundaries, denied build access, and claimed/unclaimed areas before allowing player use.
-
-## Performance limits
-
-| Setting | Default | Enforced range |
-| --- | --- | --- |
-| `limits.cooldown-seconds` | 15 | 1–3600 |
-| `limits.max-shows` | 8 | 1–16 |
-| `limits.max-shows-per-player` | 1 | 1–2 |
-| `limits.max-shows-per-area` | 2 | 1–4 |
-| `limits.area-radius` | 24 blocks | 8–64 |
-| `limits.viewer-radius` | 32 blocks | 8–64 |
-| `limits.max-viewers` | 32 per show | 1–64 |
-| `limits.particles-per-tick` | 1024 | 32–4096 |
-| `limits.particles-per-viewer-tick` | 96 | 8–256 |
-| `limits.sounds-per-tick` | 16 | 1–32 |
-| `limits.sounds-per-viewer-second` | 2 | 1–4 |
-| `limits.max-entities` | 24 | 1–48 |
-
-The particle budgets account for explicit particle delivery to each recipient, including overlap between shows. Rocket ascent is rendered through counted explicit particles; native rocket entities remain hidden until an admitted explosion. Native Minecraft firework bursts generate extra client-side particles whose exact number is not controlled by the explicit particle counter. They have separate limits of one native burst per viewer per second and two native spawns per tick, plus the entity ceilings. Native firework visuals and sounds therefore still need representative Java and Bedrock client testing.
-
-One bounded scheduler manages shows; there are no per-particle scheduler tasks or forced chunk loads. A wall-clock deadline also caps show lifetime when server tick rate drops. A definition is limited to a conservative 5,000 explicit particles per viewer over its schedule, including the complete bounded rocket-ascent lifetime. Native burst particles are outside that count and use the separate native limits described above. Definitions have one to twelve stages and last 15–30 seconds. Per stage: 1–60 repetitions, 4–200 ticks between emissions, 1–32 particles per emission for particle patterns, up to four primary and four fade colours, height 0–32 blocks, spread 0.05–6 blocks, sound volume 0–1, and pitch 0.5–2. Hard configuration ceilings constrain larger administrator-entered values.
-
-Effect entities are nonpersistent and owned by this feature. Its damage and explosion protections apply to those owned entities, preserving unrelated vanilla gameplay. Shows stop and clean up on expiry, relevant unloads, owner lifecycle changes, disabled definitions, and runtime shutdown. The `stop` command is the emergency pause. Capacity limits reduce resource use; they are not a guarantee that every client or every combination of other plugins remains lag-free.
-
-## Legacy compatibility and coexistence
-
-The adapter accepts explicit, reviewed metadata mappings consisting of the trigger material, a PDC key, a supported value type (`STRING`, `INTEGER`, or `BYTE`), the exact stored value, and an existing target ID/revision. Duplicate, conflicting, malformed, or unknown identity matches fail closed. Names or lore are never used as a compatibility selector.
-
-There are no built-in mappings claiming support for UltimateFireworks 3.2.8. The original JAR and representative held items must establish whether its markers are exposed through supported Paper item APIs. Already placed persistent fountains or other world state are a separate migration concern. Compatibility that requires unsafe metadata guesses is not enabled.
-
-While UltimateFireworks is loaded, it retains legacy ownership even if takeover is configured. Native Fireworks gameplay is blocked by default during coexistence. `coexistence.allow-native-testing: true` is an explicit opt-in for isolated native-item testing after confirming that the old plugin does not recognize those new items.
-
-The final handover requires approved mappings, preserved backup data, gameplay acceptance, removal of the original plugin during a planned restart, and `legacy.takeover-enabled: true`. Never arrange for both plugins to consume or render the same legacy item.
-
-## Verification and deployment
-
-Automated tests cover definition validation, catalogue persistence/revisions, item identity, drafts, admission/render budgets, delivery, and relevant event guards. The Shared Library separately tests the GUI's adversarial input/session handling. These tests do not replace actual Paper, protection-plugin, CMI, or client acceptance.
-
-Manual acceptance matrix:
-
-| Area | Required checks |
-| --- | --- |
-| Installation | Dormant initial install; explicit activation; malformed configuration; missing dependencies; restart and command-root collision. |
-| Administration | Console grants/inspection; permission revocation while GUI is open; hidden command suggestions; full inventory; exact Java and `.bedrock` names/UUIDs; renamed account; invalid/ambiguous identity. |
-| GUI | Every page; stage limits; stale concurrent editor saves; invalid and expired name input; preview resume; close, quit, kick, world change; shift, drag, double-click, hotbar, offhand, drop, creative interactions. |
-| Items | Both hands; renamed display; unknown/forged/malformed PDC; component-heavy and container metadata; max stacks; inventory changes before deferred consumption; disabled/retired revisions. |
-| Alternate use | Dispenser, crossbow load/fire, elytra boost, crafting/crafter, anvil, smithing, grindstone, furnace/fuel, hoppers and manual processing inventory transfers; ordinary items unchanged. |
-| Placement/protection | Solid/noninteractive surfaces; denied placements; WorldGuard disabled/unavailable/virtual state; other installed claims; region edges; world exclusions/border/height; unloaded chunks. |
-| Runtime safety | Rapid concurrent activation; area/server/player ceilings; overlapping shows/viewers; nearby pets/mobs/players; unrelated vanilla fireworks damage; particles and audio on Java and Bedrock clients. |
-| Lifecycle/recovery | Disconnect/reconnect, kick, death, world change, chunk/world unload, emergency stop/resume, config reload, feature disable, clean restart, forced failure between receipt stages, crash during a show. |
-| Integrations | CMI restrictions and inventory state; AutoSell interactions; live third-party metadata; current permissions/protection plugins. |
-| Legacy | Genuine items for every approved mapping; look-alike items; multiple conflicting markers; both plugins loaded; old plugin removed; stored chest copies; already placed fountains. |
-
-For distributable test output, stop the maintained Paper server and run the repository's canonical `scripts/build-all.sh` with JDK 25.0.4.1. It reserves the suite build number and synchronizes the complete managed JAR set to `servers/Paper-26.3/`. Keep the Paper 26.2 rollback instance unchanged. Focused Gradle builds are development feedback only. After local gameplay acceptance, use `stageTestedJarsForLive` to prepare the exact tested set for manual live handoff.
-
-Official references: [Paper documentation index](https://docs.papermc.io/llms.txt), [persistent item data](https://docs.papermc.io/paper/dev/pdc/), [particles](https://docs.papermc.io/paper/dev/particles/), [scheduler guidance](https://docs.papermc.io/paper/dev/scheduler/), and [Paper 26.3 API Javadocs](https://jd.papermc.io/paper/26.3/). Recheck the exact target's API metadata, deprecations, lifecycle, events, and configuration when upgrading.

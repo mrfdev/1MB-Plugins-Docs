@@ -1,15 +1,5 @@
 # Door Hunt / Trick-or-Treat Doors
 
-Door Hunt is the third independently switchable module in the shared Event Hunts feature. The single `1MB-CMIAPI-EventHunts` JAR provides `/hunt`, `/coconut`, `/ghost`, and `/doors`; Door Hunt defaults dormant until its copied standalone data validates, is explicitly imported, and staff turn `modules.doors.enabled` on. Ghost and Doors may run together in the `halloween` world.
-
-Player data is isolated under the shared `doorshunt` section, while Door files live in `plugins/1MB-CMIAPI/CoconutHunt/Doors/`. The complete staff and testing references are [Door Hunt administration](doors-administration.md) and [Door Hunt testing](doors-testing.md).
-
-Implemented and proposed shared-host improvements are tracked in the [Event Hunts quality-of-life roadmap](event-hunts-roadmap.md); every remaining proposal still requires a separate greenlight.
-
-`/hunt` opens the shared fixed 54-slot/six-row Event Hunts index. The Doors card automatically moves between public live, authorized staff test, upcoming, claim, attention, ended, and dormant sections, then opens the full Doors overview while active or a read-only themed preview while dormant. Its private current-player section shows today's completed doors, season discoveries, waiting Treat Bag claims, and current streak from the already-loaded Door profile; an asynchronous join load still in progress produces a friendly retry message instead of a disk read. Module tooltips are capped at 12 lines for smaller displays. Status-authorized staff see compact readiness totals and the module-status command; complete location, reward-provider, claim, and actionable diagnostics remain in status and preflight. Ordinary players see only friendly scheduling and event details. The preview may link to the Halloween world. Knocking and hints require an open gameplay event. Saved reward claims remain available after knocking ends while the module stays enabled and the season claim period is open; fully disabling the module also stops claims. Every Doors page uses the shared navigation footer: the viewer's skinned head in bottom-left slot 45 shows season, daily progress, time until the next Europe/Amsterdam midnight reset, unique doors, visits, treat/trick totals, Treat Bag count, and streak; Back, the Door overview, All Event Hunts, server menu, and Close use the standard slots. After gameplay ends, the player head shows the ended event, the inclusive reward deadline, and pending Treat Bag and milestone claims instead of daily/reset/streak instructions. For 2026, rewards remain available through **7 November**, closing at **00:00 on 8 November Europe/Amsterdam**. Halloween Virus and Ghost shortcuts occupy slots 46 and 47; slot 51 provides Halloween travel, which closes automatically after the event and asks players to try again next year.
-
-# Trick-or-Treat Doors Player Guide
-
 ## Introduction
 
 Trick-or-Treat Doors turns the 1MoreBlock Halloween world into a daily door
@@ -286,10 +276,3 @@ the placeholder request.
 - `/doors trade` opens the optional seasonal candy exchange.
 - `/kits` remains the server's separate general kit menu. New Doors milestone
   prizes are collected through `/doors rewards`.
-
-## Technical Documentation
-
-The publication-ready source for this guide is maintained with the private
-plugin project. Staff publish its public mirror through the separate 1MB
-Plugins documentation workflow; the canonical player URL above should be
-considered live only after that import and deployment has completed.

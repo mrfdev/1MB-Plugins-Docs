@@ -1,7 +1,5 @@
 # Resources
 
-This project builds companion plugins for CMI using CMI-API, CMILib, and modern Paper APIs.
-
 ## CMI
 
 - CMI documentation: https://www.zrips.net/cmi/
@@ -25,10 +23,6 @@ This project builds companion plugins for CMI using CMI-API, CMILib, and modern 
 ## Minecraft Text and Symbols
 
 - [Minecraft Chat Symbols](https://symbols.kal.pe/): searchable, copyable Unicode symbols with a Minecraft-font preview and chat colour formatter. Useful when choosing chat prefix/suffix icons, menu labels and lore. Check chosen glyphs in the actual Java and Bedrock clients during visual acceptance.
-
-## Project
-
-- Private project repository: https://github.com/mrfdev/1MB-Library
 
 ## Optional Integrations
 

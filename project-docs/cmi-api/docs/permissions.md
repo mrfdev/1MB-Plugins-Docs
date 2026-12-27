@@ -42,6 +42,16 @@ onembcmi.<plugin>.admin
 
 The shared dormant lifecycle accepts console, `onembcmi.<plugin>.admin`, or `onembcmi.global.config.set` for `/<plugin-command> debug enable true|false`. Dormant jars remain green in `/plugins`, but player gameplay commands and runtime behavior stay unavailable. Grant the global config-set node only to staff who may change any feature's persisted configuration; otherwise grant the narrower feature admin node.
 
+[Global Chest Finder](plugins/chestfinder.md) keeps inspection grants independent of the admin permission. Each optional flag also requires its own configuration switch.
+
+| Permission | Default | Scope |
+| --- | --- | --- |
+| `onembcmi.chestfinder.use` | false | Search your own storage. |
+| `onembcmi.chestfinder.admin` | op | Use personal search, check status, reload and configure Finder. |
+| `onembcmi.chestfinder.inspect` | false | Inspect one online player's eligible storage by material when enabled. |
+| `onembcmi.chestfinder.inspect.hoppers` | false | Add `--include-hoppers` to an authorized inspection. |
+| `onembcmi.chestfinder.inspect.shopchests` | false | Add `--include-shopchests` to an authorized inspection. |
+
 Chunks:
 
 ```text
@@ -426,6 +436,8 @@ onembcmi.staffcenter.admin
 onembcmi.staffcenter.admin.reload
 onembcmi.profile.use
 onembcmi.profile.lookup
+onembcmi.profile.client
+onembcmi.profile.alerts.client
 onembcmi.profile.view.ip
 onembcmi.profile.export
 onembcmi.profile.bans
@@ -575,6 +587,10 @@ onembcmi.eventrecorder.admin
 onembcmi.eventrecorder.admin.reload
 onembcmi.eventrecorder.record
 onembcmi.bedrockchatbridge.admin
+onembcmi.nosplitlines.use
+onembcmi.nosplitlines.inspect
+onembcmi.nosplitlines.reload
+onembcmi.nosplitlines.admin
 onembcmi.cmiprobe.use
 onembcmi.cmiprobe.managers
 onembcmi.cmiprobe.firecheck
@@ -671,9 +687,13 @@ Upgrade is locked by default. Grant `onembcmi.upgrade.notify` to admins who shou
 
 SchedulerCheck is direct-console only and explicitly rejects RCON and in-game command senders. All declared permissions default to false for metadata/debug consistency. Direct server console can run the owner commands and see the complete help list. `onembcmi.schedulercheck.check`, `explain`, `export`, and `list` are read/report actions. `onembcmi.schedulercheck.set` can line-edit one CMI scheduler entry's `Enabled: true|false`, `onembcmi.schedulercheck.fix` can dry-run and apply validated scalar scheduler hotfixes, and `onembcmi.schedulercheck.create` can append simple new CMI scheduler entries, so keep the edit/create nodes owner-only even though the runtime command is direct-console only.
 
+[JoinGuard](plugins/joinguard.md#permissions) uses `onembcmi.joinguard.view` for staff access. Grant `.alert`, `.review` and `.clear` separately. Reserve `.admin` for lifecycle, configuration and stopping enforcement. Switching to active mode requires both `.admin` and `.activate`. Linking a reviewed staff suspension requires all four of `.view`, `.review`, `.admin` and `.activate`. Use `.exempt` for accounts excluded from observation.
+
+[CoreProtect investigation review](plugins/coreprotect.md#review-an-alert) uses separate operator-default grants. Give `onembcmi.coreprotect.history` for alert details. Add `onembcmi.coreprotect.cases` for private cases and `onembcmi.coreprotect.review` for editing them. Reserve `onembcmi.coreprotect.audit` for audit searches. Dashboard mining context also needs `onembcmi.staffcenter.view.mining` and the individual tool grants.
+
 StaffCenter's host, dashboard, WarningLens, and Profile retain their existing grants. Give `onembcmi.staffcenter.use` for module status and dashboard entry, and reserve `onembcmi.staffcenter.admin` for host module controls. Routed and legacy WarningLens and Profile commands use their respective module grants. WarningLens reason access requires `onembcmi.warninglens.view.reasons`.
 
-Grant the specific Profile permissions each role needs. `onembcmi.profile.view.ip` covers stored IP signals and `onembcmi.profile.bans` covers public ban-list review. `onembcmi.profile.admin` includes both of those scopes as well as lookup, export, edit, and reload access.
+Grant the specific Profile permissions each role needs. Use `onembcmi.profile.client` for inspection, statistics and join log status. Alerts also require `onembcmi.profile.alerts.client`. Profile administrators inherit both grants and control inspection and [join logging](plugins/profile.md#join-history) separately. These grants do not exempt anyone from logging or give direct access to log files. `onembcmi.profile.view.ip` covers stored IP signals and `onembcmi.profile.bans` covers public ban-list review. `onembcmi.profile.admin` includes both of those scopes as well as lookup, export, edit, and reload access.
 
 DropParty grants `onembcmi.dropparty.use`, `onembcmi.dropparty.join`, `onembcmi.dropparty.claim`, and `onembcmi.dropparty.stats` to players by default, but the feature itself installs dormant with `enabled: false`. These nodes open the schedule GUI, permit active-arena travel and moving collection, deliver stored vault items outside the event world, and expose personal/top statistics once staff activate the feature. All `onembcmi.dropparty.admin*` nodes default false, including the `menu`, `edit`, `start`, `geyser`, `loot`, `mini`, `recovery`, `reload`, and `debug` children. The parent grants all children. Recovery permission is especially sensitive: staff must inspect an unresolved claim before choosing `refund` for a delivery that never happened or `finalize` for one that did. Operator status alone does not grant DropParty administration.
 

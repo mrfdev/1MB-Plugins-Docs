@@ -5,7 +5,7 @@
 Placeholders combines the production 1MB PlaceholderAPI expansion and three owner-facing diagnostic tools in one independently switchable feature jar:
 
 ```text
-1MB-Lib-Placeholders-v<version>-<build>-j25-26.2.jar
+1MB-Lib-Placeholders-v<version>-<build>-j25-26.4.1.jar
 ```
 
 The plugin registers only `/_placeholders`. It does not register `/placeholders`, which remains available for the live server's existing command owner.
@@ -91,40 +91,6 @@ Parent lifecycle commands:
 
 `/_placeholders reload` reloads the Provider only. Each diagnostic route owns its module reload. `/1mblib config placeholders` and `/1mblib debug plugin placeholders all` inspect the parent lifecycle.
 
-## Defaults
-
-Fresh live installations use:
-
-```yaml
-enabled: true
-debug: false
-modules:
-  provider:
-    enabled: true
-  catalog:
-    enabled: false
-  probe:
-    enabled: false
-  health:
-    enabled: false
-```
-
-When legacy module config files already exist, the first parent startup imports each former `enabled` state into the matching module switch. Existing test-server choices therefore survive consolidation.
-
-## Data Compatibility
-
-The single jar deliberately keeps the existing module data paths:
-
-```text
-plugins/1MB-CMIAPI/Placeholders/config.yml
-plugins/1MB-CMIAPI/1MBPlaceholders/config.yml
-plugins/1MB-CMIAPI/CMIPlaceholderCheck/config.yml
-plugins/1MB-CMIAPI/PlaceholderProbe/config.yml
-plugins/1MB-CMIAPI/PlaceholderHealth/config.yml
-```
-
-The first path controls the parent and module switches. The four established paths retain module settings, translations, backups, logs, probe cache, and health reports. No manual copy or destructive migration is required.
-
 ## Permissions
 
 Parent lifecycle:
@@ -193,35 +159,3 @@ All former operational namespaces remain registered as runtime module aliases wh
 ```
 
 See [Placeholder reference](../placeholders.md) for the full keys.
-
-## Migration
-
-Stop the server and replace these four jars:
-
-```text
-1MB-CMIAPI-1MBPlaceholders-*.jar
-1MB-CMIAPI-CMIPlaceholderCheck-*.jar
-1MB-CMIAPI-PlaceholderProbe-*.jar
-1MB-CMIAPI-PlaceholderHealth-*.jar
-```
-
-with:
-
-```text
-1MB-Lib-Placeholders-*.jar
-```
-
-Do not leave an old provider jar installed beside the consolidated jar: both would attempt to register `/_placeholders` and the `onemb` PlaceholderAPI expansion.
-
-The former `/cmiplaceholders`, `/placeholderprobe`, and `/placeholderhealth` commands are intentionally retired. Use the nested `/_placeholders catalog`, `/_placeholders probe`, and `/_placeholders health` routes.
-
-## Safety
-
-- Placeholder input remains restricted to one validated token where live parsing is allowed.
-- Placeholder output is never executed as a command.
-- Catalog, Probe, and Health are read-only except for their own bounded cache/report files.
-- Provider edits retain backup and audit behavior.
-- Diagnostic modules cannot unregister the production `onemb` expansion.
-- Each module can be activated, reloaded, or failed closed independently.
-
-[Plugin index](README.md)

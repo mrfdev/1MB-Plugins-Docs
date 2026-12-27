@@ -1,15 +1,11 @@
 ---
 title: "1MB Library BentoBox Administration"
-description: "Setup, permissions, recovery, and operation of 1MB Library BentoBox."
+description: "Staff guide to 1MB Library BentoBox commands and permissions."
 ---
 
 1MB Library BentoBox hosts the GameTypes menus and optional island markets, travelling merchants, turnip farming, time capsules, events, and protection expansions. On a fresh installation the menus are active and the optional island modules are dormant. Enable those features after the relevant stations, goods, permissions, and reward definitions are ready. [Player guide](/player-guides/plugins/bentobox/) · [GameTypes menu reference](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/gametypes.md)
 
-## Installation and support
-
-Install the complete tested suite with `1MB-Lib-BentoBox` alongside the third-party BentoBox plugin and its addons, CMI, and CMILib. Move the standalone GameTypes JAR out of the plugin load path. [Upgrade steps](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/installation.md#upgrade-to-the-combined-bentobox)
-
-The Paper plugin identity is `1MB-CMIAPI-BentoBox`. The JAR targets Java 25 bytecode. The reviewed BentoBox dependency is 3.23.8-SNAPSHOT-b395. Add Vault for CMI cash and see the inventory verification requirements below if using Multiverse-Inventories. [Maintained Paper target](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/release.md)
+## Island settings and storage
 
 | File | Purpose |
 | --- | --- |
@@ -68,6 +64,8 @@ All menu routes use the existing `onembcmi.gametypes.*` grants. Use `/gametype r
 
 ## IslandMarket and the Advanced Trader
 
+Use `%onembcmi_bentobox.balance%` for the viewer's shared Island Coin balance in PlaceholderAPI. For a CMI hologram, add a line such as `&eGlobal Island Coins for %cmi_user_name% &f%onembcmi_bentobox.balance%` and set a nonzero line update interval. The balance refreshes from the ledger about every five seconds while the island modules are active.
+
 Prices are whole units of the selected currency for the full bundle. Check the active purchase and sale prices together, including item conversions through crafting and smelting, before changing rates.
 
 | Setting | Staff use |
@@ -94,10 +92,6 @@ Market levels count completed IslandMarket purchases and sales for each player i
 Set `market.progression.level-2-trades`, `level-3-trades`, and `level-4-trades` to strictly increasing positive integers. The menu shows the player's current level and next target. A changed threshold applies to the player's existing trade total on the next visit.
 
 A seller must have the requested unmodified items in inventory. A buyer needs room for the entire bundle and enough funds. With Multiverse-Inventories, sales need the shared inventory-save verifier provided by active Forage. Selling pauses if the verifier is unavailable. On supported Paper without Multiverse-Inventories, sales use Paper's saved inventory as proof. A receipt can remain pending between item submission and verified payout.
-
-### Convert Island Coins to CMI cash
-
-Treat conversion as a separate economy change. Rehearse it with a representative dataset and take a coordinated backup of the island ledger and CMI economy first. Set `currency: VAULT` and `conversion.enabled: true`, then choose a whole `conversion.cash-per-coin` rate from 1 to 1000. Run `/1mbbento debug convertcoins preview` to see the number of coin accounts and the configured rate. Once approved, run `/1mbbento debug convertcoins confirm`. The batch processes accounts individually, including supported existing offline accounts. Reconcile skipped or pending accounts using their receipt details, then switch conversion off.
 
 ## Travelling Merchant
 
@@ -162,20 +156,3 @@ Seal the barrel using six dry, opaque, full blocks, one touching each face. Earl
 Egg delivery requires proof of a Paper inventory save. With Multiverse-Inventories, it uses the shared verifier provided by active Forage. Ask the claimant for the receipt reference and use `/1mbbento review capsule <reference> status` to inspect it. The `confirm` decision requires verified delivery, and `release` requires proof that the shared verifier cancelled the original delivery. Preserve the original claim while the outcome is uncertain.
 
 Avoid direct world edits around capsule sites. Bukkit listeners and loaded-chunk checks track cover changes. An exposure followed by immediate re-covering through a tool that bypasses those events can escape observation.
-
-## Receipt review and rollback
-
-If a player reports missing items, coins, a donation, or a reward, collect the reference from their message. Run `/1mbbento review <trade|ticket|airdrop|turnip|capsule> <reference> status` and compare the receipt with the original account, saved inventory, currency provider, or island result. A save-pending status means verification is still in progress.
-
-| Action | When it applies |
-| --- | --- |
-| `release` for `trade` | An idle `RESERVED` trade that has yet to apply. This releases its quota and returns any reserved Island Coin debit. |
-| `release` for `ticket` or `airdrop` | A `PENDING` attempt at least five minutes old, outside an active delivery. |
-| `confirm` for `trade` | A supported `APPLYING`, `PAYING`, or `REVIEW` receipt after staff independently verify the effect. Positive Island Coin sales settle through their saved-inventory proof. |
-| `confirm` for `ticket` or `airdrop` | A `REVIEW` attempt or an idle `APPLYING` attempt at least five minutes old, after verifying the original delivery. |
-| `release` for `turnip` | A reserved donation whose inventory removal has yet to start. |
-| `confirm` for `turnip` | A staged donation after staff independently verify that the original attempt consumed one Turnip. |
-
-Keep ambiguous attempts held for investigation. `confirm` records the outcome of the original effect. Purchases and event rewards that use immediate inventory verification may require reconciliation if the server stops before saving inventory or currency provider data. Event rewards use the shared inventory verifier when it is available.
-
-For an incident, turn off the affected module or gametype to pause new actions. Use `/1mbbento debug enable false` to pause the island modules together. This leaves GameTypes menus available when their switch is active. Preserve the original ledger, matching saved inventory and currency provider data, BentoBox island data, and the crop world data when investigating or rolling back. Coordinate any restore at a common point in time with the server stopped. A ledger-only restore can make stock, balances, unlock levels, donations, crops, and claims disagree with the actual items or island state already delivered.

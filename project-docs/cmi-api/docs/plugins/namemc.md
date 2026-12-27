@@ -58,10 +58,10 @@ Examples:
 /namemc debug
 /namemc debug config
 /namemc debug set api.global-cooldown-seconds 30
-/namemc debug verify mrfloris
-/namemc debug verify mrfloris -force
-/namemc debug reward mrfloris
-/namemc debug reward mrfloris -confirm
+/namemc debug verify Alex
+/namemc debug verify Alex -force
+/namemc debug reward Alex
+/namemc debug reward Alex -confirm
 /namemc debug placeholders 2
 ```
 
@@ -140,108 +140,7 @@ Legacy `%onembnamemc_*%` placeholders:
 Example checks:
 
 ```text
-papi parse mrfloris %onembnamemc_verified%
-papi parse mrfloris %onembnamemc_reward_claimed_at%
-papi parse mrfloris %onembcmi_namemc.total_rewarded%
+papi parse Alex %onembnamemc_verified%
+papi parse Alex %onembnamemc_reward_claimed_at%
+papi parse Alex %onembcmi_namemc.total_rewarded%
 ```
-
-## Config
-
-Config path:
-
-```text
-plugins/1MB-CMIAPI/NameMC/config.yml
-```
-
-The config is written through the shared comment-aware 1MB-CMIAPI `FeatureSettings` layer. Missing defaults are added, comments are re-applied on reload, and admin values are preserved.
-
-Important keys:
-
-```text
-server.address
-server.vote-url
-api.likes-url
-api.verify-like-url
-api.timeout-ms
-api.global-cooldown-seconds
-api.user-agent
-rewards.enabled
-rewards.verified-permission
-rewards.commands
-output.page-size
-config-version
-```
-
-`/namemc debug set <key> <value>` can edit safe scalar keys only. `rewards.commands` is intentionally edited in the file and applied with `/namemc reload`.
-
-Default reward commands support:
-
-```text
-{player}
-%player%
-{uuid}
-%uuid%
-{server}
-%server%
-```
-
-## Data
-
-NameMC writes per-player files to:
-
-```text
-plugins/1MB-CMIAPI/NameMC/playerdata/<uuid>.yml
-```
-
-Stored fields:
-
-```text
-uuid
-username
-liked
-liked-since
-last-checked-at
-reward-claimed-at
-```
-
-The old standalone plugin used `plugins/1MB-NameMC/playerData/`. This migration does not automatically move old data yet, so copy or re-verify only if you want to preserve historic reward timestamps.
-
-## CMI, CMILib, And Paper Usage
-
-CMI is used by the default reward commands for broadcast, sound, kit delivery, and private message output. CMILib is part of the shared runtime dependency chain. The plugin itself uses Paper/Bukkit command, scheduler, YAML, and plugin metadata APIs, and Java's async `HttpClient` for NameMC API calls.
-
-Optional hooks:
-
-- PlaceholderAPI registers `%onembnamemc_*%` and the shared `%onembcmi_namemc.*%` placeholders.
-- LuckPerms is expected by the default reward marker command.
-- Vault is declared as an optional hook for consistency with reward/economy tooling, but this feature does not require it directly.
-
-## Security Notes
-
-- Player verification accepts no player names or reward command text.
-- Admin live checks require exact online Minecraft names.
-- Runtime config edits are limited to approved scalar keys and validate URL templates, number ranges, server address text, user-agent text, and permission node format.
-- Reward commands are console-trusted admin config. The plugin substitutes trusted Bukkit player data and skips rendered commands containing control characters.
-- The one-time NameMC reward uses a durable player/reward idempotency receipt. Verification state is saved before commands run, and failed delivery remains inspectable through `/namemc debug transactions` instead of being paid twice.
-- A global cooldown protects NameMC from accidental API spam.
-
-## Testing Checklist
-
-```text
-/namemc
-/namemc verify
-/namemc status
-/namemc debug
-/namemc debug config
-/namemc debug commands
-/namemc debug permissions
-/namemc debug placeholders
-papi parse <player> %onembnamemc_server%
-papi parse <player> %onembnamemc_verified%
-```
-
-Also confirm the old standalone jar is disabled so command registration and PlaceholderAPI expansion registration are not fighting each other.
-
-## LuckPerms recipient UUIDs
-
-NameMC verification commands now use the player’s server UUID for LuckPerms. Existing `%player%` or `{player}` LuckPerms targets are converted during reward preparation; broadcast messages still use the player name. See the [suite UUID audit](../luckperms-uuid-audit.md) for local identity resolution, aliases, and recovery behavior.

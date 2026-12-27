@@ -31,15 +31,3 @@ The shared `/next` system links to the previews. VoteTokens requires its use and
 New VoteTokens preview reads use a bounded background worker. The result returns to the server thread for rendering and permission/lifecycle checks. Closing or replacing a loading menu, quitting, reloading, disabling, or losing access invalidates old navigation. The preview does not save over a player's progress. JourneyMap previews use cached recorded facts and do not read world chunks or poll external playtime providers.
 
 Menus use server-owned inventory/session identity, descriptive labels, readable wrapped tooltips and the shared footer. Color supplements visible states. Preview stage items cannot be taken; navigation never performs a trade or reward claim. Requested previews remain available regardless of optional-hint frequency or recording quiet settings.
-
-## Extending the pattern
-
-`ProgressionPreview` is an immutable presentation snapshot with three stages, explicit states, remaining work, payoff and action text. Its label keys live under `progression.*` in each feature's regular translation file. A Feature Plugin supplies its own authoritative progress, availability and payoff descriptions; the shared presentation does not infer economy rewards or bypass unlock gates. Further plugins can adopt the same pattern without a new notification channel.
-
-## Local validation
-
-Canonical build **615** synchronized all **64 JARs** and passed **1,230 tests** (zero failures/errors, one existing skip). **77 isolated Paper 26.2 build 121 checks** passed with synthetic players and private test profiles, covering stage contents, unique purchases, unavailable rewards, large-tree navigation, input cancellation, stale actions, background loads, quit/reconnect, permission/lifecycle changes, and unchanged inventory/progress/reward state. The deliberate corrupt test profile produced a retry/help message and was quarantined rather than presented as a new player.
-
-The server stopped cleanly, the temporary probe was removed, and all JAR hashes and the original plugin inventory matched. Synthetic players cannot enter Paper's vanilla command dispatcher; the harness invokes the registered JourneyMap chat command directly. Real-client button dispatch, readability and gameplay acceptance remain in the [client checklist](../checklist.md#progression-previews-comm-07-order-9). Public documentation publication and live installation are pending.
-
-Tracking: [COMM-07 / issue #44](https://github.com/mrfdev/1MB-Library/issues/44).

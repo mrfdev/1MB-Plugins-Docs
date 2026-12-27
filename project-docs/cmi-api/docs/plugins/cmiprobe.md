@@ -34,7 +34,7 @@ Useful examples:
 /cmiprobe command 1mbcmi
 /cmiprobe command cmirecorder
 /cmiprobe report
-/cmiprobe player mrfloris
+/cmiprobe player Alex
 /cmiprobe joinwatch on all 180
 /cmiprobe joinwatch on SomePlayer 300
 /cmiprobe joinwatch status
@@ -84,78 +84,3 @@ onembcmi.cmiprobe.admin.reload
 %onembcmi_cmiprobe.joinwatch.snapshots%
 %onembcmi_cmiprobe.cache.size%
 ```
-
-## Config
-
-Important config paths:
-
-```text
-enabled
-debug
-output.page-size
-report.write-file
-events.sample-limit
-join-watch.enabled
-join-watch.log-to-console
-join-watch.damage-log
-join-watch.default-seconds
-join-watch.max-snapshots-per-player
-join-watch.sample-ticks
-commands.required
-managers.required
-```
-
-Join-watch examples:
-
-```text
-/cmiprobe joinwatch on all 180
-```
-
-Records Bukkit and CMI state for every joining player for three minutes. The player should rejoin while the watcher is active.
-
-```text
-/cmiprobe joinwatch on mrfloris 300
-```
-
-Only records the named player for five minutes.
-
-```text
-/cmiprobe player mrfloris
-```
-
-Shows the current live state and recent join-watch snapshots. The output includes game mode, CMI god, CMI timed god, Bukkit invulnerability, no-damage ticks, health/max-health, CMI flight state, Bukkit flight state, vanish, and teleport invulnerability.
-
-If `join-watch.damage-log` is true, damage events for watched players are logged at `MONITOR` priority with the final cancelled state. This does not identify the cancelling plugin by name, but it does show whether the player was already CMI god, Bukkit-invulnerable, protected by no-damage ticks, or using unusually high max health.
-
-## CMI / CMILib Usage
-
-CMI-API:
-
-- `CMI.getInstance()` availability
-- configured manager getter availability, such as player, command, warp, home, AFK, vanish, warning, jail, economy, teleport, portal, and scheduler managers
-- CMI custom event class discovery from the installed CMI jar
-
-CMILib:
-
-- `CMILib.getInstance()` availability
-- CMILib log manager availability
-- CMILib scheduler implementation availability and a tiny submitted scheduler task
-
-CMI:
-
-- CMI is the runtime source being inspected.
-- Probe reports include installed CMI version and manager method results.
-
-Paper:
-
-- Paper command map lookup for command registration checks.
-- Bukkit event handler lists for listener-count checks.
-- PlayerJoinEvent snapshots for join-state debugging.
-- EntityDamageEvent monitor snapshots for damage-cancellation clues.
-- Controlled cache file output under the shared CMIProbe cache folder.
-
-## Safety
-
-CMIProbe validates command names before lookup, avoids arbitrary command execution, does not fake-fire CMI events, and writes reports only through the shared feature cache path. The join watcher is read-only: it records player state and damage event status, but it does not change god mode, flight, health, permissions, or player data.
-
-[Plugin index](README.md)

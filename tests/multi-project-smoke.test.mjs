@@ -41,7 +41,14 @@ test('standalone imports and curated features preserve the CMI namespace', async
   const cmiProject = registry.projects.find((project) => project.id === 'cmi-api');
   await mkdir(cmiSource, { recursive: true });
   await cp(path.join(repoRoot, 'project-docs', 'cmi-api', 'docs'), path.join(cmiSource, 'docs'), { recursive: true });
-  await writeFile(path.join(cmiSource, 'README.md'), '# Refreshed CMI Technical Documentation\n');
+  await writeFile(path.join(cmiSource, 'README.md'), '# Private project notes\n');
+  await mkdir(path.join(cmiSource, 'public-docs'));
+  await writeFile(path.join(cmiSource, 'public-docs', 'README.md'), '# Refreshed CMI Technical Documentation\n');
+  const guides = { 'README.md': 'public' };
+  for (const file of await readdir(path.join(cmiSource, 'docs'), { recursive: true })) {
+    if (/\.(?:md|txt)$/.test(file)) guides['docs/' + file.replaceAll(path.sep, '/')] = 'full';
+  }
+  await writeFile(path.join(cmiSource, 'public-docs', 'library.json'), JSON.stringify(guides));
   await mkdir(path.join(cmiSource, 'docs', 'economy-review', 'baseline'), { recursive: true });
   await writeFile(
     path.join(cmiSource, 'docs', 'economy-review', 'baseline', 'private-live-config.yml'),
@@ -73,6 +80,20 @@ test('standalone imports and curated features preserve the CMI namespace', async
     { code: 'ENOENT' },
   );
 
+  const selection = path.join(cmiSource, 'public-docs', 'library.json');
+  const existing = await readFile(cmiReadme, 'utf8');
+  await writeFile(path.join(cmiSource, 'public-docs', 'README.md'), '# Unfinished replacement\n');
+  for (const invalid of [undefined, { 'README.md': 'public' }, { ...guides, 'docs/commands.md': ['Unknown heading'] }]) {
+    if (invalid) await writeFile(selection, JSON.stringify(invalid));
+    else await unlink(selection);
+    const result = spawnSync(process.execPath, [
+      path.join(repoRoot, 'scripts', 'sync-docs.mjs'), '--project', 'cmi-api', '--source', cmiSource,
+    ], { cwd: repoRoot, encoding: 'utf8' });
+    assert.notEqual(result.status, 0);
+    assert.equal(await readFile(cmiReadme, 'utf8'), existing);
+    assert.deepEqual((await readdir(path.dirname(path.dirname(cmiReadme)))).filter(f => f.startsWith('.cmi-api.sync-')), []);
+  }
+  await writeFile(selection, JSON.stringify(guides));
   await writeFile(path.join(cmiSource, '.public-docs-excludes'), 'economy-review\n');
   const rejectedSync = spawnSync(
     process.execPath,
