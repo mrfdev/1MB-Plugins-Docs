@@ -148,8 +148,11 @@ test('BentoBox publishes GameTypes menus with legacy redirects and distinct plat
     assert.ok(redirects.includes(`'/${section}/plugins/gametypes': '/${section}/plugins/bentobox/'`));
   }
   await assert.rejects(access(path.join(generatedPlugins, 'gametypes.mdx')));
-  for (const command of ['/gametype', '/oneblock menu', '/cave menu', '/1mbbento menu']) {
-    assert.ok(playerCommands.includes(`<code>${command}`));
+  for (const command of [
+    '/gametype', '/oneblock menu', '/cave menu', '/1mbbento menu',
+    '/1mbbento status', '/1mbbento balance', '/1mbbento expand', '/1mbbento info', '/1mbbento help',
+  ]) {
+    assert.ok(playerCommands.includes(`<code>${command}`), `Missing BentoBox command ${command}`);
   }
   assert.ok(!playerCommands.includes('<code>/1mbbento debug'));
   assert.ok(!playerCommands.includes('<code>/1mbbento module'));

@@ -1,6 +1,6 @@
 ---
 title: "1MB Library BentoBox Guide"
-description: "Use GameTypes island menus and learn about optional island activities when they are enabled."
+description: "Use GameTypes menus, trade at island markets, join events, and expand your island where these activities are enabled."
 ---
 
 Open `/gametype` or `/1mbbento menu` to see options for the current island world or browse the gametype index. Enter `/oneblock menu`, `/cave menu`, `/acid menu`, `/skyblock menu`, `/skygrid menu`, or `/chunkblock menu` to open that menu directly. The menus offer shortcuts for visiting spawn, managing your island, and using available addons. [GameTypes menu guide](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/cmi-api/docs/plugins/gametypes.md)
@@ -15,9 +15,9 @@ Use your gametype's spawn command, such as `/oneblock spawn` or `/skyblock spawn
 - **Island Market · Buy** sells supplies. Check the price and leave enough inventory room for the whole bundle before you click.
 - **Island Market · Advanced** buys resources and sells additional supplies once you reach the required market trade level.
 
-Check the current offers before gathering supplies. Offers can change with the market rotation, and some have a personal limit for that rotation. Island Coins are the default currency. Use `/1mbbento balance` in an enabled gametype to see your coins. If your market uses cash, the offer shows the cash price.
+Check the current offers before gathering supplies. Each listed limit applies to you, that offer, and that gametype. Daily limits reset at midnight in the market's configured time zone, which defaults to Amsterdam. Island Coins are the default currency. Use `/1mbbento balance` in an enabled gametype to see your coins. If your market uses cash, the offer shows the cash price.
 
-After a sale, payment arrives when the server confirms your inventory save. If the sale is pending, wait before trying another trade. If you need help with a pending sale or claim, send staff the reference from chat.
+After a sale, chat tells you when payment arrives. Some markets wait for the server to confirm your inventory save. If the sale is pending, wait for the payment message before trading again. If you need help with a sale or claim, send staff the reference from chat.
 
 ## Unlock the Advanced Trader
 
