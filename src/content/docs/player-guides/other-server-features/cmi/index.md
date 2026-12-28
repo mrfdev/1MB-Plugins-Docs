@@ -1,6 +1,7 @@
 ---
 title: "CMI Guide"
 description: "Provide many of 1MoreBlock core commands for homes, warps, teleportation, chat, economy, utility, and moderation."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/cmi/player-guide.md"
 ---
 
 CMI is a broad server-management plugin that supplies many everyday 1MoreBlock commands and APIs. Player access is intentionally permission-based, so the commands available to one rank or world can differ from another.

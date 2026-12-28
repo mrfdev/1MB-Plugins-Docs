@@ -1,6 +1,7 @@
 ---
 title: "MiniMOTD Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for MiniMOTD."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/minimotd/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support MiniMOTD on 1MoreBlock.

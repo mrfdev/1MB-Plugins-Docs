@@ -85,3 +85,7 @@ project-docs/cmi-api/docs/plugins/hoppers-roadmap.md
 project-docs/cmi-api/docs/release.md
 project-docs/cmi-api/docs/standalone-plugin-docs-onboarding-prompt.md
 project-docs/cmi-api/docs/tool-item-protection.md
+
+# Local browser test results
+/test-results/
+/playwright-report/

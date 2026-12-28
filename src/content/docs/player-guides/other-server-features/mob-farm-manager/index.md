@@ -1,6 +1,7 @@
 ---
 title: "MobFarmManager Guide"
 description: "Protect server performance by limiting excessive mobs, entities, hoppers, and configured farm components."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/mob-farm-manager/player-guide.md"
 ---
 
 MobFarmManager applies configured limits around chunks and farms so one dense setup cannot overwhelm the server. Players usually experience it through placement/spawn denials or cleanup messages rather than through commands.

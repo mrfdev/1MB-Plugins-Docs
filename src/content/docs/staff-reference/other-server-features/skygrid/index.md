@@ -1,6 +1,7 @@
 ---
 title: "SkyGrid Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for SkyGrid."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/skygrid/staff-guide.md"
 ---
 
 SkyGrid is loaded as a BentoBox game-mode add-on. On 1MoreBlock, players use `/skygrid` and staff administer the mode through `/adminskygrid`.

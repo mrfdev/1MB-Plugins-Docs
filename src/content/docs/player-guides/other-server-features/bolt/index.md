@@ -1,6 +1,7 @@
 ---
 title: "Bolt Guide"
 description: "Protect individual containers, doors, signs, and supported entities with ownership and access rules."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/bolt/player-guide.md"
 ---
 
 Bolt provides block and entity locks for things that need protection outside a larger island or plot system. A lock can have an owner and a controlled list of people or groups allowed to use it.
@@ -18,7 +19,7 @@ Bolt provides block and entity locks for things that need protection outside a l
 
 | Command | What it does |
 | --- | --- |
-| `/lock` | Locks the block or entity you interact with. |
+| `/lock` | Lock a chest, door or other supported block or entity by interacting with it. |
 | `/unlock` | Removes a protection you own. |
 | `/trust <player>` | Trusts a player according to the configured Bolt command flow. |
 | `/untrust <player>` | Removes previously granted trust. |

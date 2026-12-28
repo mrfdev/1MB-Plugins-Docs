@@ -1,6 +1,7 @@
 ---
 title: "AOneBlock Guide"
 description: "Progress through phases by repeatedly mining a regenerating OneBlock."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/aoneblock/player-guide.md"
 ---
 
 AOneBlock is one of 1MoreBlock's BentoBox island game modes. It gives the mode its own world, island lifecycle, team controls, and progression hooks while sharing the common BentoBox add-ons documented elsewhere in this section.

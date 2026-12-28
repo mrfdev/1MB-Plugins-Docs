@@ -1,6 +1,7 @@
 ---
 title: "FastAsyncWorldEdit Guide"
 description: "Give authorized builders fast WorldEdit selection, generation, clipboard, brush, and history tools."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/fastasyncworldedit/player-guide.md"
 ---
 
 FastAsyncWorldEdit (FAWE) is the high-performance WorldEdit implementation used for authorized building and maintenance. It is not a general survival tool; access is limited because edits can affect very large areas.

@@ -1,6 +1,7 @@
 ---
 title: "UltimateFireworks Guide"
 description: "Add special craftable or reward-based fireworks, launchers, bows, effects, and celebration tools."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/ultimate-fireworks/player-guide.md"
 ---
 
 UltimateFireworks expands fireworks beyond vanilla rockets with configurable special effects and items. 1MoreBlock can use those effects for celebrations, rewards, events, or player-accessible cosmetic fun.

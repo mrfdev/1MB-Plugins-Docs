@@ -1,6 +1,7 @@
 ---
 title: "WorldGuardExtraFlags Guide"
 description: "Extend WorldGuard regions with additional server-control flags beyond the standard flag set."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/worldguard-extra-flags/player-guide.md"
 ---
 
 WorldGuardExtraFlags adds more flag types to WorldGuard. These extra controls can tune commands, movement, effects, entity behavior, item use, damage, and other region-specific behavior depending on the installed version.

@@ -1,6 +1,7 @@
 ---
 title: "CaveBlock Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for CaveBlock."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/caveblock/staff-guide.md"
 ---
 
 CaveBlock is loaded as a BentoBox game-mode add-on. On 1MoreBlock, players use `/cave` and staff administer the mode through `/admincave`.

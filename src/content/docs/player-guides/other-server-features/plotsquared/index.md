@@ -1,6 +1,7 @@
 ---
 title: "PlotSquared Guide"
 description: "Provide claimable plots with owners, trusted builders, flags, homes, merging, and protected build areas."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/plotsquared/player-guide.md"
 ---
 
 PlotSquared manages designated plot worlds. Players can claim or auto-assign a plot, build inside it, invite collaborators, adjust allowed settings, and travel between plot homes.

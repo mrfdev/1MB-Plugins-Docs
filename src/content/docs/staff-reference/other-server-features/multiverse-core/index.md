@@ -1,6 +1,7 @@
 ---
 title: "Multiverse-Core Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for Multiverse-Core."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/multiverse-core/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support Multiverse-Core on 1MoreBlock.

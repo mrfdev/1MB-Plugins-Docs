@@ -1,6 +1,7 @@
 ---
 title: "VotingPlugin Guide"
 description: "Track server-list votes, deliver configured rewards, maintain streaks and milestones, and expose vote menus and rankings."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/voting-plugin/player-guide.md"
 ---
 
 VotingPlugin handles votes received from configured server-list sites. It can show vote links, deliver rewards, track totals and streaks, run milestones, power a vote shop, and contribute to community events.

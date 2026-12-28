@@ -1,6 +1,7 @@
 ---
 title: "DiscordSRV Guide"
 description: "Connect supported Minecraft chat and account-linking features with the 1MoreBlock Discord community."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/discordsrv/player-guide.md"
 ---
 
 DiscordSRV bridges selected Minecraft and Discord features. On 1MoreBlock it can support account linking, synchronized chat or roles, staff notifications, and integrations used by custom plugins.

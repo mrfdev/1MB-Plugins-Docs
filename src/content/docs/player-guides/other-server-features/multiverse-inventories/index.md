@@ -1,6 +1,7 @@
 ---
 title: "Multiverse-Inventories Guide"
 description: "Keep inventories, armor, experience, health, hunger, and other player state separate between configured world groups."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/multiverse-inventories/player-guide.md"
 ---
 
 Multiverse-Inventories controls which worlds share player inventory state. It lets 1MoreBlock separate game modes while allowing selected related worlds to share items, levels, health, or other data.

@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 
-import { cp, mkdir, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { fileChanges, previewSite } from './sync-preview.mjs';
 import { publishLibraryGuides } from './library-guides.mjs';
 import {
+  loadAdditionalEntries,
   loadRegistry,
   assertSafeRelativePath,
   pathIsDirectory,
@@ -15,30 +19,10 @@ import {
 } from './docs-lib.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const registryFile = path.join(repoRoot, 'docs-sources.json');
-
-function parseArgs(argv) {
-  const options = { project: null, source: null, all: false, importProject: false };
-  for (let index = 0; index < argv.length; index += 1) {
-    const argument = argv[index];
-    if (argument === '--all') {
-      options.all = true;
-    } else if (argument === '--import') {
-      options.importProject = true;
-    } else if (argument === '--project') {
-      options.project = argv[++index];
-    } else if (argument === '--source') {
-      options.source = argv[++index];
-    } else {
-      throw new Error(`Unknown argument: ${argument}`);
-    }
-  }
-  return options;
-}
 
 function readGit(sourceRoot, args, fallback = '') {
   try {
-    return execFileSync('git', ['-C', sourceRoot, ...args], { encoding: 'utf8' }).trim();
+    return execFileSync('git', ['--no-optional-locks', '-C', sourceRoot, ...args], { encoding: 'utf8', stdio: 'pipe' }).trim();
   } catch {
     return fallback;
   }
@@ -125,84 +109,111 @@ function validateRequiredPrivateDocs(project, declaredExclusions) {
   }
 }
 
-async function syncProject(project, explicitSource = null) {
+function sourcePath(project, explicitSource) {
   const envSource = project.id === 'cmi-api' ? process.env.PRIVATE_DOCS_SOURCE : null;
-  const sourceRoot = path.resolve(explicitSource ?? envSource ?? path.join(repoRoot, project.defaultSource));
+  return path.resolve(explicitSource ?? envSource ?? path.join(repoRoot, project.defaultSource));
+}
+
+async function stageProject(project, source, workspace) {
+  const stagingRoot = projectNamespaceRoot(workspace, project.id);
+  const sourceRoot = await realpath(source);
   const manifest = await validateSource(project, sourceRoot);
 
   const docsRoot = path.join(sourceRoot, 'docs');
   const publicDocsExclusions = await loadPublicDocsExcludes(sourceRoot);
   validateRequiredPrivateDocs(project, publicDocsExclusions);
-  const projectDocsRoot = path.join(repoRoot, 'project-docs');
-  const targetRoot = projectNamespaceRoot(repoRoot, project.id);
-  const stagingRoot = path.join(projectDocsRoot, `.${project.id}.sync-${process.pid}`);
-  await mkdir(projectDocsRoot, { recursive: true });
-  await rm(stagingRoot, { recursive: true, force: true });
   await mkdir(stagingRoot, { recursive: true });
 
-  try {
-    if (project.id === 'cmi-api') {
-      await publishLibraryGuides(sourceRoot, stagingRoot, publicDocsExclusions);
-      for (const required of [
-        'README.md', 'plugins/README.md', 'player-navigation.md', 'features.md',
-        'commands.md', 'permissions.md', 'placeholders.md',
-      ]) {
-        if (!await pathIsFile(path.join(stagingRoot, 'docs', required))) {
-          throw new Error(`Library selection is missing docs/${required}`);
+  if (project.id === 'cmi-api') {
+    await publishLibraryGuides(sourceRoot, stagingRoot, publicDocsExclusions);
+    for (const required of [
+      'README.md', 'plugins/README.md', 'player-navigation.md', 'features.md',
+      'commands.md', 'permissions.md', 'placeholders.md',
+    ]) {
+      if (!await pathIsFile(path.join(stagingRoot, 'docs', required))) {
+        throw new Error(`Library selection is missing docs/${required}`);
+      }
+    }
+  } else {
+    const publicReadme = manifest?.public_readme
+      ? path.join(docsRoot, assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`))
+      : path.join(sourceRoot, 'README.md');
+    if (isExcludedDoc(publicReadme, docsRoot, publicDocsExclusions)) {
+      throw new Error(`Public README is excluded by the source policy for ${project.id}.`);
+    }
+    if (!await pathIsFile(publicReadme)) {
+      throw new Error(`Public README is missing for ${project.id}: ${publicReadme}`);
+    }
+    if (await realpath(publicReadme) !== publicReadme) {
+      throw new Error(`Review symbolic link in public README for ${project.id}.`);
+    }
+    await cp(publicReadme, path.join(stagingRoot, 'README.md'));
+    await cp(docsRoot, path.join(stagingRoot, 'docs'), {
+      recursive: true,
+      filter: async (source) => {
+        if (source.endsWith('.DS_Store') || isExcludedDoc(source, docsRoot, publicDocsExclusions)) return false;
+        if ((await lstat(source)).isSymbolicLink()) {
+          throw new Error(`Review symbolic link at ${path.relative(sourceRoot, source)}`);
         }
-      }
-    } else {
-      const publicReadme = manifest?.public_readme
-        ? path.join(docsRoot, assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`))
-        : path.join(sourceRoot, 'README.md');
-      if (!await pathIsFile(publicReadme)) {
-        throw new Error(`Public README is missing for ${project.id}: ${publicReadme}`);
-      }
-      await cp(publicReadme, path.join(stagingRoot, 'README.md'));
-      await cp(docsRoot, path.join(stagingRoot, 'docs'), {
-        recursive: true,
-        filter: (source) => !source.endsWith('.DS_Store')
-          && !isExcludedDoc(source, docsRoot, publicDocsExclusions),
-      });
-    }
-
-    for (const requiredPrivateDoc of project.requiredPrivateDocs ?? []) {
-      const guardedTarget = path.join(stagingRoot, 'docs', requiredPrivateDoc);
-      if (await pathIsFile(guardedTarget) || await pathIsDirectory(guardedTarget)) {
-        throw new Error(`Private documentation escaped the sync policy for ${project.id}: docs/${requiredPrivateDoc}`);
-      }
-    }
-
-    const sourceCommit = readGit(sourceRoot, ['rev-parse', '--short', 'HEAD'], 'unknown');
-    const sourceState = readGit(sourceRoot, ['status', '--porcelain']) ? 'local changes present at sync time' : 'clean';
-    const exclusionSummary = publicDocsExclusions.length > 0
-      ? publicDocsExclusions.map((entry) => `\`docs/${entry}\``).join(', ')
-      : 'none';
-    const requiredExclusionSummary = (project.requiredPrivateDocs ?? []).length > 0
-      ? project.requiredPrivateDocs.map((entry) => `\`docs/${entry}\``).join(', ')
-      : 'none';
-    const readmeSource = project.id === 'cmi-api' ? 'public-docs/README.md' : manifest?.public_readme
-      ? `docs/${assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`)}`
-      : 'README.md';
-    const coverage = project.id === 'cmi-api'
-      ? '- Copied files: reviewed public guides and selected sections only\n- Required private exclusions checked: ' + project.requiredPrivateDocs.length
-      : `- Copied files: public \`README.md\` and \`docs/\`\n- Source-declared private docs exclusions: ${exclusionSummary}\n- Public-repository required private docs exclusions: ${requiredExclusionSummary}`;
-    await writeFile(
-      path.join(stagingRoot, 'SYNCED_FROM.md'),
-      `# Synced Source\n\nThis namespace is a public documentation-only copy from the source project registered as \`${project.id}\`.\n\n- Project: \`${project.name}\`\n- Project id: \`${project.id}\`\n- Source repository: \`${project.repository ?? 'not published'}\`\n- Source commit: \`${sourceCommit}\`\n- Source state: \`${sourceState}\`\n- Public README source: \`${readmeSource}\`\n${coverage}\n- Excluded on purpose: source code, jars, servers, databases, task logs, and internal checklists\n\nOnly \`project-docs/${project.id}/\` is replaced when this source is synchronized. Other project namespaces remain untouched.\n`,
-    );
-
-    await rm(targetRoot, { recursive: true, force: true });
-    await rename(stagingRoot, targetRoot);
-  } catch (error) {
-    await rm(stagingRoot, { recursive: true, force: true });
-    throw error;
+        return true;
+      },
+    });
+    // Validate the selected files after exclusions, before replacing the current mirror.
+    await loadAdditionalEntries(workspace, { projects: [project] });
   }
 
-  console.log(`Synced ${project.id} from ${sourceRoot} into project-docs/${project.id}/`);
+  for (const requiredPrivateDoc of project.requiredPrivateDocs ?? []) {
+    const guardedTarget = path.join(stagingRoot, 'docs', requiredPrivateDoc);
+    if (await pathIsFile(guardedTarget) || await pathIsDirectory(guardedTarget)) {
+      throw new Error(`Private documentation escaped the sync policy for ${project.id}: docs/${requiredPrivateDoc}`);
+    }
+  }
+
+  const sourceCommit = readGit(sourceRoot, ['rev-parse', '--short', 'HEAD'], 'unknown');
+  const gitStatus = readGit(sourceRoot, ['status', '--porcelain'], null);
+  const sourceState = gitStatus === null ? 'Git status unavailable'
+    : gitStatus ? 'local changes present at sync time' : 'clean';
+  const exclusionSummary = publicDocsExclusions.length > 0
+    ? publicDocsExclusions.map((entry) => `\`docs/${entry}\``).join(', ')
+    : 'none';
+  const requiredExclusionSummary = (project.requiredPrivateDocs ?? []).length > 0
+    ? project.requiredPrivateDocs.map((entry) => `\`docs/${entry}\``).join(', ')
+    : 'none';
+  const readmeSource = project.id === 'cmi-api' ? 'public-docs/README.md' : manifest?.public_readme
+    ? `docs/${assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`)}`
+    : 'README.md';
+  const coverage = project.id === 'cmi-api'
+    ? '- Copied files: reviewed public guides and selected sections only\n- Required private exclusions checked: ' + project.requiredPrivateDocs.length
+    : `- Copied files: public \`README.md\` and \`docs/\`\n- Source-declared private docs exclusions: ${exclusionSummary}\n- Public-repository required private docs exclusions: ${requiredExclusionSummary}`;
+  await writeFile(
+    path.join(stagingRoot, 'SYNCED_FROM.md'),
+    `# Synced Source\n\nThis namespace is a public documentation-only copy from the source project registered as \`${project.id}\`.\n\n- Project: \`${project.name}\`\n- Project id: \`${project.id}\`\n- Source repository: \`${project.repository ?? 'not published'}\`\n- Source commit: \`${sourceCommit}\`\n- Source state: \`${sourceState}\`\n- Public README source: \`${readmeSource}\`\n${coverage}\n- Excluded on purpose: source code, jars, servers, databases, task logs, and internal checklists\n\nOnly \`project-docs/${project.id}/\` is replaced when this source is synchronized. Other project namespaces remain untouched.\n`,
+  );
+  return { sourceCommit, sourceState };
 }
 
-async function importProject(registry, sourceOption) {
+async function syncProject(outputRoot, project, explicitSource = null, staged = null) {
+  const sourceRoot = sourcePath(project, explicitSource);
+  const projectDocsRoot = path.join(outputRoot, 'project-docs');
+  const targetRoot = projectNamespaceRoot(outputRoot, project.id);
+  await mkdir(projectDocsRoot, { recursive: true });
+  const workspace = await mkdtemp(path.join(projectDocsRoot, `.${project.id}.sync-`));
+  const incoming = projectNamespaceRoot(workspace, project.id);
+
+  try {
+    if (staged) await cp(staged, incoming, { recursive: true });
+    else await stageProject(project, sourceRoot, workspace);
+    await rm(targetRoot, { recursive: true, force: true });
+    await rename(incoming, targetRoot);
+  } finally {
+    await rm(workspace, { recursive: true, force: true });
+  }
+
+  if (outputRoot !== repoRoot) console.log(`Previewing ${project.id}.`);
+  else console.log(`Synced ${project.id} from ${sourceRoot} into project-docs/${project.id}/`);
+}
+
+async function importProject(outputRoot, registry, sourceOption) {
   if (!sourceOption) {
     throw new Error('--import requires --source /path/to/project.');
   }
@@ -220,8 +231,10 @@ async function importProject(registry, sourceOption) {
     }
   }
   if (registeredSource) {
-    await syncProject(registeredSource, sourceRoot);
-    console.log(`Updated registered ${registeredSource.id} source without changing its adapter or category.`);
+    await syncProject(outputRoot, registeredSource, sourceRoot);
+    if (outputRoot === repoRoot) {
+      console.log(`Updated registered ${registeredSource.id} source without changing its adapter or category.`);
+    }
     return;
   }
   const manifest = await readManifest(path.join(sourceRoot, 'docs', 'plugin-docs.yml'));
@@ -230,6 +243,8 @@ async function importProject(registry, sourceOption) {
   }
   const existing = registry.projects.find((project) => project.id === manifest.id);
   const project = {
+    // Keep registry-owned protections, including requiredPrivateDocs, on refresh.
+    ...existing,
     id: manifest.id,
     name: manifest.name,
     category: manifest.category,
@@ -243,42 +258,115 @@ async function importProject(registry, sourceOption) {
   registry.projects = registry.projects.filter((entry) => entry.id !== manifest.id);
   registry.projects.push(project);
   registry.projects.sort((left, right) => left.id.localeCompare(right.id));
-  await syncProject(project, sourceRoot);
-  await writeFile(registryFile, `${JSON.stringify(registry, null, 2)}\n`);
-  console.log(`${existing ? 'Updated' : 'Registered'} ${manifest.id} in docs-sources.json.`);
+  await syncProject(outputRoot, project, sourceRoot);
+  await writeFile(path.join(outputRoot, 'docs-sources.json'), `${JSON.stringify(registry, null, 2)}\n`);
+  if (outputRoot === repoRoot) {
+    console.log(`${existing ? 'Updated' : 'Registered'} ${manifest.id} in docs-sources.json.`);
+  }
+}
+
+async function scanSources(outputRoot, projects, options) {
+  const scratch = await mkdtemp(path.join(os.tmpdir(), 'docs-status-'));
+  try {
+    const available = [];
+    const invalid = [];
+    let missing = 0;
+    for (const project of projects) {
+      const source = sourcePath(project);
+      if (!await pathIsDirectory(source)) {
+        missing += 1;
+        console.log(`${project.id}  missing  ${project.defaultSource}`);
+        continue;
+      }
+      const staged = projectNamespaceRoot(scratch, project.id);
+      let revision;
+      try {
+        revision = await stageProject(project, source, scratch);
+      } catch (error) {
+        console.error(`${project.id}  invalid  ${error.message}`);
+        invalid.push(project.id);
+        continue;
+      }
+      const mirror = projectNamespaceRoot(repoRoot, project.id);
+      const marker = path.join(mirror, 'SYNCED_FROM.md');
+      const synced = await pathIsFile(marker)
+        ? (await readFile(marker, 'utf8')).match(/Source commit: `([^`]+)`/)?.[1] : null;
+      const changes = (await fileChanges(mirror, staged)).filter(item => item !== '~ SYNCED_FROM.md');
+      available.push({ project, staged, changed: changes.length > 0 });
+      const status = changes.length ? `changed (${changes.length} file${changes.length === 1 ? '' : 's'})` : 'current';
+      console.log(`${project.id}  ${status}  synced ${synced ?? 'unknown'}, source ${revision.sourceCommit} (${revision.sourceState})`);
+    }
+    const changed = available.filter(item => item.changed);
+    const current = available.length - changed.length;
+    console.log(`\n${changed.length} changed, ${current} current, ${missing} missing, ${invalid.length} invalid.`);
+    if (changed.length && (options.status || invalid.length || (options.all && missing))) {
+      console.log(`Preview one changed project with npm run docs:preview -- --project ${changed[0].project.id}`);
+    }
+    if (invalid.length) throw new Error(`Fix invalid sources before bulk sync: ${invalid.join(', ')}.`);
+    if (options.status) return false;
+    if (options.all && missing) throw new Error('--all requires every registered source checkout.');
+    const selected = options.all ? available : changed;
+    if (!selected.length) {
+      console.log('No documentation changes in available sources.');
+      return false;
+    }
+    for (const { project, staged } of selected) await syncProject(outputRoot, project, null, staged);
+    return true;
+  } finally {
+    await rm(scratch, { recursive: true, force: true });
+  }
+}
+
+async function run(options, outputRoot) {
+  const registry = await loadRegistry(repoRoot);
+  const bulkModes = [options.status, options.changed, options.all].filter(Boolean);
+  if (bulkModes.length) {
+    if (bulkModes.length > 1 || options.import || options.project || options.source) {
+      throw new Error('Use --status, --changed, or --all separately from other source selections.');
+    }
+    if (options.status && (options.generate || options.preview)) throw new Error('--status is read-only. Use it alone.');
+    if (!await scanSources(outputRoot, registry.projects, options)) return;
+  } else if (options.import) {
+    if (options.project) throw new Error('--import cannot be combined with --project.');
+    await importProject(outputRoot, registry, options.source);
+  } else {
+    const projectId = options.project ?? 'cmi-api';
+    const project = registry.projects.find((entry) => entry.id === projectId);
+    if (!project) {
+      throw new Error(`Unknown project id ${projectId}. Import it first or add it to docs-sources.json.`);
+    }
+    await syncProject(outputRoot, project, options.source);
+  }
+  if (options.generate || options.changed || options.preview) {
+    execFileSync(process.execPath, ['scripts/generate-site-content.mjs'], { cwd: outputRoot, stdio: 'inherit' });
+  }
 }
 
 async function main() {
-  const options = parseArgs(process.argv.slice(2));
-  const registry = await loadRegistry(repoRoot);
+  const { values: options } = parseArgs({
+    options: {
+      project: { type: 'string' },
+      source: { type: 'string' },
+      import: { type: 'boolean' },
+      all: { type: 'boolean' },
+      status: { type: 'boolean' },
+      changed: { type: 'boolean' },
+      generate: { type: 'boolean' },
+      preview: { type: 'boolean' },
+      'dry-run': { type: 'boolean' },
+    },
+  });
+  options.preview ||= options['dry-run'];
+  if (!options.preview) return run(options, repoRoot);
 
-  if (options.importProject) {
-    if (options.all || options.project) {
-      throw new Error('--import cannot be combined with --all or --project.');
-    }
-    await importProject(registry, options.source);
-    return;
+  if (!options.project && !options.all && !options.import && !options.changed) {
+    if (options.source) options.import = true;
+    else options.changed = true;
   }
-
-  if (options.all) {
-    if (options.project || options.source) {
-      throw new Error('--all cannot be combined with --project or --source.');
-    }
-    for (const project of registry.projects) {
-      await syncProject(project);
-    }
-    return;
-  }
-
-  const projectId = options.project ?? 'cmi-api';
-  const project = registry.projects.find((entry) => entry.id === projectId);
-  if (!project) {
-    throw new Error(`Unknown project id ${projectId}. Import it first or add it to docs-sources.json.`);
-  }
-  await syncProject(project, options.source);
+  await previewSite(repoRoot, outputRoot => run(options, outputRoot));
 }
 
 main().catch((error) => {
-  console.error(`ERROR: ${error.stack || error.message}`);
+  console.error(`ERROR: ${error.message}`);
   process.exit(1);
 });

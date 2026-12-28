@@ -1,6 +1,7 @@
 ---
 title: "PyroFarming Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for PyroFarming."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pyrofarming/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support PyroFarming on 1MoreBlock.

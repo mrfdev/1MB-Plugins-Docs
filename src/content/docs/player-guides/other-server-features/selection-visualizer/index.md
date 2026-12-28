@@ -1,6 +1,7 @@
 ---
 title: "SelectionVisualizer Guide"
 description: "Show authorized builders the boundaries, points, and size of their WorldEdit selections."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/selection-visualizer/player-guide.md"
 ---
 
 SelectionVisualizer makes a WorldEdit selection visible with particles or outlines. It helps authorized builders understand exactly which area a command will affect before they run a large edit.

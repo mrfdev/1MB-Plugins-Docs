@@ -33,17 +33,17 @@
 
 .sl-markdown-content table.command-index-table th:nth-child(1),
 .sl-markdown-content table.command-index-table td:nth-child(1) {
-  width: 16%;
+  width: 18%;
 }
 
 .sl-markdown-content table.command-index-table th:nth-child(2),
 .sl-markdown-content table.command-index-table td:nth-child(2) {
-  width: 34%;
+  width: 25%;
 }
 
 .sl-markdown-content table.command-index-table th:nth-child(3),
 .sl-markdown-content table.command-index-table td:nth-child(3) {
-  width: 50%;
+  width: 31%;
 }
 
 .sl-markdown-content table code,
@@ -109,4 +109,78 @@
     font-size: 1rem;
     padding-block: 0.65rem;
   }
+}
+
+.sl-markdown-content .command-directory [hidden] { display: none; }
+
+.sl-markdown-content .command-table button.copy-command {
+  display: block;
+  min-height: 2rem;
+  margin-top: .35rem;
+  padding: .18rem .55rem;
+  color: var(--sl-color-text-accent);
+  background: var(--sl-color-bg-nav);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: .4rem;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.sl-markdown-content .command-table button.copy-command:hover {
+  border-color: currentColor;
+}
+
+.sl-markdown-content:has(table.command-table) {
+  container-type: inline-size;
+}
+
+@container (width < 38rem) {
+  .sl-markdown-content table.command-table,
+  .sl-markdown-content table.command-table :is(tbody, tr) {
+    display: block;
+    margin: 0;
+  }
+  .sl-markdown-content table.command-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sl-markdown-content table.command-table tr {
+    border-radius: .6rem;
+    border: 1px solid var(--sl-color-gray-5);
+    margin-block-end: 1rem;
+    overflow: hidden;
+  }
+  .sl-markdown-content table.command-table tbody tr td:nth-child(n) {
+    display: block;
+    width: 100%;
+    padding: .4rem .8rem;
+    border: none;
+  }
+  .sl-markdown-content table.command-table td:first-child {
+    background-color: var(--sl-color-bg-nav);
+    font-weight: 600;
+  }
+  .sl-markdown-content .command-directory table.command-table td[data-label]:not(:first-child)::before {
+    content: none;
+  }
+  .sl-markdown-content .command-directory table.command-table td[data-label="Example"]:not(:first-child)::before,
+  .sl-markdown-content table.command-table td[data-label="Example"]::before {
+    content: "Example ";
+    font-size: .85rem;
+    color: var(--sl-color-gray-2);
+  }
+  .sl-markdown-content table.command-table button.copy-command {
+    display: inline-block;
+    margin: .25rem .4rem;
+    min-height: 2.5rem;
+  }
+}
+
+@media (max-width: 32rem) {
+  .site-title span { font-size: clamp(.8rem, 4.1vw, 1.2rem); text-overflow: ellipsis; }
+  #_top { font-size: 1.75rem; }
 }

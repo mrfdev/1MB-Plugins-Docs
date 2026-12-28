@@ -1,15 +1,10 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeGalaxy from 'starlight-theme-galaxy';
-import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { loadAdditionalEntries } from './scripts/docs-lib.mjs';
 
-const docsSources = JSON.parse(
-  readFileSync(new URL('./docs-sources.json', import.meta.url), 'utf8'),
-);
-const standaloneRoutes = {
-  'custom-server-plugin': 'custom-server-plugins',
-  'other-server-feature': 'other-server-features',
-};
+const entries = await loadAdditionalEntries(fileURLToPath(new URL('.', import.meta.url)));
 const redirects = {
   '/custom-server-plugins/antifire': '/player-guides/plugins/antifire/',
   '/player-guides/custom-server-plugins/antifire': '/player-guides/plugins/antifire/',
@@ -44,17 +39,10 @@ const redirects = {
   '/player-guides/plugins/placeholderprobe': '/player-guides/plugins/placeholders/',
   '/custom-server-plugins/trick-or-treat-doors': '/player-guides/plugins/doors/',
   '/player-guides/custom-server-plugins/trick-or-treat-doors': '/player-guides/plugins/doors/',
-  ...Object.fromEntries(
-    docsSources.projects
-      .filter((project) => standaloneRoutes[project.category])
-      .map((project) => {
-        const directory = standaloneRoutes[project.category];
-        return [
-          `/${directory}/${project.id}`,
-          `/player-guides/${directory}/${project.id}/`,
-        ];
-      }),
-  ),
+  ...Object.fromEntries(entries.map(({ manifest }) => {
+    const alias = new URL(manifest.docs_url).pathname;
+    return [alias.slice(0, -1), '/player-guides' + alias];
+  })),
 };
 
 export default defineConfig({
@@ -64,8 +52,9 @@ export default defineConfig({
     starlight({
       title: '1MoreBlock Plugin Docs',
       description: 'Friendly public documentation for 1MoreBlock plugin features.',
-      editLink: {
-        baseUrl: 'https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/',
+      components: {
+        MarkdownContent: './src/components/GuideContent.astro',
+        EditLink: './src/components/GuideFeedback.astro',
       },
       social: [
         {

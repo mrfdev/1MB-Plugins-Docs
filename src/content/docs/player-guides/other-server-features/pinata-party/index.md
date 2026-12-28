@@ -1,6 +1,7 @@
 ---
 title: "PinataParty Guide"
 description: "Run community pinata events where players work together to break a special mob and earn configured rewards."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pinata-party/player-guide.md"
 ---
 
 PinataParty creates a celebratory server event around a special pinata entity. Events can be triggered by voting or other milestones, then invite players to participate for configured drops and rewards.

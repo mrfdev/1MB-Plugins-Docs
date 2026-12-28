@@ -5,20 +5,31 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm test && npm run docs:check && npm run docs:validate && astro build",
+    "build": "npm test && npm run docs:check && npm run docs:validate && astro build && npm run docs:links",
     "preview": "astro preview",
-    "docs:sync": "node scripts/sync-docs.mjs --project cmi-api && npm run docs:generate",
-    "docs:sync:all": "node scripts/sync-docs.mjs --all && npm run docs:generate",
+    "docs:sync": "node scripts/sync-docs.mjs --project cmi-api --generate",
+    "docs:sync:all": "node scripts/sync-docs.mjs --all --generate",
     "docs:import": "node scripts/sync-docs.mjs --import",
     "docs:generate": "node scripts/generate-site-content.mjs",
     "docs:check": "node scripts/check-generated-docs.mjs",
     "docs:validate": "node scripts/validate-docs.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "docs:sync:changed": "node scripts/sync-docs.mjs --changed",
+    "docs:status": "node scripts/sync-docs.mjs --status",
+    "docs:preview": "node scripts/sync-docs.mjs --preview",
+    "docs:doctor": "node scripts/docs-doctor.mjs",
+    "docs:freshness": "node scripts/docs-doctor.mjs --freshness",
+    "docs:links": "node scripts/check-site.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.40.0",
     "astro": "^6.4.8",
     "js-yaml": "^4.1.1",
     "starlight-theme-galaxy": "^0.8.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "parse5": "^7.3.0"
   }
 }

@@ -1,6 +1,7 @@
 ---
 title: "Citizens Guide"
 description: "Power interactive non-player characters used for guides, shops, menus, quests, and server presentation."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/citizens/player-guide.md"
 ---
 
 Citizens is the NPC platform behind staff-created characters around 1MoreBlock. Players normally interact with those NPCs by clicking them; the commands for creating and editing NPCs are staff tools.

@@ -1,6 +1,7 @@
 ---
 title: "WorldGuardExtraFlags Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for WorldGuardExtraFlags."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/worldguard-extra-flags/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support WorldGuardExtraFlags on 1MoreBlock.

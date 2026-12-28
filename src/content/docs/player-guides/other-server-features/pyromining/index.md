@@ -1,6 +1,7 @@
 ---
 title: "PyroMining Guide"
 description: "Add mining levels, Zeta, artifacts, gemstones, vessels, requiems, thralls, bosses, and mining events."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pyromining/player-guide.md"
 ---
 
 PyroMining adds RPG-like progression to naturally generated ores. Mining can award experience, Zeta, rare artifacts or gemstones, and encounters connected to vessels, requiems, rune guardians, thralls, and seasonal events.

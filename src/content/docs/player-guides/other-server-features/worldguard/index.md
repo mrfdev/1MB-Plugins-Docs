@@ -1,6 +1,7 @@
 ---
 title: "WorldGuard Guide"
 description: "Protect named regions and control building, interaction, PvP, movement, entry, and many other rules."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/worldguard/player-guide.md"
 ---
 
 WorldGuard provides region-scale protection for server areas that are not managed solely by islands or plots. Regions can have owners, members, priorities, parents, and flags controlling what is allowed.

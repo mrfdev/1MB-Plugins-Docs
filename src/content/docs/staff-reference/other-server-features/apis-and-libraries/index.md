@@ -1,6 +1,7 @@
 ---
 title: "APIs and Libraries Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for APIs and Libraries."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/apis-and-libraries/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support APIs and Libraries on 1MoreBlock.

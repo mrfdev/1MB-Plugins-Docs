@@ -1,6 +1,7 @@
 ---
 title: "WorldGuard Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for WorldGuard."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/worldguard/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support WorldGuard on 1MoreBlock.

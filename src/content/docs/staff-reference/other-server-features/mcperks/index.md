@@ -1,6 +1,7 @@
 ---
 title: "MCPerks Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for MCPerks."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/mcperks/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support MCPerks on 1MoreBlock.

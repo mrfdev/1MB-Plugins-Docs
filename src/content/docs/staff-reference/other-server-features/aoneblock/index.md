@@ -1,6 +1,7 @@
 ---
 title: "AOneBlock Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for AOneBlock."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/aoneblock/staff-guide.md"
 ---
 
 AOneBlock is loaded as a BentoBox game-mode add-on. On 1MoreBlock, players use `/oneblock` and staff administer the mode through `/adminoneblock`.

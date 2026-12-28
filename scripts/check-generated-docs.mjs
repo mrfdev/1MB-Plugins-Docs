@@ -44,7 +44,7 @@ async function main() {
       recursive: true,
       filter: (source) => {
         const relative = path.relative(repoRoot, source).replaceAll(path.sep, '/');
-        return !['.git', 'node_modules', 'dist', '.astro'].some(
+        return !['.git', 'node_modules', 'dist', '.astro', 'test-results', 'playwright-report'].some(
           (blocked) => relative === blocked || relative.startsWith(`${blocked}/`),
         );
       },
@@ -67,6 +67,17 @@ async function main() {
     const missing = expectedFiles.filter((file) => !actualSet.has(file));
     const extra = actualFiles.filter((file) => !expectedSet.has(file));
     const changed = [];
+    for (const asset of ['public/commands.json', ...(await isDirectory(path.join(tempRoot, 'public/catalogues'))
+      ? (await listFiles(path.join(tempRoot, 'public/catalogues'))).map(file => 'public/catalogues/' + file)
+      : [])]) {
+      try {
+        const actual = await readFile(path.join(repoRoot, asset));
+        if (!actual.equals(await readFile(path.join(tempRoot, asset)))) changed.push(asset);
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        missing.push(asset);
+      }
+    }
     for (const file of expectedFiles.filter((candidate) => actualSet.has(candidate))) {
       if (await readFile(path.join(expectedRoot, file), 'utf8') !== await readFile(path.join(actualRoot, file), 'utf8')) {
         changed.push(file);

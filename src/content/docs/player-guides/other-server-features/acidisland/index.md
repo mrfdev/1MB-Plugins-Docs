@@ -1,6 +1,7 @@
 ---
 title: "AcidIsland Guide"
 description: "Survive on an island surrounded by a dangerous acidic ocean."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/acidisland/player-guide.md"
 ---
 
 AcidIsland is one of 1MoreBlock's BentoBox island game modes. It gives the mode its own world, island lifecycle, team controls, and progression hooks while sharing the common BentoBox add-ons documented elsewhere in this section.

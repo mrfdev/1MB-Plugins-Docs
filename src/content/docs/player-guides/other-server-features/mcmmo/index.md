@@ -1,6 +1,7 @@
 ---
 title: "mcMMO Guide"
 description: "Add persistent RPG-style skills, abilities, parties, levels, and leaderboards to normal Minecraft play."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/mcmmo/player-guide.md"
 ---
 
 mcMMO expands everyday Minecraft actions into trainable skills. Mining, excavation, woodcutting, fishing, combat, repair, alchemy, taming, and other activities can gain levels and unlock passive or activated abilities.

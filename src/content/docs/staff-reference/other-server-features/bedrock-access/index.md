@@ -1,6 +1,7 @@
 ---
 title: "Bedrock Access (Geyser and floodgate) Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for Bedrock Access (Geyser and floodgate)."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/bedrock-access/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support Bedrock Access (Geyser and floodgate) on 1MoreBlock.

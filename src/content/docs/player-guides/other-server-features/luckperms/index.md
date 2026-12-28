@@ -1,6 +1,7 @@
 ---
 title: "LuckPerms Guide"
 description: "Control rank, group, context, and permission access across 1MoreBlock."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/luckperms/player-guide.md"
 ---
 
 LuckPerms is the permissions platform that decides which commands and features each player, rank, world, or context may use. Players normally encounter its results through ranks and command access rather than through LuckPerms commands.

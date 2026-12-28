@@ -1,6 +1,7 @@
 ---
 title: "PlayerShopGUIPlus Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for PlayerShopGUIPlus."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/player-shop-gui-plus/staff-guide.md"
 ---
 
 This is the public technical and operations guide for 1MoreBlock's maintained PlayerShopGUIPlus fork. For player instructions, use the [player guide](/player-guides/other-server-features/player-shop-gui-plus/). The plugin name and data directory remain `PlayerShopGUIPlus`.

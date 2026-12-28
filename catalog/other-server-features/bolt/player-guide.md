@@ -15,7 +15,7 @@ Bolt provides block and entity locks for things that need protection outside a l
 
 | Command | What it does |
 | --- | --- |
-| `/lock` | Locks the block or entity you interact with. |
+| `/lock` | Lock a chest, door or other supported block or entity by interacting with it. |
 | `/unlock` | Removes a protection you own. |
 | `/trust <player>` | Trusts a player according to the configured Bolt command flow. |
 | `/untrust <player>` | Removes previously granted trust. |

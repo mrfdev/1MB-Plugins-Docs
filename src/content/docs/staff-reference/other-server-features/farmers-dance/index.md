@@ -1,6 +1,7 @@
 ---
 title: "BentoBox FarmersDance Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for BentoBox FarmersDance."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/farmers-dance/staff-guide.md"
 ---
 
 BentoBox FarmersDance is administered as a BentoBox add-on. Its command labels and permission prefix may be generated per hooked game mode.

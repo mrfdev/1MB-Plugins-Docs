@@ -1,0 +1,42 @@
+---
+import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import { relatedGuides } from '../lib/guide-topics.mjs';
+
+import { commandFeatures } from '../lib/guide-index.mjs';
+
+const related = relatedGuides(Astro.url.pathname);
+const feature = commandFeatures.get(Astro.url.pathname);
+if (feature) related.unshift({
+  href: '/player-guides/commands/?' + new URLSearchParams({ feature }),
+  label: 'All ' + feature + ' commands',
+});
+---
+<MarkdownContent><slot /></MarkdownContent>
+{related.length > 0 && (
+  <nav aria-label="Related guides" data-pagefind-ignore>
+    <strong>Related guides</strong>
+    <ul>
+      {related.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </nav>
+)}
+<style>
+  nav { padding-top: 1.25rem; border-top: 1px solid var(--sl-color-hairline); }
+  ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .5rem 1.5rem; margin: .5rem 0 0; }
+</style>
+<script>
+  import { addCopyButton } from '../lib/copy-commands.mjs';
+
+  if (location.pathname.startsWith('/player-guides/')) {
+    for (const table of document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table:not(.command-index-table)')) {
+      const headers = Array.from(table.querySelectorAll('thead th'), cell => cell.textContent.trim());
+      if (headers[0] !== 'Command') continue;
+      table.classList.add('command-table');
+      const example = headers.indexOf('Example');
+      for (const row of table.tBodies[0]?.rows ?? []) {
+        for (const cell of row.cells) cell.dataset.label = headers[cell.cellIndex];
+        addCopyButton(row.cells[example === -1 ? 0 : example]?.querySelector('code:only-child'));
+      }
+    }
+  }
+</script>

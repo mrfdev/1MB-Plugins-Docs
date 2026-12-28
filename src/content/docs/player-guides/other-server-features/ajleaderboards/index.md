@@ -1,6 +1,7 @@
 ---
 title: "ajLeaderboards Guide"
 description: "Display live and cached rankings from PlaceholderAPI values on signs, holograms, menus, and text."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/ajleaderboards/player-guide.md"
 ---
 
 ajLeaderboards turns numeric PlaceholderAPI values into ordered rankings. On 1MoreBlock those rankings can appear in menus, signs, holograms, or other displays without every source plugin needing its own leaderboard system.

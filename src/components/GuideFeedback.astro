@@ -1,0 +1,17 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+const { entry, editUrl } = Astro.locals.starlightRoute;
+const issue = new URL('https://github.com/mrfdev/1MB-Plugins-Docs/issues/new');
+issue.searchParams.set('title', 'Guide correction: ' + entry.data.title);
+issue.searchParams.set('body', `Page: ${new URL(Astro.url.pathname, Astro.site)}\n\nWhat needs correcting?\n\n`);
+---
+<div class="feedback print:hidden" data-pagefind-ignore>
+  {editUrl && <a href={editUrl}><Icon name="pencil" size="1.1em" /> Edit source guide</a>}
+  <a href={issue}><Icon name="github" size="1.1em" /> Report a problem</a>
+</div>
+
+<style>
+  .feedback, a { display: flex; align-items: center; gap: .5rem; }
+  .feedback { flex-wrap: wrap; column-gap: 1.5rem; }
+</style>

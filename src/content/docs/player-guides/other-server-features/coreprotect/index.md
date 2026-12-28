@@ -1,6 +1,7 @@
 ---
 title: "CoreProtect Guide"
 description: "Record block, container, and interaction history so staff can investigate and safely restore damage."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/coreprotect/player-guide.md"
 ---
 
 CoreProtect is 1MoreBlock's block-history and rollback system. It quietly records supported world changes so staff can investigate grief, accidental damage, and suspicious activity.

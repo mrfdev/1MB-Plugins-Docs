@@ -3,6 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkCommands } from './docs-health.mjs';
 import { checkLibraryGuide } from './library-guides.mjs';
 import {
   CATEGORY_DEFINITIONS,
@@ -332,6 +333,12 @@ async function main() {
     await validateAdditionalEntries(entries);
     await validateBentoBoxCommandConventions(entries);
     await validateGeneratedCategoryOwnership(entries);
+    const guides = await readdir(path.join(repoRoot, 'src/content/docs/player-guides'), { recursive: true });
+    const urls = new Set(guides
+      .filter(file => /\.mdx?$/.test(file))
+      .map(file => '/player-guides/' + file.replaceAll(path.sep, '/').replace(/(?:\/index)?\.mdx?$/, '/')));
+    const catalogue = JSON.parse(await readFile(path.join(repoRoot, 'public/commands.json'), 'utf8'));
+    for (const error of checkCommands(catalogue, urls)) problem(error);
   }
 
   if (problems.length) {

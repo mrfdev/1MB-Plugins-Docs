@@ -1,6 +1,7 @@
 ---
 title: "BentoBox Limits Guide"
 description: "Apply island-wide limits to configured blocks, entities, and other resources."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/limits/player-guide.md"
 ---
 
 BentoBox Limits is a BentoBox add-on used by one or more 1MoreBlock island game modes. It extends an island rather than creating a separate server world of its own.

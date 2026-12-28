@@ -1,6 +1,7 @@
 ---
 title: "PyroWelcomesPro Guide"
 description: "Create polished join, first-join, leave, welcome, and related community presentation messages."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pyrowelcomespro/player-guide.md"
 ---
 
 PyroWelcomesPro controls selected welcome and presence messages around players joining or leaving 1MoreBlock. It can combine formatting, placeholders, sounds, titles, and optional Discord integration into a consistent arrival experience.

@@ -1,6 +1,7 @@
 ---
 title: "BlueMap Guide"
 description: "Explore a detailed three-dimensional web map of 1MoreBlock worlds."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/bluemap/player-guide.md"
 ---
 
 BlueMap renders selected 1MoreBlock worlds as an interactive 3D map in a web browser. It can show terrain, builds, markers, and selected live information without requiring a client mod.

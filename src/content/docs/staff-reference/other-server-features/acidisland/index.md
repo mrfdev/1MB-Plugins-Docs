@@ -1,6 +1,7 @@
 ---
 title: "AcidIsland Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for AcidIsland."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/acidisland/staff-guide.md"
 ---
 
 AcidIsland is loaded as a BentoBox game-mode add-on. On 1MoreBlock, players use `/acid` and staff administer the mode through `/adminacid`.

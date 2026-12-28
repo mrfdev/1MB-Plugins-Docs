@@ -1,6 +1,7 @@
 ---
 title: "ProCosmetics Guide"
 description: "Offer a menu of visual cosmetics, gadgets, pets, morphs, effects, music, and treasure rewards."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/procosmetics/player-guide.md"
 ---
 
 ProCosmetics provides optional visual and playful effects without replacing core progression. Available categories can include gadgets, particles, pets, morphs, mounts, music, hats, death effects, and treasure chests.

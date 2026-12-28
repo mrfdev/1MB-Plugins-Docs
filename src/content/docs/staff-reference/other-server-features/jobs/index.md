@@ -1,6 +1,7 @@
 ---
 title: "Jobs Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for Jobs."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/jobs/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support Jobs on 1MoreBlock.

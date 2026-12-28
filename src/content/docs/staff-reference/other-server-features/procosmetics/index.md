@@ -1,6 +1,7 @@
 ---
 title: "ProCosmetics Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for ProCosmetics."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/procosmetics/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support ProCosmetics on 1MoreBlock.

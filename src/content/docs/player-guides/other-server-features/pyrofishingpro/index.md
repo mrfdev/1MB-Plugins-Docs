@@ -1,6 +1,7 @@
 ---
 title: "PyroFishingPro Guide"
 description: "Add custom fish, fishing levels, Entropy, augments, deliveries, skills, tournaments, and a fish economy."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pyrofishingpro/player-guide.md"
 ---
 
 PyroFishingPro turns fishing into a deeper progression system. Custom fish have tiers and values, while Entropy, augments, skills, deliveries, totems, bait, shops, and tournaments provide long-term goals.

@@ -1,4 +1,6 @@
 ---
+import '../styles/catalogue.css';
+
 interface Props {
   dataUrl: string;
   csvUrl: string;
@@ -7,24 +9,25 @@ interface Props {
 const { dataUrl, csvUrl } = Astro.props;
 ---
 
-<section class="marketplace-snapshot" data-snapshot-url={dataUrl}>
+<section class="catalogue marketplace-snapshot" data-snapshot-url={dataUrl}>
   <div class="snapshot-banner" data-banner aria-live="polite">
     Loading the reviewed marketplace snapshot…
   </div>
 
   <p class="snapshot-freshness" data-freshness data-stale-warning>
-    This is a dated snapshot, not live stock. Prices and stock may have changed.
+    Prices and stock may have changed since this snapshot was taken.
   </p>
 
   <p class="snapshot-capture-summary" data-capture-summary aria-live="polite">
     Loading capture totals…
   </p>
 
-  <div class="snapshot-controls">
+  <fieldset class="catalogue-controls" id="catalogue-filters" aria-label="Filter marketplace listings" disabled>
     <label>
       Search by item
       <input
         type="search"
+        name="q"
         placeholder="Stone bricks or STONE_BRICKS"
         autocomplete="off"
         data-item-search
@@ -34,6 +37,7 @@ const { dataUrl, csvUrl } = Astro.props;
       Search by shop owner
       <input
         type="search"
+        name="owner"
         placeholder="Player or storefront name"
         autocomplete="off"
         data-owner-search
@@ -41,7 +45,7 @@ const { dataUrl, csvUrl } = Astro.props;
     </label>
     <label>
       Availability when captured
-      <select data-availability>
+      <select name="availability" data-availability>
         <option value="ALL">All captured listings</option>
         <option value="IN_STOCK">In stock</option>
         <option value="OUT_OF_STOCK">Out of stock</option>
@@ -50,46 +54,49 @@ const { dataUrl, csvUrl } = Astro.props;
     </label>
     <label>
       Rows per page
-      <select data-page-size>
+      <select name="size" data-page-size>
         <option value="20" selected>20</option>
         <option value="40">40</option>
         <option value="80">80</option>
       </select>
     </label>
-  </div>
+  </fieldset>
 
-  <div class="snapshot-actions">
-    <p data-summary aria-live="polite">Preparing listings…</p>
-    <p><a href={csvUrl} download>Download the reviewed CSV snapshot</a></p>
+  <div class="catalogue-actions">
+    <button type="button" disabled data-reset>Reset filters</button>
+    <button type="button" disabled data-copy-link aria-live="polite">Copy link</button>
+    <a href={csvUrl} download>Download CSV</a>
+    <input type="text" data-link-fallback hidden readonly aria-label="Link to these results" />
   </div>
-
-  <div class="snapshot-table-wrap" tabindex="0">
-    <table>
+  <nav class="catalogue-pagination" aria-label="Marketplace snapshot pages">
+    <span data-summary aria-live="polite">Preparing listings…</span>
+    <button type="button" disabled data-previous>Previous</button>
+    <span data-page aria-live="polite"></span>
+    <button type="button" disabled data-next>Next</button>
+  </nav>
+  <div class="catalogue-table" tabindex="0" role="region" aria-label="Marketplace results">
+    <table aria-label="Player shops when captured">
       <thead>
         <tr>
-          <th>Item</th>
-          <th>Shop owner</th>
-          <th>Bundle and price</th>
-          <th>Captured availability</th>
-          <th>Finding the shop</th>
+          <th scope="col">Item</th>
+          <th scope="col">Shop owner</th>
+          <th scope="col">Bundle and price</th>
+          <th scope="col">Captured availability</th>
+          <th scope="col">Finding the shop</th>
         </tr>
       </thead>
       <tbody data-results></tbody>
     </table>
   </div>
 
-  <nav class="snapshot-pagination" aria-label="Marketplace snapshot pages">
-    <button type="button" data-previous>Previous</button>
-    <span data-page aria-live="polite"></span>
-    <button type="button" data-next>Next</button>
-  </nav>
-
-  <p class="snapshot-error" data-error hidden>
+  <a href="#catalogue-filters" class="catalogue-return">Back to filters</a>
+  <p class="catalogue-error" data-error role="alert" hidden>
     The marketplace snapshot could not be loaded. Try the CSV download or tell staff about this page.
   </p>
 </section>
 
 <script>
+  import { bindCatalogue } from '../lib/catalogue-search.mjs';
   import {
     filterMarketplaceListings,
     validateMarketplaceSnapshot,
@@ -127,7 +134,8 @@ const { dataUrl, csvUrl } = Astro.props;
 
   function itemLabel(listing) {
     const detail = listing.variantSummary ? ` · ${listing.variantSummary}` : '';
-    return `${listing.itemName}${detail} · ${materialLabel(listing.material)}`;
+    const material = materialLabel(listing.material);
+    return `${listing.itemName}${detail}${listing.itemName === material ? '' : ' · ' + material}`;
   }
 
   function ownerLabel(listing) {
@@ -148,18 +156,11 @@ const { dataUrl, csvUrl } = Astro.props;
   }
 
   function captureSummaryLabel(counts) {
-    return `Capture reviewed ${counts.candidates.toLocaleString()} candidate shop row${counts.candidates === 1 ? '' : 's'}: ${counts.published.toLocaleString()} published (${counts.inStock.toLocaleString()} in stock, ${counts.outOfStock.toLocaleString()} out of stock, ${counts.unchecked.toLocaleString()} not checked); ${counts.excludedUnavailable.toLocaleString()} unavailable and ${counts.excludedInvalid.toLocaleString()} invalid row${counts.excludedInvalid === 1 ? '' : 's'} were excluded.`;
+    return `Published ${counts.published.toLocaleString()} of ${counts.candidates.toLocaleString()} reviewed listings (${counts.inStock.toLocaleString()} in stock, ${counts.outOfStock.toLocaleString()} out of stock, ${counts.unchecked.toLocaleString()} not checked). The review excluded ${counts.excludedUnavailable.toLocaleString()} unavailable and ${counts.excludedInvalid.toLocaleString()} invalid listings.`;
   }
 
   for (const root of document.querySelectorAll('.marketplace-snapshot')) {
-    const itemSearch = root.querySelector('[data-item-search]');
-    const ownerSearch = root.querySelector('[data-owner-search]');
-    const availability = root.querySelector('[data-availability]');
-    const pageSize = root.querySelector('[data-page-size]');
     const results = root.querySelector('[data-results]');
-    const pageLabel = root.querySelector('[data-page]');
-    const previous = root.querySelector('[data-previous]');
-    const next = root.querySelector('[data-next]');
     const banner = root.querySelector('[data-banner]');
     const freshness = root.querySelector('[data-freshness]');
     const captureSummary = root.querySelector('[data-capture-summary]');
@@ -167,22 +168,11 @@ const { dataUrl, csvUrl } = Astro.props;
     const error = root.querySelector('[data-error]');
     const url = root.getAttribute('data-snapshot-url');
     let snapshot = null;
-    let currentPage = 1;
 
-    function render() {
-      if (!snapshot) return;
-      const filtered = filterMarketplaceListings(snapshot.listings, {
-        itemQuery: itemSearch.value,
-        ownerQuery: ownerSearch.value,
-        availability: availability.value,
-      });
-      const size = Number.parseInt(pageSize.value, 10);
-      const pages = Math.max(1, Math.ceil(filtered.length / size));
-      currentPage = Math.max(1, Math.min(currentPage, pages));
-      const start = (currentPage - 1) * size;
+    function render(pageRows, filtered) {
       results.replaceChildren();
 
-      for (const listing of filtered.slice(start, start + size)) {
+      for (const listing of pageRows) {
         const row = document.createElement('tr');
         row.dataset.availability = listing.availabilityAtCapture;
         row.append(textCell(itemLabel(listing)));
@@ -203,22 +193,7 @@ const { dataUrl, csvUrl } = Astro.props;
 
       const sellerCount = new Set(filtered.map((listing) => listing.ownerName)).size;
       summary.textContent = `${filtered.length.toLocaleString()} matching listing${filtered.length === 1 ? '' : 's'} from ${sellerCount.toLocaleString()} shop owner${sellerCount === 1 ? '' : 's'}.`;
-      pageLabel.textContent = `Page ${currentPage} of ${pages}`;
-      previous.disabled = currentPage <= 1;
-      next.disabled = currentPage >= pages;
     }
-
-    function resetAndRender() {
-      currentPage = 1;
-      render();
-    }
-
-    itemSearch.addEventListener('input', resetAndRender);
-    ownerSearch.addEventListener('input', resetAndRender);
-    availability.addEventListener('change', resetAndRender);
-    pageSize.addEventListener('change', resetAndRender);
-    previous.addEventListener('click', () => { currentPage -= 1; render(); });
-    next.addEventListener('click', () => { currentPage += 1; render(); });
 
     try {
       const response = await fetch(url, { credentials: 'same-origin' });
@@ -232,137 +207,19 @@ const { dataUrl, csvUrl } = Astro.props;
         timeStyle: 'short',
         timeZone: snapshot.metadata.displayTimezone,
       }).format(captured);
-      freshness.textContent = `Captured ${capturedLabel} (${snapshot.metadata.displayTimezone}) from ShopChest ${snapshot.metadata.sourceVersion}. This snapshot can be stale: prices and stock may have changed. Use /shops search in game for a fresher stock check.`;
+      freshness.textContent = `Captured ${capturedLabel} (${snapshot.metadata.displayTimezone}) from ShopChest ${snapshot.metadata.sourceVersion}. Since then, prices and stock may have changed. Use /shops search in game for a fresh stock check.`;
       captureSummary.textContent = captureSummaryLabel(snapshot.counts);
-      render();
+      bindCatalogue(root, ({ q, owner, availability }) => filterMarketplaceListings(snapshot.listings, {
+        itemQuery: q,
+        ownerQuery: owner,
+        availability,
+      }), render);
     } catch {
       banner.textContent = 'The reviewed marketplace snapshot is temporarily unavailable.';
       freshness.textContent = 'This page cannot confirm current prices or stock. Use /shops search in game instead.';
       captureSummary.textContent = 'Capture totals are unavailable.';
       summary.textContent = 'No snapshot rows are available.';
       error.hidden = false;
-      previous.disabled = true;
-      next.disabled = true;
-      pageLabel.textContent = '';
     }
   }
 </script>
-
-<style>
-  .marketplace-snapshot {
-    --snapshot-border: color-mix(in srgb, var(--sl-color-gray-5) 70%, transparent);
-  }
-
-  .snapshot-banner,
-  .snapshot-freshness,
-  .snapshot-capture-summary {
-    margin: 1rem 0;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--snapshot-border);
-    border-radius: 0.65rem;
-  }
-
-  .snapshot-banner {
-    background: color-mix(in srgb, var(--sl-color-accent-low) 45%, transparent);
-    font-weight: 650;
-  }
-
-  .snapshot-freshness {
-    background: color-mix(in srgb, var(--sl-color-orange-low, var(--sl-color-gray-6)) 35%, transparent);
-  }
-
-  .snapshot-capture-summary {
-    background: color-mix(in srgb, var(--sl-color-gray-6) 45%, transparent);
-  }
-
-  .snapshot-controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(12rem, 1fr));
-    gap: 0.75rem;
-    align-items: end;
-  }
-
-  .snapshot-controls label {
-    display: grid;
-    gap: 0.3rem;
-    font-weight: 600;
-  }
-
-  .snapshot-controls input,
-  .snapshot-controls select,
-  .snapshot-pagination button {
-    min-height: 2.5rem;
-    border: 1px solid var(--snapshot-border);
-    border-radius: 0.45rem;
-    padding: 0.45rem 0.65rem;
-    color: var(--sl-color-text);
-    background: var(--sl-color-bg-nav);
-  }
-
-  .snapshot-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin: 0.85rem 0;
-  }
-
-  .snapshot-actions p {
-    margin: 0;
-  }
-
-  .snapshot-table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--snapshot-border);
-    border-radius: 0.65rem;
-  }
-
-  table {
-    width: 100%;
-    min-width: 64rem;
-    margin: 0;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-
-  th,
-  td {
-    padding: 0.6rem 0.65rem;
-    border-bottom: 1px solid var(--snapshot-border);
-    text-align: left;
-    vertical-align: top;
-  }
-
-  th {
-    position: sticky;
-    top: 0;
-    background: var(--sl-color-bg-nav);
-  }
-
-  tr[data-availability='OUT_OF_STOCK'] td,
-  tr[data-availability='UNCHECKED'] td {
-    color: var(--sl-color-gray-2);
-  }
-
-  .snapshot-pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-
-  .snapshot-pagination button:disabled {
-    opacity: 0.45;
-  }
-
-  .snapshot-error {
-    color: var(--sl-color-red-high);
-  }
-
-  @media (max-width: 50rem) {
-    .snapshot-controls {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

@@ -1,6 +1,7 @@
 ---
 title: "BentoBox Warps Guide"
 description: "Let island owners publish a safe visitor warp and browse other public island warps."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/warps/player-guide.md"
 ---
 
 BentoBox Warps is a BentoBox add-on used by one or more 1MoreBlock island game modes. It extends an island rather than creating a separate server world of its own.

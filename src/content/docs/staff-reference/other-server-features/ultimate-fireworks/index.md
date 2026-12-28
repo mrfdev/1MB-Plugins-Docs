@@ -1,6 +1,7 @@
 ---
 title: "UltimateFireworks Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for UltimateFireworks."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/ultimate-fireworks/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support UltimateFireworks on 1MoreBlock.

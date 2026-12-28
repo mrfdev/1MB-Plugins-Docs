@@ -1,6 +1,7 @@
 ---
 title: "Multiverse-Core Guide"
 description: "Manage the multiple Minecraft worlds that make up the 1MoreBlock server."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/multiverse-core/player-guide.md"
 ---
 
 Multiverse-Core is the multi-world platform used to load, create, import, unload, teleport between, and configure worlds. Players usually access worlds through 1MoreBlock menus and warps rather than Multiverse administration commands.

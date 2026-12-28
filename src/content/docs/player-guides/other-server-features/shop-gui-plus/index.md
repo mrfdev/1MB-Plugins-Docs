@@ -1,6 +1,7 @@
 ---
 title: "ShopGUIPlus Guide"
 description: "Provide the server-run shop for buying and selling configured items at fixed or managed prices."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/shop-gui-plus/player-guide.md"
 ---
 
 ShopGUIPlus is the server shop. It provides curated categories, item buy prices, item sell prices, quantity controls, and transaction rules defined by the 1MoreBlock economy team.

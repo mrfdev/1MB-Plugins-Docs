@@ -1,6 +1,7 @@
 ---
 title: "AdvancedAchievements Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for AdvancedAchievements."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/advanced-achievements/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support AdvancedAchievements on 1MoreBlock.

@@ -1,6 +1,7 @@
 ---
 title: "InfiniCake Guide"
 description: "Provide special cakes that replenish instead of disappearing after their normal slices are eaten."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/infinicake/player-guide.md"
 ---
 
 InfiniCake adds reusable cake behavior for configured special cakes. It is a small quality-of-life feature used where 1MoreBlock wants a cake to remain available rather than being consumed permanently.

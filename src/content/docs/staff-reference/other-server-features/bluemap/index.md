@@ -1,6 +1,7 @@
 ---
 title: "BlueMap Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for BlueMap."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/bluemap/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support BlueMap on 1MoreBlock.

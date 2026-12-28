@@ -262,7 +262,7 @@ These guides explain third-party server features as they are configured and used
     <tr>
       <td><a href="./trade-me/">TradeMe</a></td>
       <td>Provide a confirmation-based direct trade between two players for items and configured currencies.</td>
-      <td><code>/trade</code></td>
+      <td><code>/trade</code>, <code>/trade &lt;player&gt;</code>, <code>/trade accept</code>, <code>/trade deny</code>, <a href="./trade-me/">+2 more</a></td>
     </tr>
     <tr>
       <td><a href="./try-me/">TryMe</a></td>

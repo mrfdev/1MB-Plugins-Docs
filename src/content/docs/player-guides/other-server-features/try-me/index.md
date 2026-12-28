@@ -1,6 +1,7 @@
 ---
 title: "TryMe Guide"
 description: "Run short chat and gameplay challenges that players can answer or complete for configured rewards."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/try-me/player-guide.md"
 ---
 
 TryMe is a configurable mini-challenge system. It can announce quick tasks, trivia, typing challenges, math, reactions, or other game types and reward the first or qualifying players who complete them.

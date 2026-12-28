@@ -1,6 +1,7 @@
 ---
 title: "TradeMe Guide"
 description: "Provide a confirmation-based direct trade between two players for items and configured currencies."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/trade-me/player-guide.md"
 ---
 
 TradeMe provides a two-player trade window with explicit offers and confirmation. Depending on configuration, a trade can include items, money, experience, mcMMO values, Jobs values, or other supported trade types.

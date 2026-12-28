@@ -1,6 +1,7 @@
 ---
 title: "BentoBox MagicCobblestoneGenerator Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for BentoBox MagicCobblestoneGenerator."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/magic-cobblestone-generator/staff-guide.md"
 ---
 
 BentoBox MagicCobblestoneGenerator is administered as a BentoBox add-on. Its command labels and permission prefix may be generated per hooked game mode.

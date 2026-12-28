@@ -1,6 +1,7 @@
 ---
 title: "AdvancedAchievements Guide"
 description: "Track long-term achievement goals, rewards, statistics, and rankings across normal play."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/advanced-achievements/player-guide.md"
 ---
 
 AdvancedAchievements turns normal server activity into a collection of long-term goals. Mining, crafting, travel, combat, economy, and other configured actions can unlock achievements and rewards.

@@ -1,6 +1,7 @@
 ---
 title: "HeadDatabase Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for HeadDatabase."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/head-database/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support HeadDatabase on 1MoreBlock.

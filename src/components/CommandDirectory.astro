@@ -1,0 +1,76 @@
+---
+import '../styles/catalogue.css';
+---
+<section id="all-listed-player-commands" class="catalogue command-directory" aria-label="Command directory">
+  <div class="not-content" data-filters hidden data-pagefind-ignore>
+    <fieldset class="catalogue-controls" id="command-filters" aria-label="Filter commands">
+      <label>Search commands
+        <input type="search" name="q" placeholder="Try /next, AutoSell or lock a chest" autocomplete="off" />
+      </label>
+      <label>Feature
+        <select name="feature"><option value="">All features</option></select>
+      </label>
+      <label>Rows per page
+        <select name="size"><option>25</option><option>50</option><option>100</option></select>
+      </label>
+    </fieldset>
+    <div class="catalogue-actions">
+      <button type="button" data-reset>Reset filters</button>
+      <button type="button" data-copy-link aria-live="polite">Copy link</button>
+      <input type="text" data-link-fallback hidden readonly aria-label="Link to these results" />
+    </div>
+    <nav class="catalogue-pagination" aria-label="Command pages">
+      <span data-summary aria-live="polite"></span>
+      <button type="button" data-previous>Previous</button>
+      <span data-page aria-live="polite"></span>
+      <button type="button" data-next>Next</button>
+    </nav>
+  </div>
+  <div class="catalogue-table"><slot /></div>
+  <a hidden href="#command-filters" class="catalogue-return">Back to filters</a>
+</section>
+<style>
+  .command-directory .catalogue-controls { grid-template-columns: minmax(0, 1fr) 8rem; }
+  .catalogue-controls label:first-child { grid-column: 1 / -1; }
+  @container (width >= 40rem) {
+    .command-directory .catalogue-controls { grid-template-columns: 2fr 1.5fr 8rem; }
+    .catalogue-controls label:first-child { grid-column: auto; }
+  }
+  @container (width < 18rem) {
+    .command-directory .catalogue-controls { grid-template-columns: minmax(0, 1fr); }
+  }
+  .catalogue-actions { margin-block: .7rem; }
+  .catalogue-pagination { margin-block: 0 .85rem; }
+</style>
+<script>
+  import { bindCatalogue } from '../lib/catalogue-search.mjs';
+  import { addCopyButton } from '../lib/copy-commands.mjs';
+
+  for (const directory of document.querySelectorAll<HTMLElement>('.command-directory')) {
+    const body = directory.querySelector('tbody')!;
+    const select = directory.querySelector('select[name=feature]')!;
+    const summary = directory.querySelector('[data-summary]')!;
+    const rows = Array.from(body.rows, row => {
+      const feature = row.cells[0].textContent.trim();
+      const text = [row.textContent, row.dataset.aliases, row.dataset.category].join(' ').toLowerCase();
+      addCopyButton(row.cells[3].querySelector('code'));
+      return { row, feature, text };
+    });
+    for (const feature of [...new Set(rows.map(item => item.feature))].sort((a, b) => a.localeCompare(b))) {
+      select.append(new Option(feature, feature));
+    }
+    bindCatalogue(directory, ({ q, feature }) => {
+      const terms = q.trim().toLowerCase().split(/\s+/);
+      return rows.filter(item => (!feature || feature === item.feature)
+        && terms.every(term => item.text.includes(term)));
+    }, (page, matches) => {
+      summary.textContent = matches.length
+        ? `${matches.length} of ${rows.length} commands`
+        : 'No commands match. Try a shorter search or reset the filters.';
+      body.replaceChildren(...page.map(item => item.row));
+      body.closest('table')!.hidden = !matches.length;
+    });
+    directory.querySelector<HTMLElement>('[data-filters]')!.hidden = false;
+    directory.querySelector<HTMLElement>('.catalogue-return')!.hidden = false;
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 title: "AnimatedScoreboard Guide"
 description: "Show a changing sidebar with useful server, player, world, and event information."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/animated-scoreboard/player-guide.md"
 ---
 
 AnimatedScoreboard supplies the sidebar shown beside normal gameplay. Its lines can rotate, animate, and resolve placeholders so 1MoreBlock can surface useful information without filling chat.

@@ -1,6 +1,7 @@
 ---
 title: "Supported Client Versions (ViaVersion and ViaBackwards) Guide"
 description: "Allow multiple supported Java client versions to connect while the server runs a newer Paper version."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/supported-client-versions/player-guide.md"
 ---
 
 ViaVersion and ViaBackwards translate supported Java Edition protocols between the client and the server. Together they let 1MoreBlock accept a wider range of Minecraft Java versions than the server's native Paper version alone.

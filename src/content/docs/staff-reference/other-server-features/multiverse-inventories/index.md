@@ -1,6 +1,7 @@
 ---
 title: "Multiverse-Inventories Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for Multiverse-Inventories."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/multiverse-inventories/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support Multiverse-Inventories on 1MoreBlock.

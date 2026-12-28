@@ -1,6 +1,7 @@
 ---
 title: "Jobs Guide"
 description: "Join professions, earn money and experience from configured activities, complete quests, and compare progress."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/jobs/player-guide.md"
 ---
 
 Jobs rewards normal gameplay through professions such as mining, building, farming, hunting, or other roles configured by 1MoreBlock. Each job defines which actions pay, how progression works, and what limits apply.

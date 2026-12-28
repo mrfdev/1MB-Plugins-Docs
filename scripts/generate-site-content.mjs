@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORY_DEFINITIONS, assertPathRelativeToDocs, loadAdditionalEntries, loadRegistry } from './docs-lib.mjs';
+import { additionalPlayerCommands, commandPurposes, reviewedExamples } from './player-commands.mjs';
+import { relatedGuides, tasks } from '../src/lib/guide-topics.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cmiProjectRoot = path.join(repoRoot, 'project-docs', 'cmi-api');
@@ -260,6 +262,14 @@ const PLAYER_GUIDE_OVERRIDES = {
       '/autosell onlysell <material>': 'Enables AutoSell for this material and replaces the previous item selection.',
       '/autosell review [reference]': 'Shows your own held request, its current status and a report you can send to staff.',
     },
+    commandTableExamples: {
+      '/autosell reminders <hide|show>': '/autosell reminders hide',
+      '/autosell onlysell <material>': '/autosell onlysell cobblestone',
+      '/autosell trigger <always|full>': '/autosell trigger full',
+      '/autosell items <category>': '/autosell items mining',
+      '/autosell category <id> on|off': '/autosell category mining on',
+      '/autosell item <material> on|off': '/autosell item cobblestone on',
+    },
   },
   afkshrine: {
     summary: 'Turn AFK time into shrine visuals, return postcards, tokens, milestones, quests, presets, and community progress.',
@@ -296,7 +306,7 @@ const PLAYER_GUIDE_OVERRIDES = {
       '/afkshrine preset mint',
     ],
     commandDescriptions: {
-      '/afkshrine': 'Opens the AFKShrine entry point or shows basic AFKShrine information.',
+      '/afkshrine': 'Start here to check what you earned while away and explore shrine rewards.',
       '/afkshrine toggle': 'Turns your personal AFKShrine participation on or off when the feature allows it.',
       '/afkshrine status': 'Shows your current AFKShrine state and basic settings.',
       '/afkshrine stats [personal|server]': 'Shows personal AFKShrine stats or server-wide AFKShrine stats.',
@@ -311,7 +321,13 @@ const PLAYER_GUIDE_OVERRIDES = {
       '/afkshrine trade <reward> [confirm]': 'Previews a reward trade, or confirms it when you include confirm.',
       '/afkshrine gui': 'Opens the AFKShrine GUI hub.',
       '/afkshrine menu': 'Opens the AFKShrine GUI hub.',
-      '/afkshrine tools': 'Opens or lists AFKShrine tools and upgrades when enabled for players.',
+      '/afkshrine tools': 'Preview the next upgrade for a shrine spear or shield.',
+      '/afkshrine upgrades': 'Upgrade a shrine spear or shield with physical AFKShrine Tokens.',
+      '/afkshrine exchanges': 'Trade eight AFKShrine Notes for four DiscordChat points or one physical token.',
+      '/afkshrine notes': 'Open the same Note exchange as /afkshrine exchanges.',
+      '/afkshrine books': 'Browse lore books available through shrine exchanges.',
+      '/afkshrine books list': 'List the lore book exchanges in chat.',
+      '/afkshrine books claim <action> [confirm]': 'Preview a lore book exchange or confirm the selected trade.',
       '/afkshrine tools list': 'Lists available AFKShrine tool actions in chat.',
       '/afkshrine tools claim <action> [confirm]': 'Previews or confirms a tool action that spends captured AFKShrine special items.',
       '/afkshrine milestones [all|time|biomes|safety|risk|quests|weather|seasonal|dimensions|collections|streaks|claim-streak] [page]': 'Explains AFKShrine milestone families and how they repeat or unlock.',
@@ -337,7 +353,16 @@ const PLAYER_GUIDE_OVERRIDES = {
       'Bed rest and same-location checks are intentionally conservative so AFKShrine stays a fun passive feature instead of a farm.',
     ],
   },
+  potions: {
+    includeInCommandIndex: true,
+    commands: ['/potions', '/potions inspect', '/potions info', '/potions help'],
+    commandDescriptions: {
+      '/potions': 'Inspect a custom event potion held in either hand.',
+      '/potions inspect': 'Check the effects, duration and cost of your event potion before drinking it.',
+    },
+  },
   antifire: {
+    includeInCommandIndex: true,
     summary: 'Protect builds from unwanted fire spread and block burning while preserving configured permanent fireplaces.',
     description: 'Learn how AntiFire protects builds in the background and how players can view its public protection status.',
     intro: 'AntiFire is the server fire-protection layer. It starts early, blocks unwanted fire spread and block burning, removes temporary fire after a delay, and preserves configured permanent fireplaces.',
@@ -1803,26 +1828,26 @@ function guideParagraphs(markdown, plugin, commandData) {
     return selected.map((paragraph) => escapeHtml(paragraph)).join('\n\n');
   }
   const audience = audienceInfo(plugin);
-  const root = commandData.playerCommands.find((command) => commandParts(command).length === 1) ?? commandData.playerCommands[0];
+  const root = commandData.samples.find(command => !command.includes(' ')) ?? commandData.samples[0];
   if (root) {
-    return escapeHtml(`Start with ${commandExample(root)}. ${audience.fallbackWithCommand}`);
+    return escapeHtml(`Start with ${root}. ${audience.fallbackWithCommand}`);
   }
   return escapeHtml(audience.fallbackWithoutCommand);
 }
 
 function fallbackPlayerBullets(plugin, commandData) {
-  const commands = commandData.playerCommands;
+  const commands = commandData.samples;
   const root = commands.find((command) => commandParts(command).length === 1);
   const status = commands.find((command) => commandParts(command)[1]?.toLowerCase() === 'status');
   const top = commands.find((command) => commandParts(command)[1]?.toLowerCase() === 'top');
   const set = commands.find((command) => commandParts(command)[1]?.toLowerCase() === 'set');
   const list = commands.find((command) => commandParts(command)[1]?.toLowerCase() === 'list');
   return uniqueValues([
-    root ? `Open or view ${plugin.name} with ${commandExample(root)}.` : '',
-    status ? `Check your own ${plugin.name} progress or settings with ${commandExample(status)}.` : '',
-    set ? `Update your own ${plugin.name} settings with commands such as ${commandExample(set)}.` : '',
-    list ? `Browse available ${plugin.name} entries with ${commandExample(list)}.` : '',
-    top ? `View public ${plugin.name} rankings with ${commandExample(top)}.` : '',
+    root ? `Open or view ${plugin.name} with ${root}.` : '',
+    status ? `Check your own ${plugin.name} progress or settings with ${status}.` : '',
+    set ? `Update your own ${plugin.name} settings with commands such as ${set}.` : '',
+    list ? `Browse available ${plugin.name} entries with ${list}.` : '',
+    top ? `View public ${plugin.name} rankings with ${top}.` : '',
   ].filter(Boolean));
 }
 
@@ -1878,7 +1903,7 @@ function featureBulletItems(plugin, markdown, commandData) {
 }
 
 function quickStartSteps(plugin, commandData) {
-  const commands = commandData.playerCommands;
+  const commands = commandData.samples;
   if (!commands.length) {
     if (plugin.category === 'Shared Library') {
       return [
@@ -1908,10 +1933,10 @@ function quickStartSteps(plugin, commandData) {
   const help = commands.find((command) => commandParts(command)[1]?.toLowerCase() === 'help' || commandParts(command)[1]?.toLowerCase() === 'info');
   const action = commands.find((command) => ![root, status, help].includes(command));
   return uniqueValues([
-    `Start with \`${commandExample(root)}\` to open or view ${plugin.name}.`,
-    status ? `Use \`${commandExample(status)}\` to check your current progress, settings, or state.` : '',
-    help ? `Use \`${commandExample(help)}\` when you want the in-game help or a short explanation.` : '',
-    action ? `Try \`${commandExample(action)}\` when you are ready to use one of the feature actions.` : '',
+    `Start with \`${root}\` to open or view ${plugin.name}.`,
+    status && status !== root ? `Use \`${status}\` to check your current progress, settings, or state.` : '',
+    help && help !== root ? `Use \`${help}\` when you want the in-game help or a short explanation.` : '',
+    action ? `Try \`${action}\` when you are ready to use one of the feature actions.` : '',
   ].filter(Boolean));
 }
 
@@ -1971,7 +1996,10 @@ function codeBlocks(section) {
 
 function isLikelyPlayerCommand(command) {
   const value = command.toLowerCase();
-  if (value.trim() === '/forage inspect') return true;
+  if ([
+    '/forage inspect', '/shops inspect', '/shops create <amount> <buy-price> <sell-price>',
+    '/shops edit <amount|buy|sell> <value>',
+  ].includes(value.trim())) return true;
   const parts = commandParts(command).map((part) => part.toLowerCase());
   const root = parts[0] ?? '';
   const sub = parts[1] ?? '';
@@ -2011,7 +2039,18 @@ function isLikelyPlayerCommand(command) {
   ].includes(sub)) {
     return false;
   }
-  if (root === '/trade' && sub && !['info', 'help', 'open'].includes(sub)) {
+  if (root === '/trade' && sub && ![
+    '/trade info', '/trade help', '/trade open', '/trade <player>', '/trade accept',
+    '/trade deny', '/trade block <player>', '/trade toggle',
+  ].includes(value)) {
+    return false;
+  }
+  // Legacy direct Exchange administration and PvP changes for other players
+  // do not have an "admin" prefix. Filter their examples as well as syntax.
+  if (root === '/exchange' && !['/exchange', '/exchange help', '/exchange info'].includes(value)) {
+    return false;
+  }
+  if (root === '/pvp' && (parts.length > 2 || !['', 'help', 'info', 'status', 'on', 'off', 'toggle'].includes(sub))) {
     return false;
   }
   if (root === '/emotes' && ['aliases', 'disabled', 'set'].includes(sub)) {
@@ -2049,7 +2088,15 @@ function commandParts(command) {
 }
 
 function commandDescription(command, plugin) {
+  const purpose = commandPurposes[command.replace(/\s+\[.*\]$/, '')];
+  if (purpose) return purpose;
   const parts = commandParts(command);
+  if (parts[0] === '/passport' && parts.length > 2) {
+    if (parts[1] === 'info') return 'Check the requirements and your progress for a specific stamp.';
+    if (parts[1] === 'missing') return 'Find stamps you still need in a category.';
+    if (parts[1] === 'known') return 'List stamps you have already discovered in this category.';
+    if (parts[1] === 'view') return 'Browse the stamp list for one category.';
+  }
   const sub = parts[1]?.toLowerCase() ?? '';
   const pluginName = plugin.name;
   if (!sub) {
@@ -2195,79 +2242,73 @@ function cleanMarkdownCell(value) {
 }
 
 function commandRowsFromMarkdownTables(section) {
-  return section
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.startsWith('|') && line.includes('/'))
-    .map(splitMarkdownTableRow)
-    .filter((cells) => cells.length >= 2)
-    .map((cells) => ({
-      command: cleanMarkdownCell(cells[0]),
-      explanation: cleanMarkdownCell(cells[1] ?? ''),
-      example: cleanMarkdownCell(cells[2] ?? ''),
-    }))
-    .filter((row) => row.command.startsWith('/') && !row.command.toLowerCase().includes('command'));
+  const rows = [];
+  let headers;
+  for (const line of section.split('\n')) {
+    if (!line.trim().startsWith('|')) {
+      headers = undefined;
+      continue;
+    }
+    const cells = splitMarkdownTableRow(line).map(cleanMarkdownCell);
+    if (!headers) {
+      headers = cells.map(normalizeHeading);
+      continue;
+    }
+    const command = cells[headers.indexOf('command')];
+    if (!command?.startsWith('/') || command.toLowerCase().includes('command')) continue;
+    const who = headers.findIndex(header => ['who', 'who it helps', 'audience'].includes(header));
+    if (who >= 0 && !/^(?:player(?:\/console)?|anyone|everyone)$/i.test(cells[who])) continue;
+    const purpose = headers.findIndex(header => /^(?:what |behavior |description|explanation|purpose|use$)/.test(header));
+    rows.push({
+      command,
+      explanation: cells[purpose] ?? cells[headers.indexOf('notes')] ?? '',
+      example: cells[headers.indexOf('example')] ?? '',
+    });
+  }
+  return rows;
 }
 
-function commandExample(command) {
-  return command
-    .replace(/\s+\[[^\]]+]/g, '')
-    .replace(/<on\|off>/gi, 'on')
+function commandExample(command, commandData) {
+  // A trailing optional group can itself include an optional page number.
+  const required = command.replace(/\s+\[.*\]$/, '');
+  const example = commandData.tableExamples.get(command) ?? reviewedExamples.get(required) ?? required
+    .replace(/<on\|off(?:\|send)?>/gi, 'on')
     .replace(/<true\|false>/gi, 'true')
-    .replace(/<preset\|off\|status>/gi, 'normal')
+    .replace(/<preset\|off\|status>/gi, 'status')
     .replace(/<lighter\|darker\|warmer\|cooler\|redder\|greener\|bluer\|pastel\|softer\|bolder\|random>/gi, 'pastel')
-    .replace(/<lighter\|darker\|warmer\|cooler>/gi, 'lighter')
-    .replace(/<short\|normal\|long\|off\|status>/gi, 'normal')
-    .replace(/<private\|public>/gi, 'public')
-    .replace(/<on\|off\|send>/gi, 'on')
-    .replace(/<particle\|sound>/gi, 'particle')
-    .replace(/<preset\|default>/gi, 'sparkle')
-    .replace(/<preset\|off>/gi, 'sparkle')
+    .replace(/<private\|public>/gi, 'private')
     .replace(/<head\|back\|shoulder-left\|shoulder-right\|reset>/gi, 'head')
-    .replace(/<month day\|MM-DD\|YYYY-MM-DD>/gi, '03-07')
-    .replace(/<world\|warp\|visit\|biome\|block\|item\|consume\|tool\|weapon\|armor\|kill\|mount\|explore>/gi, 'warp')
-    .replace(/<category>/gi, 'vote')
-    .replace(/<type>/gi, 'oneblock')
-    .replace(/<tier>/gi, 'starter')
-    .replace(/<keyword>/gi, 'cheer')
-    .replace(/<emote>/gi, 'cheer')
-    .replace(/<reward-id>/gi, 'birthday-1')
-    .replace(/<reward>/gi, 'daily')
-    .replace(/<box>/gi, 'basic')
-    .replace(/<id>/gi, '1')
-    .replace(/<message>/gi, 'Happy birthday!')
-    .replace(/<new text>/gi, 'Build a starter house')
-    .replace(/<text>/gi, 'Build a starter house')
-    .replace(/<font>/gi, 'default')
-    .replace(/<duration>/gi, '1h')
-    .replace(/<tip-id>/gi, 'welcome')
-    .replace(/<entry>/gi, 'spawn')
-    .replace(/<playerName?>/gi, 'Steve')
-    .replace(/<player>/gi, 'Steve')
-    .replace(/<target>/gi, 'Steve')
-    .replace(/<material>/gi, 'DIAMOND')
-    .replace(/<amount>/gi, '10')
+    .replace(/<world\|warp\|visit\|biome\|block\|item\|consume\|tool\|weapon\|armor\|kill\|mount\|explore(?:\|hand)?>/gi, 'warp')
+    .replace(/<archery\|reaction>/gi, 'archery')
     .replace(/<page>/gi, '1')
-    .replace(/<slot>/gi, '1')
-    .replace(/<1-5>/gi, '5')
-    .replace(/<style-id>/gi, 'soft_blue')
-    .replace(/<short bio>/gi, 'I like building cozy farms')
-    .replace(/<short msg>/gi, 'Welcome to my base')
-    .replace(/<name>/gi, 'YourName')
-    .replace(/<[^>]+>/g, 'example')
-    .trim();
+    .replace(/<slot>/gi, '1');
+  return /[<>\[\]|]|\bexample\b/i.test(example) ? null : example;
 }
 
-function extractCommandData(markdown) {
-  const commandsSection = extractSection(markdown, ['Commands']);
+function commandRowsFromLists(section) {
+  const rows = [];
+  // Imported guides use a dash, a colon or an indented continuation for the description.
+  const bullet = /^[-*] `(\/[^\n`]+)`(?: or `(\/[^\n`]+)`)?(?: - |: |\n {2,})(.+)$/gm;
+  for (const [, command, alternative, description] of section.matchAll(bullet)) {
+    const explanation = cleanMarkdownCell(description).split(/(?<=\.)\s/)[0];
+    rows.push({ command, explanation });
+    if (alternative) rows.push({ command: alternative, explanation });
+  }
+  return rows;
+}
+
+function extractCommandData(markdown, { includeLists = false } = {}) {
+  const commandsSection = extractSection(markdown, ['Player commands', 'Commands']);
   const exampleSection = extractSection(markdown, ['Example Commands', 'Examples', 'Example Flow', 'Useful Examples']);
   const commandBlocks = codeBlocks(commandsSection);
   const exampleBlocks = codeBlocks(exampleSection);
   const tableRows = commandRowsFromMarkdownTables(commandsSection);
+  if (includeLists) tableRows.push(...commandRowsFromLists(commandsSection));
   const commands = [];
   const examples = [];
   const aliases = [];
   const descriptions = new Map();
+  const tableExamples = new Map();
 
   for (const block of commandBlocks) {
     const label = normalizeHeading(block.label);
@@ -2289,7 +2330,8 @@ function extractCommandData(markdown) {
     if (row.explanation) {
       descriptions.set(row.command, row.explanation);
     }
-    if (row.example.startsWith('/')) {
+    if (row.example && isLikelyPlayerCommand(row.example)) {
+      tableExamples.set(row.command, row.example);
       examples.push(row.example);
     }
   }
@@ -2297,7 +2339,7 @@ function extractCommandData(markdown) {
   const playerCommands = [...new Set(commands.filter(isLikelyPlayerCommand))];
   const playerExamples = [...new Set(examples.filter(isLikelyPlayerCommand))];
   const playerAliases = [...new Set(aliases.filter(isLikelyPlayerCommand))];
-  return { playerCommands, playerExamples, playerAliases, descriptions };
+  return { playerCommands, playerExamples, playerAliases, descriptions, tableExamples };
 }
 
 function commandTable(commands) {
@@ -2408,13 +2450,48 @@ Shulker boxes can be soulbound, but they have no durability for Unbreaking or Un
 For equipment below level 10, **Unbreaking X** is step 1 and **Make Unbreakable** is step 2. Each step charges the tool cost shown in the VoteTokens GUI. With the current default of 64 of each captured extra-token type per action, the full path costs 128 of each type. Existing items that already have the real Unbreakable flag keep it without a retroactive charge; both durability choices remain unavailable for those items.`;
 }
 
-function commandIndexTable(rows, guidePathPrefix = '../plugins/') {
+// A guide can cover more than one command root. Do not attach e.g. the Door
+// Hunt aliases to the shared /hunt command or Carnival aliases to Gatherings.
+const aliasesByRoot = new Map([
+  ['/market', ['/ah']],
+  ['/bookexport', ['/bexport']],
+  ['/gathering', ['/gatherings', '/partyspot', '/chillparty']],
+  ['/carnival', ['/funfair']],
+  ['/doors', PLAYER_GUIDE_OVERRIDES.doors.aliases],
+]);
+
+function commandRows(plugin, commandData) {
+  const roots = new Set(commandData.playerCommands.map(command => command.split(' ')[0]));
+  return commandData.playerCommands.map(command => {
+    const description = commandData.descriptions.get(command) || commandDescription(command, plugin);
+    const root = command.split(' ')[0];
+    return {
+      command,
+      description: commandData.curatedDescriptions?.has(command) ? description : friendlyText(description),
+      example: commandExample(command, commandData),
+      aliases: aliasesByRoot.get(root) ?? (roots.size === 1 ? commandData.playerAliases : []),
+    };
+  });
+}
+
+function addPlayerCommands(rows, feature, guide, category) {
+  const related = relatedGuides(guide).map(({ href }) => href);
+  for (const row of rows) {
+    commandIndexRows.push({ ...row, feature, guide, category, audience: 'player', relatedGuides: related });
+  }
+}
+
+function commandCells(row) {
+  return `<td><code>${formatCommand(row.command)}</code></td>
+      <td>${formatCommandDescription(row.description)}</td>
+      <td>${row.example ? `<code>${formatCommand(row.example)}</code>` : 'See guide'}</td>`;
+}
+
+function commandIndexTable(rows) {
   const htmlRows = rows
-    .map((row) => `    <tr>
-      <td><a href="${row.guideHref ?? `${guidePathPrefix}${row.slug}/`}">${escapeHtml(row.plugin)}</a></td>
-      <td><code>${formatCommand(row.command)}</code></td>
-      <td>${formatCommandDescription(row.curatedDescription ? row.description : friendlyText(row.description))}</td>
-      <td><code>${formatCommand(row.example)}</code></td>
+    .map((row) => `    <tr data-category="${escapeHtml(row.category)}" data-aliases="${escapeHtml(row.aliases.join(' '))}">
+      <td><a href="${escapeHtml(row.guide.replace('/player-guides/', '../'))}">${escapeHtml(row.feature)}</a></td>
+      ${commandCells(row)}
     </tr>`)
     .join('\n');
 
@@ -2488,19 +2565,11 @@ ${rows}
 </table>`;
 }
 
-function pluginCommandTable(plugin, commandData) {
-  const rows = commandData.playerCommands
-    .map((command) => {
-      const description = commandData.descriptions.get(command) || commandDescription(command, plugin);
-      const renderedDescription = commandData.curatedDescriptions?.has(command)
-        ? description
-        : friendlyText(description);
-      return `    <tr>
-      <td><code>${formatCommand(command)}</code></td>
-      <td>${formatCommandDescription(renderedDescription)}</td>
-      <td><code>${formatCommand(commandData.tableExamples?.get(command) || commandExample(command))}</code></td>
-    </tr>`;
-    })
+function pluginCommandTable(commands) {
+  const rows = commands
+    .map(row => `    <tr>
+      ${commandCells(row)}
+    </tr>`)
     .join('\n');
 
   return `<table class="command-table plugin-command-table">
@@ -2627,26 +2696,27 @@ async function generateAdditionalGuides(entries) {
           })
         : guide;
       const plugin = { name: entry.manifest.name, category: 'Player Fun', file: `${entry.manifest.id}.md` };
-      const commandData = extractCommandData(source);
-      if (entry.manifest.id === 'player-shop-gui-plus') {
-        // Keep the reviewed numeric prices, quantities and /ah examples from its guide.
-        commandData.tableExamples = new Map(
-          commandRowsFromMarkdownTables(extractSection(source, ['Commands']))
-            .filter((row) => row.example.startsWith('/'))
-            .map((row) => [row.command, row.example]),
-        );
-      }
-      if (entry.manifest.main_command && !commandData.playerCommands.includes(entry.manifest.main_command)) {
+      const commandData = extractCommandData(source, { includeLists: entry.kind === 'imported' });
+      if (entry.manifest.main_command && isLikelyPlayerCommand(entry.manifest.main_command)
+          && !commandData.playerCommands.includes(entry.manifest.main_command)) {
         commandData.playerCommands.unshift(entry.manifest.main_command);
+      }
+      const reviewed = additionalPlayerCommands.get(entry.manifest.id);
+      if (reviewed) {
+        commandData.playerCommands = commandData.playerCommands.filter(command => reviewed.includes(command));
       }
       entry.commandData = commandData;
       entry.summary = additionalSummary(entry, source);
 
+      const sourceLink = (file) => entry.kind === 'catalog'
+        ? '\neditUrl: ' + JSON.stringify('https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/'
+          + path.relative(repoRoot, file).split(path.sep).map(encodeURIComponent).join('/'))
+        : '';
       const projectOutput = path.join(outputRoot, entry.manifest.id);
       await mkdir(projectOutput, { recursive: true });
       await writeFile(path.join(projectOutput, 'index.md'), `---
 title: ${JSON.stringify(`${entry.manifest.name} Guide`)}
-description: ${JSON.stringify(entry.summary)}
+description: ${JSON.stringify(entry.summary)}${sourceLink(entry.playerGuideFile)}
 ---
 
 ${body || `${entry.manifest.name} documentation is being prepared.`}
@@ -2719,7 +2789,7 @@ This is a reviewed documentation snapshot of shops found at <code>/warp shops</c
         await mkdir(staffProjectOutput, { recursive: true });
         await writeFile(path.join(staffProjectOutput, 'index.md'), `---
 title: ${JSON.stringify(`${entry.manifest.name} Staff Reference`)}
-description: ${JSON.stringify(`Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for ${entry.manifest.name}.`)}
+description: ${JSON.stringify(`Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for ${entry.manifest.name}.`)}${sourceLink(entry.staffGuideFile)}
 ---
 
 ${staffBody || `${entry.manifest.name} technical documentation is being prepared.`}
@@ -2753,19 +2823,8 @@ ${documentBody || `${heading} documentation is being prepared.`}
         }
       }
 
-      for (const command of commandData.playerCommands) {
-        if (entry.manifest.id === 'bookexport' && command === '/bookexport list staged [page]') {
-          continue;
-        }
-        commandIndexRows.push({
-          slug: entry.manifest.id,
-          plugin: entry.manifest.name,
-          command,
-          description: commandData.descriptions.get(command) || commandDescription(command, plugin),
-          example: commandData.tableExamples?.get(command) || commandExample(command),
-          guideHref: `../${definition.playerDirectory}/${entry.manifest.id}/`,
-        });
-      }
+      addPlayerCommands(commandRows(plugin, commandData), plugin.name,
+        `/player-guides/${definition.playerDirectory}/${entry.manifest.id}/`, definition.label);
     }
 
     await writeFile(path.join(outputRoot, 'index.md'), `---
@@ -2876,6 +2935,12 @@ const guidePlugins = plugins.filter((plugin) => !plugin.file.endsWith('-roadmap.
 const playerPlugins = guidePlugins.filter((plugin) => plugin.category === 'Player Fun');
 const pluginDetails = new Map();
 const commandIndexRows = [];
+const libraryCategory = CATEGORY_DEFINITIONS['one-more-block-feature'].label;
+addPlayerCommands(
+  PLAYER_COMMANDS.filter(([command]) => /^\/(?:next|guidance)\b/.test(command))
+    .map(([command, description]) => ({ command, description, example: command, aliases: [] })),
+  'Next and Guidance', tasks.next.href, libraryCategory,
+);
 
 await mkdir(contentRoot, { recursive: true });
 await mkdir(path.join(contentRoot, 'player-guides'), { recursive: true });
@@ -2909,14 +2974,19 @@ for (const plugin of guidePlugins) {
   if (override.commandExamples) {
     commandData.playerExamples = override.commandExamples;
   }
-  if (override.commandTableExamples) {
-    commandData.tableExamples = new Map(Object.entries(override.commandTableExamples));
+  for (const [command, example] of Object.entries(override.commandTableExamples ?? {})) {
+    commandData.tableExamples.set(command, example);
   }
   if (override.commandDescriptions) {
     for (const [command, description] of Object.entries(override.commandDescriptions)) {
       commandData.descriptions.set(command, description);
     }
   }
+  const rows = commandRows(plugin, commandData);
+  // Keep the quick start about the reader, even if a guide illustrates an
+  // optional target with a named player in its example column.
+  commandData.samples = rows.map(row => row.command.includes(' status [')
+    ? row.command.split(' [')[0] : row.example).filter(Boolean);
   const guideBody = override.guide ? escapeHtml(override.guide).replaceAll('\n\n', '\n\n') : guideParagraphs(markdown, plugin, commandData);
   const quickStart = override.quickStart ?? quickStartSteps(plugin, commandData);
   const featureBullets = override.features ?? FEATURE_BULLET_OVERRIDES[slug] ?? featureBulletItems(plugin, markdown, commandData);
@@ -2929,19 +2999,10 @@ for (const plugin of guidePlugins) {
   const audienceHeading = override.audienceHeading ?? audience.heading;
   pluginDetails.set(slug, commandData);
 
-  const commandIndexExclusions = new Set(override.excludeCommandsFromIndex ?? []);
-  const indexCommands = override.includeInCommandIndex === false
-    ? []
-    : commandData.playerCommands.filter((command) => !commandIndexExclusions.has(command));
-  for (const command of indexCommands) {
-    commandIndexRows.push({
-      slug,
-      plugin: plugin.name,
-      command,
-      description: commandData.descriptions.get(command) || commandDescription(command, plugin),
-      example: commandData.tableExamples?.get(command) || commandExample(command),
-      curatedDescription: commandData.curatedDescriptions.has(command),
-    });
+  const includeInCommandIndex = override.includeInCommandIndex ?? plugin.category === 'Player Fun';
+  if (includeInCommandIndex) {
+    const indexRows = rows.filter(row => !override.excludeCommandsFromIndex?.includes(row.command));
+    addPlayerCommands(indexRows, plugin.name, `/player-guides/plugins/${slug}/`, libraryCategory);
   }
 
   await writeFile(path.join(pluginGuideRoot, `${slug}.${override.fullSourceGuide ? 'md' : 'mdx'}`), override.fullSourceGuide ? `---
@@ -2975,7 +3036,7 @@ ${numberedList(quickStart)}
 
 ## Commands
 
-${commandData.playerCommands.length ? pluginCommandTable(plugin, commandData) : audience.noCommands}
+${rows.length ? pluginCommandTable(rows) : audience.noCommands}
 
 ${commandData.playerAliases.length ? `## Aliases\n\n${commandData.playerAliases.map((alias) => `- \`${alias}\``).join('\n')}\n\n` : ''}## Examples
 
@@ -3026,6 +3087,8 @@ ${rewriteLibraryLinks(stripDocumentPreamble(markdown), source)}
 const registry = await loadRegistry(repoRoot);
 const additionalEntries = await loadAdditionalEntries(repoRoot, registry);
 const additionalGroups = await generateAdditionalGuides(additionalEntries);
+await writeFile(path.join(repoRoot, 'public', 'commands.json'),
+  JSON.stringify({ schemaVersion: 1, commands: commandIndexRows }, null, 2) + '\n');
 const customServerPlugins = additionalGroups.get('custom-server-plugin');
 const otherServerFeatures = additionalGroups.get('other-server-feature');
 
@@ -3040,34 +3103,21 @@ ${pluginTable(guidePlugins, pluginDetails, './')}
 `);
 
 await writeFile(path.join(contentRoot, 'index.mdx'), `---
-title: 1MoreBlock Plugin Docs
-description: Friendly public documentation for 1MoreBlock server features.
+title: 1MoreBlock player guides
+description: Join 1MoreBlock, find commands, earn money, protect a build or start an island.
+tableOfContents: false
 ---
 
-Welcome to the public 1MoreBlock plugin documentation.
+import PlayerHome from '../../components/PlayerHome.astro';
 
-This site explains the player-facing features, commands, and server systems that are safe to share publicly. The plugin source code, private builds, server files, databases, and internal task notes stay private.
+<PlayerHome />
 
-## Start here
+## Browse by collection
 
-- [Getting started](./player-guides/getting-started/) gives players a friendly overview.
-- [Your next step and helpful hints](./player-guides/next-and-guidance/) introduces \`/next\`, \`/guidance\`, pinned goals and first steps.
-- [Common player commands](./player-guides/commands/) lists useful commands and what they are for.
-- [Feature overview](./player-guides/features/) summarizes all documented player-facing server features.
-- [1MoreBlock features](./player-guides/plugins/) cover the Feature Plugins built around the shared 1MB Library.
-- [Custom server plugins](./player-guides/custom-server-plugins/) cover standalone plugins built specifically for 1MoreBlock.
-- [Other server features](./player-guides/other-server-features/) explain third-party features as they are configured on this server.
-- [Staff reference](./staff-reference/) links to the raw synced documentation for deeper staff review.
-
-## Public URL
-
-The public player-facing docs URL is:
-
-https://docs.1moreblock.com/
-
-The GitHub Pages origin location is still available for deployment/reference:
-
-https://mrfdev.github.io/1MB-Plugins-Docs/
+- [1MoreBlock features](./player-guides/plugins/)
+- [Custom server plugins](./player-guides/custom-server-plugins/)
+- [Other server features](./player-guides/other-server-features/)
+- [Staff reference](./staff-reference/)
 `);
 
 await writeFile(path.join(contentRoot, 'player-guides', 'getting-started.mdx'), `---
@@ -3107,29 +3157,31 @@ The public docs do not include plugin source code, private jars, databases, serv
 `);
 
 await writeFile(path.join(contentRoot, 'player-guides', 'commands.mdx'), `---
-title: Common Player Commands
-description: Player-friendly command overview for public server docs.
+title: Player Commands
+description: Find player commands by feature, alias or task and copy examples for Minecraft.
+tableOfContents: false
 ---
 
-Commands can be permission-based. This list explains what common commands are meant to do when they are available to you.
+import CommandDirectory from '../../../components/CommandDirectory.astro';
 
+Find a command by name, alias or task. Access depends on your rank and world.
+
+<CommandDirectory>
+${commandIndexTable(commandIndexRows)}
+</CommandDirectory>
+
+<details>
+  <summary>Quick start commands</summary>
 ${commandTable(PLAYER_COMMANDS)}
-
-[Your next step and helpful hints](../next-and-guidance/) explains the shared activity, focus and hint controls.
-
-For fuller introductions, use [1MoreBlock features](../plugins/), [custom server plugins](../custom-server-plugins/), or [other server features](../other-server-features/). Those pages explain what each feature does before listing commands.
-
-## All Listed Player Commands
-
-This table is generated from every registered project and curated feature guide. It filters out obvious admin, debug, reload, and global library commands.
-
-${commandIndexTable(commandIndexRows, '../plugins/')}
+</details>
 
 ## Good to know
 
-- Some commands open menus instead of printing lots of chat text.
-- Some features are event rewards or group perks.
-- Staff and admin-only commands are intentionally not listed as player commands here.
+- Choose a feature name to open its full guide.
+- Replace \`<required>\` arguments with your own values. You can leave out \`[optional]\` arguments.
+- [Your next step and helpful hints](../next-and-guidance/) explains goals and rewards.
+
+[Download the player command catalogue (JSON)](/commands.json)
 `);
 
 await writeFile(path.join(contentRoot, 'player-guides', 'features.mdx'), `---

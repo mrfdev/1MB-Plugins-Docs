@@ -1,6 +1,7 @@
 ---
 title: "MCPerks Guide"
 description: "Offer configurable, time-limited or reusable gameplay perks through a menu."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/mcperks/player-guide.md"
 ---
 
 MCPerks provides a configurable perk menu. A perk can grant a temporary effect or action, apply cooldowns, run reward logic, and require a particular rank or permission.

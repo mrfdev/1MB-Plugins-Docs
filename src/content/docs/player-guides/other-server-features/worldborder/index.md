@@ -1,6 +1,7 @@
 ---
 title: "WorldBorder Guide"
 description: "Define and enforce world-scale boundaries and support safe border filling or trimming operations."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/worldborder/player-guide.md"
 ---
 
 WorldBorder keeps players inside configured world boundaries. It prevents endless terrain expansion, supports predictable map size, and gives staff tools for safe border filling and trimming.

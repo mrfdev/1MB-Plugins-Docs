@@ -1,6 +1,7 @@
 ---
 title: "BentoBox Level Guide"
 description: "Calculate island value and provide personal and server-wide island rankings."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/level/player-guide.md"
 ---
 
 BentoBox Level is a BentoBox add-on used by one or more 1MoreBlock island game modes. It extends an island rather than creating a separate server world of its own.

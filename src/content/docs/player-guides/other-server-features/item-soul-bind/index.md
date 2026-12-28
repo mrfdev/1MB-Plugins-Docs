@@ -1,6 +1,7 @@
 ---
 title: "ItemSoulBind Guide"
 description: "Bind selected items to a player so other players cannot use or keep them."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/item-soul-bind/player-guide.md"
 ---
 
 ItemSoulBind marks selected items for a specific owner. 1MoreBlock can use that ownership to protect special rewards, personal equipment, or other items that should not be freely transferred.

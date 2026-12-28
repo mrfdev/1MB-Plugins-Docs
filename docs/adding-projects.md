@@ -130,6 +130,47 @@ Approve changes to selected text and links at the source. New files and unselect
 
 Start with a clean checkout of the latest public branch. Compare its Library guides with the incoming selection and keep newer public corrections in the source before regenerating. Verify the source revision, clean status and exclusion count in the Library sync marker.
 
+## Preview and refresh
+
+Run `npm run docs:status` before updating. An export can change without a new Git commit. The comparison uses the reviewed document contents and ignores a revision-only change to `SYNCED_FROM.md`. A missing source is skipped by `docs:sync:changed` and required by `docs:sync:all`. Either bulk operation stops before replacement if a present source fails preflight. Status exits nonzero for invalid sources.
+
+```bash
+npm run docs:preview -- --project shopchest
+node scripts/sync-docs.mjs --project shopchest --generate
+npm run docs:doctor
+npm run build
+npm run test:browser
+```
+
+Use `npm run docs:preview` to preview all changed projects, or `npm run docs:preview -- --all` for every registered source. The import and sync commands also accept `--preview` or `--dry-run` after the npm argument separator. Preview uses the normal import, generator and validator in a temporary copy, then reports added, changed and removed files and commands. Review changes before applying them. A sync updates local mirrors and generation can still fail afterwards. Resolve errors and review the diff before publishing.
+
+Re-importing a registered source preserves its repository-owned `requiredPrivateDocs`. A public README must pass the same exclusion policy, and standalone exports reject symbolic links. Fix an invalid source at its origin, then preview again.
+
+## Player command catalogue
+
+`npm run docs:generate` publishes [commands.json](https://docs.1moreblock.com/commands.json) together with the static command directory. The JSON object contains `schemaVersion` (currently `1`) and a `commands` array. Use the pair of `guide` and `command` as the key. Several guides can describe the same syntax.
+
+| Field | Meaning |
+| --- | --- |
+| `command` | Documented syntax with argument markers preserved |
+| `example` | Concrete example or `null` when no reviewed value is available |
+| `description`, `feature`, `category` | Plain-text purpose, display name and documentation family |
+| `aliases` | Alternative command roots, if known |
+| `audience` | Always `player` in this public feed. Server permissions and context still apply. |
+| `guide`, `relatedGuides` | Root-relative guide path and a list of related paths |
+
+A future in-game reader can load this file as reference data. It should check the schema version, link to the guide and treat examples as text. The website does not issue in-game commands.
+
+Write a Markdown table under **Commands** with headings **Command**, **What it does** and **Example**. The importer also understands **Who** and **Audience** columns. Keep examples concrete and document permission limits. Keep descriptions for syntax-only commands, reviewed examples and standalone audience restrictions in `scripts/player-commands.mjs`. For mixed-audience Library guides, review the selection in `scripts/generate-site-content.mjs` and add a regression case in `tests/command-catalogue.test.mjs`. Update `src/lib/guide-topics.mjs` when adding a command-bearing guide. The same groups power related guide links and the JSON export.
+
+The command directory supports `q`, `feature`, `size` and `page` query parameters. For example, [AutoSell preview](https://docs.1moreblock.com/player-guides/commands/?q=preview&feature=AutoSell) opens a filtered list. Catalogue links also preserve listing filters or shop owner and availability. The entire command table remains readable without JavaScript.
+
+## Reviews and diagnostics
+
+Use `npm run docs:freshness` for the full report. An explicit `last_reviewed` date takes priority. For a source without one, the report uses the last Git commit of the mirrored player guide or Library collection and labels that date separately. Price and marketplace exports use their own timestamps. Review warnings are advisory. Set the age threshold with `-- --days 90`. Only advance review dates after checking the relevant guide.
+
+The homepage derives recent changes from committed player guide text. History is optional in local archives. Both workflows fetch full history. The build rechecks generated pages and public assets, verifies guide targets and command examples, then checks rendered internal links, section IDs and manifest redirects. Run `npm run docs:links` to repeat the HTML checks on an existing build.
+
 ## Public-Safety Rules
 
 - Verify commands, permissions, placeholders, versions, and behavior from the source project.
@@ -154,7 +195,7 @@ Start with a clean checkout of the latest public branch. Compare its Library gui
 6. Confirm `SYNCED_FROM.md` identifies the expected source and the required exclusions were checked.
 7. Run `npm test`.
 8. Run `npm run docs:generate`, `npm run docs:check`, and `npm run docs:validate`.
-9. Run `npm run build` and review the complete diff, including removed and newly added files.
+9. Run `npm run build` and `npm run test:browser`, then review the complete diff, including removed and newly added files.
 10. Confirm no guarded internal path exists under `project-docs/` or generated site output.
 11. Commit and push the public repository separately.
 12. Confirm the GitHub Pages workflow and live canonical page.

@@ -1,6 +1,7 @@
 ---
 title: "PlayerShopGUIPlus Guide"
 description: "Let players list items in a shared marketplace and buy listings from other players."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/player-shop-gui-plus/player-guide.md"
 ---
 
 Buy items from other players and offer your own items for sale on 1MoreBlock. The player market is separate from the server's `/buy` shop.

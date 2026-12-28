@@ -1,6 +1,7 @@
 ---
 title: "PyroFarming Guide"
 description: "Add custom crops, grow stations, farming progression, Elysium, markets, codex entries, and farm upgrades."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pyrofarming/player-guide.md"
 ---
 
 PyroFarming expands farming into its own progression system. Players can discover custom harvestables, use grow stations, build a codex, earn farming experience and Elysium, and interact with configured shops or markets.

@@ -1,6 +1,7 @@
 ---
 title: "BentoBox Guide"
 description: "Provide the shared island platform behind 1MoreBlock SkyBlock, OneBlock, ChunkBlock, AcidIsland, CaveBlock, and SkyGrid modes."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/bentobox/player-guide.md"
 ---
 
 BentoBox is the island platform underneath several 1MoreBlock game modes. It supplies island ownership, teams, homes, protection, settings, and the add-on system used for challenges, levels, warps, limits, and more.

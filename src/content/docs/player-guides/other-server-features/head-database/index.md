@@ -1,6 +1,7 @@
 ---
 title: "HeadDatabase Guide"
 description: "Browse and obtain decorative player-head textures from a large categorized database."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/head-database/player-guide.md"
 ---
 
 HeadDatabase provides a searchable menu of decorative Minecraft heads. On 1MoreBlock it can be used for detailed builds, labels, furniture, seasonal decoration, and staff-created content where access is granted.

@@ -1,9 +1,10 @@
 ---
 title: "Bedrock Access (Geyser and floodgate) Guide"
 description: "Allow supported Minecraft Bedrock clients to connect to the Java server through Geyser and floodgate."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/bedrock-access/player-guide.md"
 ---
 
-Geyser translates Bedrock Edition network traffic so supported Bedrock clients can join the Java Edition 1MoreBlock server. floodgate supplies secure Bedrock identity handling without requiring every Bedrock player to own or sign into a Java account.
+You can join 1MoreBlock from a supported Bedrock client using Geyser and floodgate. Bedrock support is provided as-is.
 
 > Commands and features on 1MoreBlock depend on the current server configuration, world, and your permissions. A command listed here may be limited to certain ranks or contexts.
 
@@ -20,14 +21,14 @@ This feature does not require a general player command. It appears automatically
 
 ## Getting started
 
-1. Add the Bedrock address and port published by 1MoreBlock.
-2. Join with a supported, up-to-date Bedrock client.
-3. Use the name shown in game when asking staff for account help.
+1. Sign in to Minecraft Bedrock Edition. Open **Play → Servers → Add Server** if your device supports custom servers.
+2. Enter **1MoreBlock** as the name and `1moreblock.com` as the address. Enter `19132` in the separate **Port** field.
+3. Save the server and join. If you have trouble, check the Bedrock section of the [1MoreBlock server details](https://omgboards.com/threads/server-details-1moreblock-com-25565.260939/) for connection and account requirements.
 
 ## Player notes
 
 - Java and Bedrock are different clients; some UI, combat, redstone, or interaction behavior can differ.
-- The published Bedrock port may differ from the Java port.
+- For Java Edition, follow [Join 1MoreBlock](/player-guides/getting-started/#join-1moreblock).
 - Never share account-linking codes or authentication details.
 
 ## Official resources

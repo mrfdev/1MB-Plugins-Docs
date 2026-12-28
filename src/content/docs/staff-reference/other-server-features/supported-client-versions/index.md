@@ -1,6 +1,7 @@
 ---
 title: "Supported Client Versions (ViaVersion and ViaBackwards) Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for Supported Client Versions (ViaVersion and ViaBackwards)."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/supported-client-versions/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support Supported Client Versions (ViaVersion and ViaBackwards) on 1MoreBlock.

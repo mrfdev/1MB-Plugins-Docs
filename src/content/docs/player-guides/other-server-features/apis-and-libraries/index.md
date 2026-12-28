@@ -1,6 +1,7 @@
 ---
 title: "APIs and Libraries Guide"
 description: "Explain the shared dependency plugins that power integrations but do not need separate player feature pages."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/apis-and-libraries/player-guide.md"
 ---
 
 Several enabled plugins are infrastructure rather than standalone player features. They provide APIs, compatibility bridges, menu rendering, placeholder values, economy abstraction, or vote delivery for the plugins documented elsewhere.

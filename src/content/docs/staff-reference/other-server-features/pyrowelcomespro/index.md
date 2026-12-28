@@ -1,6 +1,7 @@
 ---
 title: "PyroWelcomesPro Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for PyroWelcomesPro."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pyrowelcomespro/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support PyroWelcomesPro on 1MoreBlock.

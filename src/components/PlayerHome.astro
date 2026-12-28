@@ -1,0 +1,113 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { tasks } from '../lib/guide-topics.mjs';
+import { recentGuides } from '../lib/guide-index.mjs';
+import { getCollection } from 'astro:content';
+
+const cards = [
+  [tasks.commands, 'forward-slash', 'Search by feature or action and copy an example.'],
+  [tasks.next, 'star', 'Use /next to pick a goal or collect a reward.'],
+  [tasks.earn, 'analytics', 'Choose a job that pays for what you enjoy.'],
+  [tasks.prices, 'magnifier', 'Compare server shop prices with item worth.'],
+  [tasks.protect, 'padlock', 'Claim a plot and decide who can build with you.'],
+  [tasks.island, 'puzzle', 'Choose between SkyBlock, OneBlock and more.'],
+] as const;
+const recent = recentGuides(await getCollection('docs'));
+const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+<div class="home not-content">
+  <section class="welcome" aria-label="Connect to 1MoreBlock">
+    <div>
+      <strong>New to 1MoreBlock?</strong>
+      <p>Add <code>1moreblock.com</code> in Multiplayer.</p>
+      <div class="join">
+        <a href={tasks.join.href}>Java setup <Icon name="right-arrow" /></a>
+        <a href="/player-guides/other-server-features/bedrock-access/#getting-started">Bedrock setup</a>
+      </div>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 200 162" class="island">
+      <path d="M9 49h10v-8h15v8h14v6H9zm136-25h10v-8h17v8h13v6h-40z" fill="#ace9fc" opacity=".8"/>
+      <path d="M29 87l70 35 71-35v20l-28 14v10l-28 14v8l-15 7-29-14v-10l-29-15v-11l-12-6z" fill="#925841"/>
+      <path d="M99 122l71-35v20l-28 14v10l-28 14v8l-15 7z" fill="#5f3e46"/>
+      <path d="M29 83l70-35 71 35-71 36z" fill="#96da61"/>
+      <path d="M29 83l70 36v14l-15-8v-5l-16-8v8l-16-8v-7L29 94z" fill="#4aab64"/>
+      <path d="M99 119l71-36v14l-11 5v-5l-15 8v7l-21 11v-6l-24 13z" fill="#247a56"/>
+      <path d="M100 78l27-14 14 7-29 14 16 8-14 7-30-15z" fill="#70c65f"/>
+      <path d="M78 80l11 6v-36l-11-6z" fill="#956335"/>
+      <path d="M89 86l10-6V44l-10 6z" fill="#624139"/>
+      <path d="M55 38l33-17 34 17-34 17z" fill="#6cd477"/>
+      <path d="M55 38l33 17v18L55 56z" fill="#38aa6b"/>
+      <path d="M88 55l34-17v18L88 73z" fill="#127961"/>
+      <path d="M66 21L88 10l23 11-23 12z" fill="#9ee86b"/>
+      <path d="M66 21l22 12v15L66 36z" fill="#62c767"/>
+      <path d="M88 33l23-12v15L88 48z" fill="#239658"/>
+      <path d="M130 86V74m10 17v-8M72 96v-8" stroke="#23854e" stroke-width="3"/>
+      <path d="M126 69h8v8h-8zm11 8h7v7h-7z" fill="#f97351"/>
+      <path d="M69 84h7v7h-7z" fill="#fff3ac"/>
+    </svg>
+  </section>
+  <h2 id="start-here">What would you like to do?</h2>
+  <div class="cards">
+    {cards.map(([task, icon, detail]) => (
+      <a href={task.href}>
+        <Icon name={icon} size="1.45rem" />
+        <span><strong>{task.label}</strong><small>{detail}</small></span>
+      </a>
+    ))}
+  </div>
+  <div class="more">
+    <a href={tasks.market.href}>Browse player shops</a>
+    <a href="/player-guides/other-server-features/bolt/">Lock a chest</a>
+    <a href="/player-guides/features/">See all features <Icon name="right-arrow" /></a>
+  </div>
+  {recent.length > 0 && (
+    <section>
+      <h2>Recently updated guides</h2>
+      {recent.map(({ label, date, href }) => (
+        <a class="recent" href={href}>
+          {label}<time datetime={date}>{dateLabel.format(new Date(date))}</time>
+        </a>
+      ))}
+    </section>
+  )}
+</div>
+<style>
+  .home { container-type: inline-size; }
+  .welcome, .recent, .more, .join { display: flex; align-items: center; }
+  .welcome, .recent { justify-content: space-between; }
+  .welcome {
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(115deg, var(--sl-color-accent-low), color-mix(in srgb, #26b7a4 14%, var(--sl-color-bg)));
+    border-radius: .9rem;
+  }
+  .welcome strong { font-size: 1.25rem; }
+  .welcome p { margin: .4rem 0 1rem; }
+  .welcome code { font-weight: 600; }
+  .island { flex: 0 0 auto; width: min(32%, 12rem); }
+  .join, .more { flex-wrap: wrap; gap: .7rem 1.3rem; font-size: .95rem; }
+  .join a, .more a { display: inline-flex; gap: .3rem; align-items: center; }
+  .join a:first-child { padding: .5rem .85rem; border-radius: .5rem; background: var(--sl-color-white); color: var(--sl-color-black); text-decoration: none; font-weight: 600; }
+  h2 { margin: 1.6rem 0 1.15rem; font-size: 1.35rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+  .cards a {
+    display: flex;
+    gap: .8rem;
+    padding: 1rem;
+    border-radius: .7rem;
+    border: 1px solid var(--sl-color-hairline);
+    text-decoration: none;
+    line-height: 1.45;
+  }
+  .cards a:is(:hover, :focus-visible) { background: var(--sl-color-bg-nav); border-color: var(--sl-color-text-accent); }
+  .cards svg { flex: none; }
+  strong { color: var(--sl-color-white); }
+  .cards small { display: block; color: var(--sl-color-gray-2); margin-top: .2rem; font-size: .9rem; }
+  .more { margin-top: 1rem; }
+  .recent { padding-block: .6rem; border-bottom: 1px solid var(--sl-color-hairline); gap: .8rem; }
+  time { flex: none; color: var(--sl-color-gray-2); font-size: .85rem; }
+  @container (width < 30rem) {
+    .island { display: none; }
+    .welcome { padding: 1rem; }
+    .join { gap: .75rem; }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 title: "MiniMOTD Guide"
 description: "Present the 1MoreBlock name, status text, player count, favicon, and sample hover in the multiplayer server list."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/minimotd/player-guide.md"
 ---
 
 MiniMOTD controls what players see for 1MoreBlock before connecting: the two-line server-list message, colors and formatting, player-count display, hover samples, and favicon behavior.

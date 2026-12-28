@@ -1,6 +1,7 @@
 ---
 title: "SkyGrid Guide"
 description: "Survive in a world made from a sparse three-dimensional grid of blocks."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/skygrid/player-guide.md"
 ---
 
 SkyGrid is one of 1MoreBlock's BentoBox island game modes. It gives the mode its own world, island lifecycle, team controls, and progression hooks while sharing the common BentoBox add-ons documented elsewhere in this section.

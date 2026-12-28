@@ -1,6 +1,7 @@
 ---
 title: "PyroFishingPro Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for PyroFishingPro."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/pyrofishingpro/staff-guide.md"
 ---
 
 Public-safe technical notes for staff who configure or support PyroFishingPro on 1MoreBlock.

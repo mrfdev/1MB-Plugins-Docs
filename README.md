@@ -4,6 +4,38 @@ Central public documentation aggregator and Starlight site for 1MoreBlock server
 
 This repository is the only builder and GitHub Pages publisher for `https://docs.1moreblock.com`. Source projects own their documentation, while this repository imports each project into an isolated namespace, generates the combined player site, validates ownership, and deploys the complete result.
 
+## Find a guide
+
+The [player homepage](https://docs.1moreblock.com/) starts with Java and Bedrock setup, earning money, protecting a build, islands and item prices. The [command directory](https://docs.1moreblock.com/player-guides/commands/) searches commands, aliases, features and descriptions. Use **Copy** beside a concrete example and **Copy link** to share a filtered view. The [price catalogue](https://docs.1moreblock.com/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/) and [player shop snapshot](https://docs.1moreblock.com/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/) support the same link sharing.
+
+Choose **Edit source guide** on curated pages or **Report a problem** to prepare a GitHub issue with the page URL. Changes to `src/content/docs/` will be replaced on generation.
+
+## Local quick start
+
+Use Node 24, matching Pages. A checkout of this repository contains everything needed to build the public site.
+
+```bash
+npm ci
+npm run build
+npm run preview
+```
+
+For editing, run `npm run dev`. Regenerate after changing sources or templates. To run the desktop and phone browser tests after a build, use `npm run test:browser` with Google Chrome installed. Alternatively install Playwright Chromium with `npx playwright install chromium` and use `PLAYWRIGHT_CHANNEL=chromium npm run test:browser`.
+
+## Maintain the guides
+
+| Command | What it does |
+| --- | --- |
+| `npm run docs:status` | Compare the exportable files of sibling checkouts with their mirrors, including uncommitted changes. |
+| `npm run docs:preview` | Preview changed sources, generated pages, assets and command differences in a temporary copy. |
+| `npm run docs:preview -- --project shopchest` | Preview one registered source, even if another source needs attention. |
+| `npm run docs:preview -- --source ../1MB-Lootbox` | Preview importing a new or existing source. |
+| `npm run docs:sync:changed` | Refresh changed namespaces and regenerate once. Missing sibling checkouts are skipped. Invalid exports stop bulk sync. |
+| `npm run docs:doctor` | Run source, command and drift checks, inspect links in the last local build if present, and flag old documentation. |
+| `npm run docs:freshness -- --days 60` | List review dates, fallback commit dates and snapshot ages. The default threshold is 90 days. |
+
+See the [maintainer workflow](docs/adding-projects.md#preview-and-refresh) and the [command catalogue format](docs/adding-projects.md#player-command-catalogue).
+
 ## Documentation Families
 
 - **1MoreBlock Features** are independently deployable Feature Plugins built around the shared 1MB Library. Their existing `/player-guides/plugins/<slug>/` URLs remain stable.
@@ -102,7 +134,7 @@ High-risk sources use two matching controls: the private source declares `.publi
 
 ## GitHub Pages
 
-Pushes to `main` run the Starlight build and deploy GitHub Pages.
+Pull requests run the complete build and Chrome tests with read-only repository access. Pushes to `main` build and deploy GitHub Pages. The production build checks internal links, section anchors and the short URLs declared by every manifest.
 
 - Public URL: `https://docs.1moreblock.com/`
 - GitHub Pages origin: `https://mrfdev.github.io/1MB-Plugins-Docs/`

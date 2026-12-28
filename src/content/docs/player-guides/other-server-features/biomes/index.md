@@ -1,6 +1,7 @@
 ---
 title: "BentoBox Biomes Guide"
 description: "Let island owners change configured island biomes through a menu or island command."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/biomes/player-guide.md"
 ---
 
 BentoBox Biomes is a BentoBox add-on used by one or more 1MoreBlock island game modes. It extends an island rather than creating a separate server world of its own.

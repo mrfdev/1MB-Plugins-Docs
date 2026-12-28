@@ -1,6 +1,7 @@
 ---
 title: "BentoBox Limits Staff Reference"
 description: "Public-safe commands, permissions, configuration, integrations, and troubleshooting notes for BentoBox Limits."
+editUrl: "https://github.com/mrfdev/1MB-Plugins-Docs/edit/main/catalog/other-server-features/limits/staff-guide.md"
 ---
 
 BentoBox Limits is administered as a BentoBox add-on. Its command labels and permission prefix may be generated per hooked game mode.
