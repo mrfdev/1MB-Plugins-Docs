@@ -2,33 +2,27 @@
 
 ## Requirements
 
-- Paper server
-- Java `25`
+- Paper `26.3` server, pinned to build `175` (`STABLE`)
+- Installed Oracle JDK `25` for Gradle and compilation; installed Oracle JDK `27` for all automated tests and the maintained test server
+- Installed Gradle `9.8.0` or newer for Java 27 toolchains (this Mac has `9.8.2`)
 - CoreProtect installed before `1MB XRayHeuristics`
 - A build of this plugin produced from the current Gradle setup
 
 Verified build metadata from this repository:
 
-- Paper compile target: `26.1.2.build.19-alpha`
-- Declared `plugin.yml` api-version floor: `1.21.11`
-- CoreProtect compile target: `24.0-dev1`
+- Current release: `2.0.5-033-j25-26.3`
+- Semantic version: `2.0.5`
+- Build number: `033`
+- Gradle and compiler JDK: installed Oracle JDK `25`
+- Automated test JDK: installed Oracle JDK `27`
+- Java bytecode target: `25`
+- Maintained server runtime: installed Oracle JDK `27`
+- Paper compile target: `26.3.build.175-stable`
+- Declared `plugin.yml` api-version floor: `26.3`
+- CoreProtect compile target: `25.0` with API `13`
 - Minimum runtime CoreProtect API accepted by code: `11`
 
-## Build From Source
-
-Run:
-
-```bash
-gradle build printBuildConfig
-```
-
-The jar name pattern is:
-
-```text
-build/libs/1MB-XRayHeuristics-v2.0.0-0xx-j25-26.1.2.jar
-```
-
-Each successful build increments `version.properties` and leaves older jars in `build/libs/`.
+Paper 26.3 requires Java 25 or newer. This project compiles all plugin, test and smoke-probe sources with Oracle JDK 25 and `--release 25`, while every automated test and maintained test server runs on Oracle JDK 27. The published compile dependency is `io.papermc.paper:paper-api:26.3.build.175-stable`; `plugin.yml` continues to declare the Minecraft version `26.3`.
 
 ## Install On A Server
 
@@ -60,6 +54,8 @@ After startup, verify:
 
 - runtime Java version
 - server version
+- exact compiled Paper API and channel
+- compiled Java bytecode target
 - CoreProtect hook status
 - CoreProtect version and API
 - config, locale, and weights file paths

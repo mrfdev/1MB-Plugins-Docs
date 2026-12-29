@@ -1,33 +1,27 @@
 # 1MB XRayHeuristics
 
-`1MB XRayHeuristics` is a standalone 1MoreBlock heuristic Anti-XRay plugin for Paper. It integrates with CoreProtect and focuses on suspicious mining patterns, live suspicion sessions, and staff handling workflows instead of lookup-report style commands. The internal plugin id is `xrayheuristics`, and the canonical root command is `/xrayer`.
-
 ## Technical Overview
 
 - Player-facing name: `1MB XRayHeuristics`
 - Internal plugin name: `xrayheuristics`
 - Main command: `/xrayer`
+- Current release: `2.0.5-033-j25-26.3`
+- Semantic version: `2.0.5`
+- Build number: `033`
 - Build target: Java `25`
-- Paper compile target: `26.1.2.build.19-alpha`
-- Declared `plugin.yml` api-version floor: `1.21.11`
-- CoreProtect compile target: `24.0-dev1` with API `12`
+- Gradle and compiler JDK: installed Oracle JDK `25`
+- Automated test JDK: installed Oracle JDK `27`
+- Maintained test-server runtime: installed Oracle JDK `27`
+- Paper compile target: `26.3.build.175-stable`
+- Paper server pin: Minecraft `26.3`, build `175`, channel `STABLE`
+- Declared `plugin.yml` api-version floor: `26.3`
+- CoreProtect compile target: `25.0` with API `13`
 - Minimum CoreProtect API accepted at runtime: `11`
-- Artifact pattern: `build/libs/1MB-XRayHeuristics-v2.0.0-0xx-j25-26.1.2.jar`
+- Release artifact: `build/libs/1MB-XRayHeuristics-v2.0.5-033-j25-26.3.jar`
 - Plugin data directory: `plugins/1MB-XRayHeuristics/`
 - Persistent storage backends: `JSON` or `MYSQL`
-
-## Documentation
-
-- Canonical public docs: [docs.1moreblock.com/custom-server-plugins/xrayheuristics](https://docs.1moreblock.com/custom-server-plugins/xrayheuristics/)
-- Player guide: [docs/player-guide.md](docs/player-guide.md)
-- Commands: [docs/commands.md](docs/commands.md)
-- Permissions: [docs/permissions.md](docs/permissions.md)
-- Placeholders: [docs/placeholders.md](docs/placeholders.md)
-- Configuration: [docs/configuration.md](docs/configuration.md)
-- Installation: [docs/installation.md](docs/installation.md)
-- Integrations: [docs/integrations.md](docs/integrations.md)
-- Troubleshooting: [docs/troubleshooting.md](docs/troubleshooting.md)
-- Import manifest: [docs/plugin-docs.yml](docs/plugin-docs.yml)
+- Maintained Java namespace: `com.onemoreblock.coreprotectaddons.xrayheuristics`
+- Runtime boundary: reusable `XRayHeuristicsModule` plus a standalone `XRayHeuristicsPlugin` adapter
 
 ## Commands
 
@@ -76,18 +70,6 @@ The plugin does not register PlaceholderAPI expansions. The verified placeholder
 
 See [docs/placeholders.md](docs/placeholders.md) for exact usage.
 
-## Configuration and Data
-
-`config.yml` is the active runtime configuration file. It is loaded and saved through Paper/Bukkit's comment-aware `YamlConfiguration` API with comment parsing enabled, and admin-edited values are preserved when defaults are synchronized back in.
-
-Other generated files:
-
-- `locale.yml`: generated language and GUI text values
-- `weights.yml`: generated per-world weight-card data retained for compatibility
-- `data.json`: the default JSON storage file when `StorageType` is `JSON`
-
-Important runtime note: the current heuristic calculator reads its live suspicion weights from the top-level keys in `config.yml`. `weights.yml` is generated and reloaded, but it is not the active source for the main suspicion-weight checks in the current code.
-
 ## Ore Coverage
 
 The runtime logic currently tracks these ore families:
@@ -105,40 +87,6 @@ The runtime logic currently tracks these ore families:
 - Ancient debris: `ANCIENT_DEBRIS`
 
 `RAW_GOLD_BLOCK` is intentionally not tracked.
-
-## Build
-
-Build with Gradle on Java `25`:
-
-```bash
-gradle build printBuildConfig
-```
-
-Successful builds:
-
-- run the test suite
-- write the next jar to `build/libs/`
-- keep older jars in place
-- increment `version.properties` for the next build number
-
-## Installation Summary
-
-1. Install Paper with Java `25`.
-2. Install CoreProtect before this plugin.
-3. Place the built jar in your server's `plugins/` folder.
-4. Start the server so `plugins/1MB-XRayHeuristics/` and its generated files are created.
-5. Verify the load with `version xrayheuristics`, `/xrayer info`, and `/xrayer debug`.
-
-Detailed steps are in [docs/installation.md](docs/installation.md).
-
-## Integrations
-
-- Required runtime dependency: CoreProtect
-- Optional storage integration: MySQL
-- No verified PlaceholderAPI expansion registration
-- No required dependency on CMI, LuckPerms, Vault, or PlaceholderAPI for the core plugin behavior
-
-See [docs/integrations.md](docs/integrations.md) for details.
 
 ## Credits
 

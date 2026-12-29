@@ -6,8 +6,8 @@ main_command: /hd
 docs_url: https://docs.1moreblock.com/custom-server-plugins/headdisplays/
 player_guide: player-guide.md
 technical_readme: ../README.md
-java_target: "21"
-paper_target: "26.1.2 primary, 26.2 experimental compatibility"
+java_target: '21'
+paper_target: 26.1.2 primary, 26.2 experimental compatibility
 official_project: true
 repository: null
 source_available: false

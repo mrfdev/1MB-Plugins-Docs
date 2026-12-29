@@ -2,29 +2,25 @@
 
 ## Introduction
 
-mcMMO Discord Alerts celebrate major mcMMO progress in the 1MoreBlock Discord. When a player reaches a power-level milestone, an mcMMO embed can appear in the server chat channel with their current power level, strongest skills, and full skill profile.
-
-This is a Discord notification feature, not a separate in-game plugin command.
+The 1MoreBlock Discord celebrates your mcMMO progress in the linked server chat. Train any mcMMO skill and use `/mcstats` to see your total power level.
 
 ## How Players Use It
 
-Play normally and level mcMMO skills. When your total mcMMO power level reaches a milestone, DiscordSRV posts a compact progress card for everyone watching the linked Discord channel.
+| When you land on | What appears in Discord |
+| --- | --- |
+| A multiple of 25, like 75 or 125 | A short card with your top three skills |
+| A multiple of 100, like 100 or 500 | Your top three plus a full profile of all 19 skills |
+| A multiple of 1,000, like 1,000 or 2,000 | A gold trophy celebration with your top three and full profile |
 
-The alert currently appears every 25 power levels, such as:
-
-- 25
-- 50
-- 75
-- 100
-- 125
+You get the highest matching card. At 1,000, for example, you get a single gold celebration. The alert checks the total after leveling up. Going from 24 straight to 26 skips 25.
 
 ## Available Features
 
 - Shows the player and their new mcMMO power level.
 - Highlights the top three mcMMO skills at the time of the milestone.
-- Shows the full profile grouped into Gathering, Utility, and Combat.
+- Groups the full profile into Gathering, Utility and Combat at every 100 levels.
 - Uses custom 1MoreBlock Discord emotes for mcMMO skills where available.
-- Links players toward the server's mcMMO help thread.
+- Links to the [mcMMO help thread](https://omgboards.com/threads/260970/) from the title.
 
 ## Quick Start
 
@@ -36,14 +32,14 @@ The alert currently appears every 25 power levels, such as:
 
 ## Commands
 
-Useful mcMMO commands shown in the Discord alert:
+The progress hint lists these commands.
 
 - `/mcstats` shows your mcMMO stats.
 - `/mcrank` shows your mcMMO rankings.
 - `/mctop` shows top mcMMO players.
 - `/mcstats discord` shows mcMMO progress with Discord-oriented formatting when available.
 
-There is no `/mcstats info` command provided by this alert package because the feature is powered by DiscordSRV alert configuration rather than a separate in-game plugin. Use this documentation page for information about how the Discord announcement works.
+Announcements are automatic. The alert adds no `/mcstats info` command. Use `/mcstats` to check your progress.
 
 ## Permissions or Rank Requirements
 
@@ -67,9 +63,9 @@ The alert uses mcMMO PlaceholderAPI values behind the scenes, including the tota
 ## Important Notes
 
 - The top skills are calculated at the moment the alert fires.
-- Ties may be ordered by the alert's internal sorting expression.
-- The full profile includes all 19 mcMMO skills currently used by the server.
-- Discord layout can wrap on smaller screens; the profile is grouped to keep the embed readable.
+- Tied skills keep their order in the full profile.
+- If you see “Skill summary unavailable,” the milestone still counts. Check your stats in game with `/mcstats`.
+- The grouped skill rows can wrap on smaller screens.
 
 ## Related Features
 
@@ -79,7 +75,7 @@ The alert uses mcMMO PlaceholderAPI values behind the scenes, including the tota
 
 ## Technical Documentation
 
-Maintainers can review the project documentation in the source repository:
+Maintainers can find setup details in the project documentation.
 
 - [Configuration](configuration.md)
 - [Installation](installation.md)

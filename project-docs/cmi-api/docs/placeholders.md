@@ -34,6 +34,8 @@ The shared library registers the expansion when PlaceholderAPI is loaded. Use `g
 %onembcmi_global.playerdata.size%
 ```
 
+Shared cache and playerdata sizes are decimal bytes from the last successful background scan, normally refreshed every 1,200 ticks. They return zero before the first successful scan. Use `/1mblib storage` to check the sample age or a failed refresh.
+
 Halloween Virus placeholders:
 
 ```text

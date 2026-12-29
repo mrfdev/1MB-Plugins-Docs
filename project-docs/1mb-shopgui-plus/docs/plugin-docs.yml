@@ -15,7 +15,7 @@ technical_readme: technical-overview.md
 public_readme: technical-overview.md
 catalogue_json: catalogue/price-catalogue.json
 catalogue_csv: catalogue/price-catalogue.csv
-java_target: "25"
-paper_target: "26.2+"
+java_target: '25'
+paper_target: 26.4.1
 official_project: true
 repository: mrfdev/1MB-ShopGuiPlus

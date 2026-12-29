@@ -6,7 +6,7 @@ Check these first:
 
 - CoreProtect is installed
 - CoreProtect enabled before XRayHunter
-- Java `25` is being used
+- Java `25` or newer is being used; automated tests and the maintained development server use installed Oracle JDK `27`
 - the server is Paper, not a different fork or platform
 
 Typical cause:
@@ -18,20 +18,22 @@ What to verify:
 - startup log lines for `CoreProtect hooked`
 - `/xrayhunter debug`
 
+For local source builds, use `scripts/build-with-jdk25.sh` or `./gradlew`. They select installed Oracle JDK 25 for Gradle and compilation with `--release 25`, and Oracle JDK 27 for automated tests and child JVMs. On macOS, selection uses `/usr/libexec/java_home -F -v 25` and `-v 27` on each invocation and validates the actual major version and Oracle vendor. If selection fails, install the required Oracle JDK or use the validated installed-home overrides described in the build guide. See current verification for exact tested paths and versions.
+
 ## `/xrayhunter lookup` Returns No Results
 
 Possible reasons:
 
 - the requested window is newer than the latest tracked CoreProtect block data
 - that world has no tracked activity in the requested time range
-- the sender expected a large archive scan but only ran a short window
+- the sender expected a large archive lookup but only ran a short window
 
 Helpful follow-up:
 
 - run `/xrayhunter debug`
 - run `/xrayhunter debug config`
 - try a larger window such as `/xrayhunter lookup 30d`
-- try an explicit archive scan such as `/xrayhunter lookup alltime allworlds`
+- try an explicit archive lookup such as `/xrayhunter lookup alltime allworlds`
 
 ## Console Says The Lookup Is Too Large
 
@@ -92,7 +94,7 @@ Notes:
 
 Helpful practices:
 
-- use the compact high-value-only console mode for broad scans
+- use the compact high-value-only console mode for broad lookups
 - add `-all` only when you need the wider material context
 - prefer world-specific lookups first
 - reserve `alltime allworlds` for deliberate review sessions

@@ -295,6 +295,12 @@ Find a command by name, alias or task. Access depends on your rank and world.
       <td>Stops your active shrine preset preview.</td>
       <td><code>/afkshrine preview stop</code></td>
     </tr>
+    <tr data-category="1MoreBlock Features" data-aliases="">
+      <td><a href="../plugins/afkshrine/">AFKShrine</a></td>
+      <td><code>/afkshrine next</code></td>
+      <td>Shows unclaimed tokens and their earliest expiry, with a link to review your balance.</td>
+      <td><code>/afkshrine next</code></td>
+    </tr>
     <tr data-category="1MoreBlock Features" data-aliases="/recordingmode">
       <td><a href="../plugins/recordingmode/">RecordingMode</a></td>
       <td><code>/recording</code></td>
@@ -2906,6 +2912,36 @@ Find a command by name, alias or task. Access depends on your rank and world.
       <td><code>/menu help</code></td>
     </tr>
     <tr data-category="1MoreBlock Features" data-aliases="">
+      <td><a href="../plugins/menu/">Menu</a></td>
+      <td><code>/menu search &lt;words&gt;</code></td>
+      <td>Finds buttons you can use by name, id or visible command.</td>
+      <td><code>/menu search worlds</code></td>
+    </tr>
+    <tr data-category="1MoreBlock Features" data-aliases="">
+      <td><a href="../plugins/menu/">Menu</a></td>
+      <td><code>/menu favourite [id]</code></td>
+      <td>Opens the editor or adds or removes a button by id.</td>
+      <td><code>/menu favourite worlds</code></td>
+    </tr>
+    <tr data-category="1MoreBlock Features" data-aliases="">
+      <td><a href="../plugins/menu/">Menu</a></td>
+      <td><code>/menu favourites [clear [confirm]]</code></td>
+      <td>Opens your saved buttons or asks you to confirm clearing them.</td>
+      <td><code>/menu favourites</code></td>
+    </tr>
+    <tr data-category="1MoreBlock Features" data-aliases="">
+      <td><a href="../plugins/menu/">Menu</a></td>
+      <td><code>/menu recent [clear]</code></td>
+      <td>Shows recent choices or clears the list.</td>
+      <td><code>/menu recent</code></td>
+    </tr>
+    <tr data-category="1MoreBlock Features" data-aliases="">
+      <td><a href="../plugins/menu/">Menu</a></td>
+      <td><code>/menu settings</code></td>
+      <td>Opens your personal display and history controls.</td>
+      <td><code>/menu settings</code></td>
+    </tr>
+    <tr data-category="1MoreBlock Features" data-aliases="">
       <td><a href="../plugins/potions/">Potions</a></td>
       <td><code>/potions</code></td>
       <td>Inspect a custom event potion held in either hand.</td>
@@ -2961,9 +2997,33 @@ Find a command by name, alias or task. Access depends on your rank and world.
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/1mb-shopgui-plus/">1MB Shop</a></td>
-      <td><code>/buy search &lt;query&gt; [page]</code></td>
-      <td>Searches accessible vanilla listings by material or name.</td>
+      <td><code>/buy search [query] [page]</code></td>
+      <td>Searches accessible listings by material, name, or item ID.</td>
       <td><code>/buy search oak log</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/1mb-shopgui-plus/">1MB Shop</a></td>
+      <td><code>/buy favorite [open|<wbr />status|<wbr />set [shop] [page]|<wbr />clear]</code></td>
+      <td>Saves or opens one accessible shop page.</td>
+      <td><code>/buy favorite set</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/1mb-shopgui-plus/">1MB Shop</a></td>
+      <td><code>/buy recent</code></td>
+      <td>Shows up to eight newest retained successful purchases.</td>
+      <td><code>/buy recent</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/1mb-shopgui-plus/">1MB Shop</a></td>
+      <td><code>/buy rebuy</code></td>
+      <td>Reopens your newest retained purchase's current listing without buying it.</td>
+      <td><code>/buy rebuy</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/1mb-shopgui-plus/">1MB Shop</a></td>
+      <td><code>/buy sale</code></td>
+      <td>Shows the current announced discount and time remaining.</td>
+      <td><code>/buy sale</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/1mb-shopgui-plus/">1MB Shop</a></td>
@@ -3004,7 +3064,7 @@ Find a command by name, alias or task. Access depends on your rank and world.
     <tr data-category="Custom Server Plugins" data-aliases="/bexport">
       <td><a href="../custom-server-plugins/bookexport/">BookExport</a></td>
       <td><code>/bookexport help</code></td>
-      <td>Shows the commands available to you.</td>
+      <td>Shows commands available to you or help for one topic.</td>
       <td><code>/bookexport help</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="/bexport">
@@ -3058,13 +3118,13 @@ Find a command by name, alias or task. Access depends on your rank and world.
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/eventfloaties/">Summer Floaties</a></td>
       <td><code>/floatie progress</code></td>
-      <td>Show how many floaties you have completed.</td>
+      <td>Show your completed floaties and reward status.</td>
       <td><code>/floatie progress</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/lootbox/">Lootbox</a></td>
       <td><code>/lc</code></td>
-      <td>Find Lootbox help and the commands available to you.</td>
+      <td>Shows the Lootbox help list.</td>
       <td><code>/lc</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
@@ -3082,7 +3142,7 @@ Find a command by name, alias or task. Access depends on your rank and world.
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/lootbox/">Lootbox</a></td>
       <td><code>/lc help</code></td>
-      <td>Shows commands you are permitted to use.</td>
+      <td>Shows the same help list, including commands reserved for staff.</td>
       <td><code>/lc help</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
@@ -3128,6 +3188,12 @@ Find a command by name, alias or task. Access depends on your rank and world.
       <td><code>/bmpc info</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/maphide/">1MB-MapHide</a></td>
+      <td><code>/bmpc version</code></td>
+      <td>Alias for /bmpc info.</td>
+      <td><code>/bmpc version</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/mcmmo-discord-alerts/">mcMMO Discord Alerts</a></td>
       <td><code>/mcstats</code></td>
       <td>Check the skill levels shown in your mcMMO progress alerts.</td>
@@ -3148,7 +3214,7 @@ Find a command by name, alias or task. Access depends on your rank and world.
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/mcmmo-more/">1MB mcMMO More</a></td>
       <td><code>/mcmmore stats</code></td>
-      <td>Show your mcMMO More levels and XP.</td>
+      <td>Show your levels and XP for enabled mcMMO More skills.</td>
       <td><code>/mcmmore stats</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
@@ -3195,6 +3261,12 @@ Find a command by name, alias or task. Access depends on your rank and world.
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/mcmmo-more/">1MB mcMMO More</a></td>
+      <td><code>/mcmmore skills convert &lt;skill&gt;</code></td>
+      <td>Show the native mcMMO targets available for one More skill.</td>
+      <td>See guide</td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/mcmmo-more/">1MB mcMMO More</a></td>
       <td><code>/mcmmore skills convert &lt;skill&gt; &lt;mcmmo-skill&gt;</code></td>
       <td>Quote a conversion when available.</td>
       <td>See guide</td>
@@ -3207,9 +3279,9 @@ Find a command by name, alias or task. Access depends on your rank and world.
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/mcmmo-more/">1MB mcMMO More</a></td>
-      <td><code>/mcmmore convert &lt;skill&gt; [mcmmo-skill]</code></td>
-      <td>Shorter conversion command.</td>
-      <td>See guide</td>
+      <td><code>/mcmmore convert</code></td>
+      <td>Shorter form of /mcmmore skills convert, with the same optional arguments.</td>
+      <td><code>/mcmmore convert</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/plotmarkers/">PlotMarkers</a></td>
@@ -3224,10 +3296,28 @@ Find a command by name, alias or task. Access depends on your rank and world.
       <td><code>/plotmarkers info</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/plotmarkers/">PlotMarkers</a></td>
+      <td><code>/plotmarkers version</code></td>
+      <td>Shows the installed release and build number.</td>
+      <td><code>/plotmarkers version</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/plotmarkers/">PlotMarkers</a></td>
+      <td><code>/plotmarkers status</code></td>
+      <td>Shows whether the map integrations are enabled.</td>
+      <td><code>/plotmarkers status</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
       <td><code>/shops</code></td>
-      <td>Show the player commands available to you.</td>
+      <td>Open your shop dashboard.</td>
       <td><code>/shops</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
+      <td><code>/shops menu</code></td>
+      <td>Open the targeted shop's details, or your dashboard when no shop is targeted.</td>
+      <td><code>/shops menu</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
@@ -3280,14 +3370,20 @@ Find a command by name, alias or task. Access depends on your rank and world.
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
       <td><code>/shops search &lt;item&gt; [page]</code></td>
-      <td>Find in-stock normal player shops selling an exact base material, four per page.</td>
+      <td>Find normal player offers for an exact base material, four per page; unloaded shop stock is clearly marked unchecked.</td>
       <td><code>/shops search stone_bricks</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
-      <td><code>/shops profile [player|<wbr />uuid] [shops [page]]</code></td>
-      <td>View a seller's Storefront Profile and scoped public shops.</td>
+      <td><code>/shops profile [shops [page]]</code></td>
+      <td>View your Storefront Profile and scoped public shops.</td>
       <td><code>/shops profile</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
+      <td><code>/shops profile shopowner &lt;player|<wbr />uuid&gt; [shops [page]]</code></td>
+      <td>View another seller's Storefront Profile and scoped public shops; player names are suggested after shopowner.</td>
+      <td>See guide</td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
@@ -3305,6 +3401,12 @@ Find a command by name, alias or task. Access depends on your rank and world.
       <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
       <td><code>/shops profile featured &lt;add|<wbr />remove&gt; &lt;shop-id&gt;</code></td>
       <td>Manage up to three ordered Featured Listings; use featured clear to remove all.</td>
+      <td>See guide</td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/shopchest/">ShopChest</a></td>
+      <td><code>/shops profile display &lt;create|<wbr />remove|<wbr />status&gt;</code></td>
+      <td>Place, remove, or inspect your one persistent Ender Chest-anchored Storefront Display.</td>
       <td>See guide</td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
@@ -3360,6 +3462,18 @@ Find a command by name, alias or task. Access depends on your rank and world.
       <td><code>/xmastree info</code></td>
       <td>Shows a short in-game event guide and the canonical docs link.</td>
       <td><code>/xmastree info</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/xmas-tree/">XMas Tree</a></td>
+      <td><code>/xmastree menu</code></td>
+      <td>Opens the in-game guide menu with crystal, tree, and present instructions, plus event progress links.</td>
+      <td><code>/xmastree menu</code></td>
+    </tr>
+    <tr data-category="Custom Server Plugins" data-aliases="">
+      <td><a href="../custom-server-plugins/xmas-tree/">XMas Tree</a></td>
+      <td><code>/xmastree gui</code></td>
+      <td>Opens the in-game guide menu with crystal, tree, and present instructions, plus event progress links.</td>
+      <td><code>/xmastree gui</code></td>
     </tr>
     <tr data-category="Custom Server Plugins" data-aliases="">
       <td><a href="../custom-server-plugins/xmas-tree/">XMas Tree</a></td>

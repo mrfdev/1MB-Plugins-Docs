@@ -3,8 +3,8 @@
 ## Features
 
 - `/n <message>` sends a private notable-channel message to online players with `onembcmiapi.notablemsg` and to console.
-- `/n`, `/n toggle`, `/n on`, and `/n off` control persistent notable chat for the sender.
-- When persistent notable chat is enabled, normal public chat from that player is cancelled and sent to notable chat.
+- `/n`, `/n toggle`, `/n on`, and `/n off` control notable chat for the sender. The selection lasts across messages and resets when the module stops. Check `/n status` after a restart.
+- When notable chat is enabled, normal public chat from that player is cancelled and sent to notable chat.
 - The default format uses the same `⚜` style marker as CMI staffmsg, adds a visible `[notable]` channel label, and uses a softer pastel green/cyan palette.
 - The whole notable chat line has a hover tooltip showing `Command: /n`, sender name, world, and local server time.
 - Clicking a notable chat line suggests `/n ` in the chat input for a quick reply.

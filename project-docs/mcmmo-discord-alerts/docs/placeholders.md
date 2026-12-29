@@ -1,12 +1,12 @@
 # Placeholders
 
-The alert uses PlaceholderAPI mcMMO placeholders. These placeholders are resolved for the player who triggered the mcMMO level-up event.
+The two milestone rules use PlaceholderAPI values for the player who triggered the level-up. The shared formatter constructs each skill key from the lowercase skill name and reads it once per summary. For example, `Mining` produces `%mcmmo_level_mining%` and the 1MB emote `:mcmmomining:`.
 
 ## Power Level
 
 | Placeholder | Meaning |
 | --- | --- |
-| `%mcmmo_power_level%` | Total mcMMO power level across skills. Used for the title and milestone condition. |
+| `%mcmmo_power_level%` | Current total power level. Used for the conditions, title and full-profile decision. |
 
 ## Gathering Skills
 
@@ -46,6 +46,8 @@ The alert uses PlaceholderAPI mcMMO placeholders. These placeholders are resolve
 
 The embed also uses DiscordSRV placeholders such as `{displayname}` and `{embedavatarurl}` for player-facing display.
 
-## Notes
+## Missing or invalid values
 
-If a placeholder returns a non-numeric value, the top-skill sorting expression can fail when the alert fires. Confirm PlaceholderAPI and mcMMO placeholders are registered before testing the alert.
+- An invalid power level or zero suppresses the announcement.
+- A skill level of zero is valid. An empty, unresolved, negative, non-integer or out-of-range skill value replaces the entire skill section with a short message. The milestone title and progress commands still appear.
+- Use the [test commands](commands.md#maintainer-commands) to check registration. The fallback handles invalid values returned by PlaceholderAPI. A missing plugin or an exception in an expansion still needs investigation.

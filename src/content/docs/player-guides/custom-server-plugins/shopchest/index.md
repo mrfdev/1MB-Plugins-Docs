@@ -7,25 +7,77 @@ description: "Create container shops, searchable storefront profiles, and player
 
 ShopChest lets players turn supported storage containers into shops. A shop can sell items to other players, buy items from them, or do both. The floating item shows the product, while the hologram shows the owner, quantity, active prices, and useful enchantment or potion details.
 
+## Shop Menu
+
+Run `/shops` for your dashboard, or look at a shop and run `/shops menu` to
+open that shop's details. When you are not looking at a shop, `/shops menu`
+opens the dashboard. `/shops help` still shows the command reference in chat.
+
+The dashboard brings together your shops, shops needing attention, recent
+transactions, Storefront Profile settings, advertising and help. Lists have
+page controls. The blue border surrounds the content; the bottom row has your
+player head to return home, a back arrow, page arrows when needed, a help book,
+a Nether Star for the server's `/menu`, and a Barrier to close.
+Gold lines in item lore highlight click instructions; ordinary details stay gray.
+
+Click one of your shops to see its product, bundle prices, location and stock.
+Shops in unloaded chunks are labelled unchecked rather than guessed to be empty. The attention
+view highlights out-of-stock shops, full containers, unavailable containers
+and blocked display space. These are observations when the page opens; refresh
+or reopen it after restocking. Viewing a menu does not load remote chunks.
+
+Your loaded shop's details include owner controls for bundle amount, buy and sell
+prices, and hologram orientation. Use Face me while in that shop's world, or
+choose a fixed compass direction or automatic facing.
+Other players see information without those controls. Existing shop commands
+remain available, and their permission and ownership requirements still apply.
+
+Discover shops accepts a product name through private chat input and opens the
+existing clickable search results in chat.
+
+Storefront settings show the current name, advertisement line, description,
+directions, Featured Listings and Storefront Display. These profile fields
+describe your storefront as a whole, rather than renaming individual products.
+Choose a text field and follow the private chat prompt; `cancel` abandons the
+edit. The same text limits and publication rules apply as with profile commands.
+
+Advertising shows the current pass and pending request alongside eligibility
+and missing requirements. Purchases and advertisement requests require a
+separate confirmation. The menu uses the existing AFK Shrine Token currency,
+pass allowance, queue and cooldown rules.
+
+Staff with relevant permissions also see an administration button. It is hidden
+from ordinary players, and each staff action checks its own permission.
+Left-click controls with an empty cursor. Menu icons cannot be taken, moved,
+swapped or used as storage.
+
 ## Quick Start
 
 1. Place a supported container with open space directly above it.
 2. Hold the exact item you want the shop to trade.
 3. Run `/shops create <amount> <buy-price> <sell-price>`.
 4. Click the container within 15 seconds.
-5. Put stock in the container when players should be able to buy from you. Leave room in it when players should be able to sell to you.
+5. Wait for the saved-shop confirmation before adding stock. Put stock in the container when players should be able to buy from you. Leave room in it when players should be able to sell to you.
 
 Supported containers are normal and trapped chests, barrels, undyed and dyed
 shulker boxes, and every copper chest oxidation and waxed variant available in
-Paper 26.2. Ender chests, hoppers, furnaces, and other inventory blocks are not
-shop containers.
+Paper 26.4.1. Ender chests, hoppers, furnaces, and other inventory blocks are not
+shop containers. Use an ordinary chest or barrel to buy shulker boxes from
+other players. A shulker box cannot accept another shulker box as stock.
+
+To remove a shop, run `/shops remove` and click its container. Sneaking with
+an axe also requests removal when you break the last shop block. Wait for
+confirmation, then break the ordinary container if you want to take it.
+Breaking one half of a double chest keeps the shop on the other half.
 
 When an enabled buy side cannot supply the full configured purchase amount, its
 hologram price changes to `[Out of stock]`. A separately enabled sell side
 remains visible and usable. Normal chest interactions update the display on the
-next server tick. Changes made by hoppers, commands, or other plugins are also
-reconciled automatically in small batches, so a stale display should correct
-itself within a few seconds without moving an item by hand.
+next server tick. Automated transfers into and out of shops are blocked,
+including owner/admin hoppers and hopper minecarts. Restock shops manually.
+Changes made by commands or other plugins are also reconciled automatically in
+small batches, usually within a few seconds without moving an item by hand.
+Large numbers of loaded shops or a slow server can make this take longer.
 
 Enchanted books and other enchanted products list their enchantments and
 levels. Potions list their localized effects, amplifiers, and durations. Dense
@@ -63,6 +115,10 @@ Editing is free and does not consume another shop slot. It keeps the same
 product, owner, container, and shop type. You can edit only shops you own, and
 the server applies the same item and price rules used during creation.
 
+When the server uses CMI price warnings, changing a normal shop's amount or
+prices can also show a price-check warning after the edit is saved. The warning
+does not reject or undo your change.
+
 If a fixed hologram faces into a wall or across a double chest instead of
 toward the customer aisle, run `/shops edit holograms faceme` and click the
 shop while standing on the side where customers should read it. Both the text
@@ -74,12 +130,37 @@ exact `north`, `south`, `east`, or `west` direction. Use
 
 By default, right-click buys from a shop and left-click sells to it. The server can invert those controls. Sneak while clicking to trade up to one full item stack instead of the shop's normal bundle size. A shop cannot complete a trade when the buyer, vendor, container, or inventory lacks the required money, items, or space.
 
+Wait for the result of a trade before clicking again. Stay close to the same
+shop and keep your inventory available. ShopChest checks your permissions,
+the offer and available stock again before payment. A cancelled purchase
+moves no money. If a delivery fails after payment, look for a confirmed refund
+or a trade reference. Give that reference to staff and wait for them to check
+the trade before trying again.
+
 The default setup charges 5 economy units to create a normal shop and allows 5 normal shops per player. Server ranks and configuration may change both values. Admin shops are not counted toward player limits and have unlimited stock and funds.
+
+### Buying with 1MB AutoSell
+
+From ShopChest build 798, buying checks that your 1MB Library AutoSell is off
+before charging you or moving items. This prevents eligible purchases from
+being sold by AutoSell afterward. If AutoSell is on, you see:
+
+> You cannot buy this while AutoSell is on. Run `/autosell toggle` to turn it off first.
+
+Run `/autosell toggle`, confirm AutoSell says it is off, then click the shop
+again. ShopChest does not turn it off for you. The check also applies to admin
+shops, sneaking stack purchases, and confirmation clicks. You can still sell
+items to shops while AutoSell is on.
+
+If AutoSell is finishing a save or sale, wait briefly and retry the purchase.
+You have not been charged. If the message says its safety check is unavailable,
+contact staff. Once AutoSell is off, do not toggle it again just to retry buying.
 
 ## Find Shops and Browse Storefronts
 
-Use an exact base item name to find normal player shops that currently have at
-least one complete bundle available:
+Use an exact base item name to find eligible normal player shops selling that
+material. Results include shops with verified stock and unloaded shops whose
+stock has not yet been checked:
 
 ```text
 /shops search stone_bricks
@@ -93,12 +174,19 @@ Item metadata is still respected when stock is counted, so a shop is in stock
 only when its container holds its exact configured item variant and full bundle
 amount.
 
-Results show four shops per page with bundle price, unit price, available full
-bundles, storefront, and coordinates. Only in-stock results are listed. A
-summary also mentions matching shops that are out of stock or could not be
-checked because their chunks are unloaded. ShopChest does not load chunks for a
-search. Admin shops, suspended storefronts, and shops that only buy items from
+Results show four shops per page with bundle price, unit price, storefront, and
+coordinates. Shops with verified stock appear first and show their available
+full bundles. A database-known offer whose chunk is unloaded still appears with
+a yellow `STOCK UNCHECKED` label and a message explaining that visiting will
+load the chunk and verify current stock. The listing and price are known, but
+ShopChest does not pretend the unseen chest inventory is current and never
+force-loads it for search. Confirmed out-of-stock shops are summarized but not
+listed. Admin shops, suspended storefronts, and shops that only buy items from
 customers are not search results.
+
+By default, public discovery includes only shops inside the server's
+`/warp shops` marketplace region. Shops elsewhere can still trade, but do not
+appear in public profiles or search unless staff enable a wider discovery scope.
 
 If an item cannot be resolved, ShopChest may show up to three clickable exact
 material suggestions that are actually present in the public shop catalogue.
@@ -129,7 +217,8 @@ fresher stock check.
 
 A Storefront Profile describes the seller, while the underlying shop records
 continue to manage products, prices, stock, and locations. Create at least one
-normal shop, then set any of these optional plain-text fields:
+normal shop eligible for public discovery, then set any of these optional
+plain-text fields:
 
 ```text
 /shops profile set name JahLion's special gear shop!
@@ -149,9 +238,9 @@ listing:
 
 ```text
 /shops profile
-/shops profile JahLion
-/shops profile JahLion shops 2
-/shops profile 00000000-0000-0000-0000-000000000000
+/shops profile shopowner JahLion
+/shops profile shopowner JahLion shops 2
+/shops profile shopowner 00000000-0000-0000-0000-000000000000
 ```
 
 The overview summarizes how many public shops sell to players and buy from
@@ -174,13 +263,78 @@ support it. Only your eligible normal shops that sell to customers can be
 featured. Remove a field without affecting the others with, for example,
 `/shops profile clear description`.
 
+## Place Your Storefront Display
+
+Once you have an eligible normal shop, you can turn one Ender Chest into the
+anchor for your persistent Storefront Display:
+
+```text
+/shops profile display create
+```
+
+Right-click the chosen Ender Chest within 15 seconds. Leave the block directly
+above it empty. The panel shows your Storefront Profile name, owner name,
+advertisement wrapped across up to two lines, bounded description and
+directions, and live counts for shops selling to and buying from players. Its
+wider Ender Chest-only panel uses the server's shop-hologram theme at a smaller
+size and faces each viewer. A slowly rotating End Crystal item marks the panel
+from a distance. As a player approaches, a soft aqua particle orbit becomes denser
+around the chest and remains distinct from its native purple particles. These
+are visual-only display effects: no live End Crystal entity is spawned, so it
+cannot explode, drop, or interact with the world.
+
+Right-click anywhere on the visible profile panel to open the same public view
+as `/shops profile shopowner <owner>`. This still requires the normal
+`shopchest.profile` permission. By default, a server-enforced three-second
+cooldown applies per viewer across all Storefront Displays; extra rapid clicks
+are ignored silently.
+
+The Ender Chest is only a display anchor. It remains an ordinary personal Ender
+Chest, is never a tradable Shop inventory, does not consume a normal-shop slot,
+and is unrelated to paid storefront advertisements. Each player may have
+exactly one Storefront Display, so choose the location carefully. Check or
+remove it with:
+
+```text
+/shops profile display status
+/shops profile display remove
+```
+
+Removing the display does not break the Ender Chest. Breaking the Ender Chest
+through an otherwise permitted block break removes the display and releases
+the one-display allowance. Its text disappears while the storefront is staff
+suspended, when the chunk is unloaded, or while the block above is obstructed;
+the saved anchor returns automatically when those temporary conditions clear.
+The landmark item is only sent to nearby players, and the orbit particles are
+sent separately to each nearby viewer. Neither effect force-loads the chunk.
+
 ## Advertise Your Storefront
 
 Storefront advertising uses AFK Shrine Tokens earned through `/afkshrine`
 trades. With the default beta settings, one Advertising Pass costs 5 exact
 tokens, lasts 7 days, and includes 3 successful public broadcasts. Passes do
 not stack, a seller can broadcast at most once every 24 hours, and the whole
-server waits at least 30 minutes between advertisements.
+server waits at least 30 minutes between advertisements. An advertisement runs
+only while at least 16 players are online and at least half are non-AFK according
+to CMI: 8 active players at 16 online, 9 at 17, and so on. With a smaller or
+unverified audience it waits without spending the reserved broadcast.
+
+By default, you must also be online. The advertising menu has an **Allow ads
+while offline** toggle, also available through `/shops advertise offline on`.
+Use `off` to require your presence again. This choice is saved for your account;
+allowing offline ads never bypasses the audience, stock or cooldown requirements.
+
+The pass has a firm one-week deadline. Every unused broadcast, including a
+waiting request, becomes a saved **Advertising Credit** when the window ends.
+If one of three broadcasts ran, you retain two credits. Credits do not expire
+while saved and are separate from physical AFK Shrine Tokens.
+
+Rebuild or restock your storefront, then choose **Use saved credits** in the
+advertising menu or preview `/shops advertise credits`. Confirming starts a new
+week using your saved allowance, up to three broadcasts with the default
+settings. Two credits give two broadcasts, not a new set of three. Extra credits
+remain saved, and your existing owner cooldown is preserved. No new tokens are
+charged. Unused credits can carry forward again after that week.
 
 Start with `/shops advertise`. The command shows the pass or queue state and
 clickable previews. A purchase preview never charges automatically: its
@@ -194,6 +348,9 @@ one durable queued request.
 /shops advertise pass
 /shops advertise status
 /shops advertise cancel
+/shops advertise credits
+/shops advertise offline on
+/shops advertise offline off
 ```
 
 The primary Featured Listing must have one complete exact bundle in stock when
@@ -201,21 +358,28 @@ you queue the advertisement and is checked again before broadcast. A temporarily
 out-of-stock primary listing waits in the queue; an invalid or expired request
 closes without spending its reserved broadcast. Cancelling a waiting request
 returns the reservation to the pass. Only a successful broadcast consumes one
-of the three uses.
+of the three uses. If a committed advertisement is withheld before sending
+because eligibility changed, its allowance is returned as one saved credit.
+`/shops advertise status` shows saved credits, your offline preference, the
+online audience and active-player requirement.
 
 An advertisement sends online players a title, subtitle, chat message,
-configured sound, clickable storefront profile, and `/warp shops` link. Its
-text uses the storefront advertisement line first, then the description, then
-a neutral fallback.
+configured sound, and a clickable storefront profile. It includes a
+`/warp shops` link when the primary listing is at the marketplace. The message uses
+the storefront advertisement line first, then the description, then a neutral
+fallback.
 
 Only items that exactly match the administrator-captured AFK Shrine Token count
 toward a purchase. Plain or renamed dyes and copied name/lore lookalikes are not
-accepted. If pass delivery fails after tokens are removed, ShopChest restores
-the exact removed items before allowing another purchase attempt.
+accepted. If a purchase is interrupted, ShopChest uses the saved transaction to
+finish pass delivery or return the exact tokens. If recovery needs staff help,
+follow the status message before attempting another purchase.
 
 ## Commands
 
-- `/shops` or `/shops help` - Show the player commands available to you. Permitted staff actions appear in a separate section.
+- `/shops` - Open your shop dashboard.
+- `/shops menu` - Open the targeted shop's details, or your dashboard when no shop is targeted.
+- `/shops help` - Show the player commands available to you. Permitted staff actions appear in a separate section.
 - `/shops info` - Show a short introduction, numbered creation instructions, the installed version, and clickable links to your shop health and this guide.
 - `/shops create <amount> <buy-price> <sell-price>` - Prepare a shop using the held item, then click a supported container within 15 seconds.
 - `/shops edit <amount|buy|sell> <value>` - Change one setting, then click one of your shops within 15 seconds.
@@ -223,23 +387,25 @@ the exact removed items before allowing another purchase attempt.
 - `/shops limits` - Show used and available normal-shop slots.
 - `/shops list [page]` - List every shop you created and summarize how many are ready, need attention, are out of stock, full, blocked, unavailable, or unchecked. Hover a compact row for its prices, stock, type, world, and coordinates. Known problem shops are marked `[Out of stock]`, `[Full]`, `[Blocked]`, or `[Unavailable]`; distant unloaded shops remain unchecked rather than being treated as broken. The locations are informational and do not teleport you.
 - `/shops recent [page]` - Review recent purchases and sales, including trades at your normal shops and the money you earned or spent. Hover a compact trade row for its date, per-item price, and shop location. History is available only for trades recorded by the server.
-- `/shops search <item> [page]` - Find in-stock normal player shops selling an exact base material, four per page.
-- `/shops profile [player|uuid] [shops [page]]` - View a seller's Storefront Profile and scoped public shops.
+- `/shops search <item> [page]` - Find normal player offers for an exact base material, four per page; unloaded shop stock is clearly marked unchecked.
+- `/shops profile [shops [page]]` - View your Storefront Profile and scoped public shops.
+- `/shops profile shopowner <player|uuid> [shops [page]]` - View another seller's Storefront Profile and scoped public shops; player names are suggested after `shopowner`.
 - `/shops profile set <name|advertisement|description|location> <text>` - Set one public profile field.
 - `/shops profile clear <field>` - Clear one public profile field.
 - `/shops profile featured <add|remove> <shop-id>` - Manage up to three ordered Featured Listings; use `featured clear` to remove all.
+- `/shops profile display <create|remove|status>` - Place, remove, or inspect your one persistent Ender Chest-anchored Storefront Display.
 - `/shops advertise` - Open the Advertising Pass, preview, and queue dashboard.
 - `/shops advertise status` - Show the active pass, remaining broadcasts, cooldown, and open request.
 - `/shops advertise cancel` - Cancel a waiting request and return its reserved broadcast.
-
-When recorded trades changed your shop balance while you were offline, joining
-shows a compact revenue summary. Hover **View recent trades** for its action and
-click it to run `/shops recent`.
 - `/shops inspect` - Inspect the shop you are looking at immediately. If none is in sight, click one within 15 seconds. Shop owners and staff can also see its unique shop ID. `/shops info shop` is a compatibility alias.
 - `/shops open` - Enter open mode, then click one of your shops within 15 seconds.
 - `/shops remove` - Enter removal mode, then click one of your shops within 15 seconds.
 
 The server may configure a different main command, but `/shops` is the default.
+
+When recorded trades changed your shop balance while you were offline, joining
+shows a compact revenue summary. Hover **View recent trades** for its action and
+click it to run `/shops recent`.
 
 ## Permissions and Rank Requirements
 
@@ -250,9 +416,10 @@ Shop creation, buying, and selling are available to everyone by default. Opening
 - Normal shop creation costs 5 by default. The actual charge is shown by the server's economy formatting.
 - The default limit is 5 normal shops. `/shops limits` shows the value that applies to you.
 - The fallback click step after create, inspect, open, or remove expires after 15 seconds.
+- Storefront Display placement also expires after 15 seconds, and each player may own exactly one display.
 - There is no recurring shop fee or reward in ShopChest.
 - Creation refunds are disabled by default. When enabled, only the creator receives the configured current creation price after removing their own shop.
-- A second click may be required for a purchase or sale when confirmation is enabled.
+- A matching second click within 60 seconds may be required for a purchase or sale when confirmation is enabled. Changing direction, terms, product, or normal-versus-stack mode prompts again.
 
 ## Important Notes
 
@@ -274,5 +441,6 @@ For command syntax, permissions, configuration, and troubleshooting, see the
 
 ## Reference Links
 
+- [Staff and technical reference](/staff-reference/custom-server-plugins/shopchest/)
 - [Technical overview](https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/shopchest/README.md)
 - [Technical documentation folder](https://github.com/mrfdev/1MB-Plugins-Docs/tree/main/project-docs/shopchest/docs/)

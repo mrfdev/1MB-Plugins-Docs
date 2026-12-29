@@ -17,7 +17,7 @@ These are standalone plugins built specifically for 1MoreBlock outside the share
     <tr>
       <td><a href="./1mb-shopgui-plus/">1MB Shop</a></td>
       <td>Browse and buy approved vanilla survival items through the 1MoreBlock /buy menu.</td>
-      <td><code>/buy</code>, <code>/buy info</code>, <code>/buy help [page]</code>, <code>/buy search &lt;query&gt; [page]</code>, <a href="./1mb-shopgui-plus/">+3 more</a></td>
+      <td><code>/buy</code>, <code>/buy info</code>, <code>/buy help [page]</code>, <code>/buy search [query] [page]</code>, <a href="./1mb-shopgui-plus/">+7 more</a></td>
     </tr>
     <tr>
       <td><a href="./1mb-xrayhunter/">1MB-XRayHunter</a></td>
@@ -26,7 +26,7 @@ These are standalone plugins built specifically for 1MoreBlock outside the share
     </tr>
     <tr>
       <td><a href="./antipopup/">AntiPopup</a></td>
-      <td>Hide Minecraft's unsafe-server login popup for native Paper 26.2 players.</td>
+      <td>Hides the unsafe-server login popup for eligible Java clients on Paper 26.4.1.</td>
       <td>No general player command.</td>
     </tr>
     <tr>
@@ -57,32 +57,32 @@ These are standalone plugins built specifically for 1MoreBlock outside the share
     <tr>
       <td><a href="./maphide/">1MB-MapHide</a></td>
       <td>Lets players control whether their live BlueMap marker is visible.</td>
-      <td><code>/map hide</code>, <code>/bmpc</code>, <code>/bmpc toggle</code>, <code>/bmpc show</code>, <a href="./maphide/">+3 more</a></td>
+      <td><code>/map hide</code>, <code>/bmpc</code>, <code>/bmpc toggle</code>, <code>/bmpc show</code>, <a href="./maphide/">+4 more</a></td>
     </tr>
     <tr>
       <td><a href="./mcmmo-discord-alerts/">mcMMO Discord Alerts</a></td>
-      <td>Announces 1MoreBlock mcMMO power-level milestones in Discord with compact skill summaries.</td>
+      <td>Celebrates mcMMO progress in Discord with top skills every 25 power levels, full profiles every 100 and gold cards every 1,000.</td>
       <td><code>/mcstats</code></td>
     </tr>
     <tr>
       <td><a href="./mcmmo-more/">1MB mcMMO More</a></td>
       <td>Adds 1MoreBlock-owned grindable skills alongside mcMMO without patching mcMMO itself.</td>
-      <td><code>/mcmmore</code>, <code>/mcmmore info</code>, <code>/mcmmore stats</code>, <code>/mcmmore skills</code>, <a href="./mcmmo-more/">+9 more</a></td>
+      <td><code>/mcmmore</code>, <code>/mcmmore info</code>, <code>/mcmmore stats</code>, <code>/mcmmore skills</code>, <a href="./mcmmo-more/">+10 more</a></td>
     </tr>
     <tr>
       <td><a href="./plotmarkers/">PlotMarkers</a></td>
       <td>Shows PlotSquared plot owners and boundaries on BlueMap.</td>
-      <td><code>/plotmarkers</code>, <code>/plotmarkers info</code></td>
+      <td><code>/plotmarkers</code>, <code>/plotmarkers info</code>, <code>/plotmarkers version</code>, <code>/plotmarkers status</code></td>
     </tr>
     <tr>
       <td><a href="./shopchest/">ShopChest</a></td>
       <td>Create container shops, searchable storefront profiles, and player marketplace advertisements.</td>
-      <td><code>/shops</code>, <code>/shops help</code>, <code>/shops info</code>, <code>/shops create &lt;amount&gt; &lt;buy-price&gt; &lt;sell-price&gt;</code>, <a href="./shopchest/">+16 more</a></td>
+      <td><code>/shops</code>, <code>/shops menu</code>, <code>/shops help</code>, <code>/shops info</code>, <a href="./shopchest/">+19 more</a></td>
     </tr>
     <tr>
       <td><a href="./xmas-tree/">XMas Tree</a></td>
       <td>Plant, grow, and celebrate upgradeable Christmas trees with presents, streaks, milestones, and preserved legacy event trees.</td>
-      <td><code>/xmastree</code>, <code>/xmastree help</code>, <code>/xmastree info</code>, <code>/xmastree journal</code>, <a href="./xmas-tree/">+4 more</a></td>
+      <td><code>/xmastree</code>, <code>/xmastree help</code>, <code>/xmastree info</code>, <code>/xmastree menu</code>, <a href="./xmas-tree/">+6 more</a></td>
     </tr>
     <tr>
       <td><a href="./xrayheuristics/">1MB XRayHeuristics</a></td>

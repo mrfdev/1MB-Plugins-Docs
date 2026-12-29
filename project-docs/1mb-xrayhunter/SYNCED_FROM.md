@@ -5,12 +5,11 @@ This namespace is a public documentation-only copy from the source project regis
 - Project: `1MB-XRayHunter`
 - Project id: `1mb-xrayhunter`
 - Source repository: `mrfdev/XRayHunter`
-- Source commit: `f9b4785`
+- Source commit: `2612a5c`
 - Source state: `clean`
-- Public README source: `README.md`
-- Copied files: public `README.md` and `docs/`
-- Source-declared private docs exclusions: `docs/agents`
-- Public-repository required private docs exclusions: `docs/agents`
+- Public README source: `docs/public-readme.md`
+- Copied files: reviewed public guides and selected sections only
+- Required private exclusions checked: 9
 - Excluded on purpose: source code, jars, servers, databases, task logs, and internal checklists
 
 Only `project-docs/1mb-xrayhunter/` is replaced when this source is synchronized. Other project namespaces remain untouched.

@@ -1,36 +1,17 @@
 # 1MB-XRayHunter Integrations
 
-## Required Integration
-
-### CoreProtect
-
-1MB-XRayHunter is a CoreProtect add-on. It does not maintain its own mining history database. Instead, it reads CoreProtect block-break history and uses that data to produce suspicious-mining rankings and cached detail pages.
-
-Verified integration surface in this branch:
-
-- `CoreProtect.getAPI()`
-- `CoreProtectAPI.APIVersion()`
-- direct CoreProtect database lookups used by the plugin
-- lazy player detail loading against the CoreProtect database
-
-Maintained compatibility target:
-
-- CoreProtect `24.0-dev1`
-- CoreProtect API `12`
-
-Runtime notes:
-
-- The plugin also keeps a broader runtime acceptance gate for some older CoreProtect API values.
-- The documented support target for this maintained branch is still API `11` or `12`.
-
 ## Server Platform
 
 - Required platform family: Paper
-- Server/API target: Paper `26.2`
-- Compile version: Paper API `26.2.build.84-stable`
+- Server/API target: Paper `26.3`
+- Compile version: Paper API `26.3.build.175-stable`
 - Release channel: `STABLE`
-- Declared plugin API version: `26.2`
+- Declared plugin API version: `26.3`
 - Java target: `25`
+- Gradle and compiler JDK: installed Oracle `25`, compiling all sources with `--release 25`
+- Automated tests, forked test JVMs and maintained development server: installed Oracle `27`
+
+The launchers resolve installed homes dynamically with `/usr/libexec/java_home -F -v 25` and `-v 27`, then validate the actual major versions and Oracle vendor. See the build workflow for installed-home overrides and the current verification record for the exact installations tested. Earlier patch versions in dated reports remain historical evidence.
 
 ## World And Archive Scope
 
@@ -42,7 +23,7 @@ The plugin can query:
 
 Large archive behavior:
 
-- uses batched aggregate lookups for wide scans
+- uses batched aggregate queries for wide lookups
 - reuses a temporary in-memory summary cache for repeated archive queries
 - loads player detail data lazily instead of keeping every event from the first pass
 

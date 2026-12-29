@@ -7,7 +7,36 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/1MB-ShopGuiPlus",
-      "defaultSource": "../1MB-ShopGuiPlus"
+      "defaultSource": "../1MB-ShopGuiPlus",
+      "publicFiles": {
+        "docs/catalogue/price-catalogue.csv": "full",
+        "docs/catalogue/price-catalogue.json": "full",
+        "docs/commands.md": [
+          "# 1MB Shop command reference",
+          "Players",
+          "Staff status and diagnostics",
+          "Caps, listing limits, and statistics",
+          "Sales and price tools"
+        ],
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/staff-guide.md": [
+          "# 1MB Shop staff operations",
+          "First checks",
+          "Catalogue policy",
+          "Daily caps",
+          "Purchase statistics",
+          "Listing limits and sales",
+          "Explaining a price"
+        ],
+        "docs/technical-overview.md": [
+          "# 1MB Shop technical overview",
+          "Supported platform",
+          "Product scope",
+          "Presentation"
+        ]
+      }
     },
     {
       "id": "1mb-xrayhunter",
@@ -17,8 +46,39 @@
       "repository": "mrfdev/XRayHunter",
       "defaultSource": "../XRayHunter",
       "requiredPrivateDocs": [
-        "agents"
-      ]
+        "adr",
+        "agents",
+        "architecture.md",
+        "build.md",
+        "coreprotect-25-verification.md",
+        "jdk-runtime-verification.md",
+        "paper-26.2-baseline.md",
+        "paper-26.3-alpha-verification.md",
+        "paper-26.3-verification.md"
+      ],
+      "publicFiles": {
+        "docs/commands.md": "full",
+        "docs/configuration.md": [
+          "Reload Behavior",
+          "Normalization Notes"
+        ],
+        "docs/installation.md": [
+          "Requirements",
+          "Installing The Release Jar",
+          "Updating An Existing Installation",
+          "First-Run Readiness Checks"
+        ],
+        "docs/integrations.md": [
+          "Server Platform",
+          "World And Archive Scope",
+          "Other Integrations"
+        ],
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/public-readme.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     },
     {
       "id": "antipopup",
@@ -29,7 +89,24 @@
       "defaultSource": "../1MB-AntiPopup",
       "requiredPrivateDocs": [
         "agents"
-      ]
+      ],
+      "publicFiles": {
+        "README.md": [
+          "Behavior"
+        ],
+        "docs/integrations.md": [
+          "Java login",
+          "Client validation",
+          "Optional bridges"
+        ],
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": [
+          "Startup fails",
+          "The popup returns",
+          "Chat appears to be missing",
+          "Commands or settings are absent"
+        ]
+      }
     },
     {
       "id": "bookexport",
@@ -37,7 +114,42 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/1MB-CMI-BookExport",
-      "defaultSource": "../BookExport"
+      "defaultSource": "../BookExport",
+      "publicFiles": {
+        "README.md": [
+          "From book to publication",
+          "Feature introduction",
+          "Features",
+          "Requirements and optional integrations",
+          "Admin-player quick start"
+        ],
+        "docs/commands.md": [
+          "Author and Public Commands",
+          "File Lists",
+          "Status, Reload, and Diagnostics",
+          "Console and Completion Notes"
+        ],
+        "docs/configuration.md": "full",
+        "docs/installation.md": [
+          "Requirements",
+          "Clean installation",
+          "Updating an existing installation",
+          "Permissions before use",
+          "Readiness checks",
+          "After publication"
+        ],
+        "docs/integrations.md": "full",
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": [
+          "Startup and installation",
+          "Book and export problems",
+          "Staging and review",
+          "CMI and placeholder output",
+          "Collecting safe diagnostics"
+        ]
+      }
     },
     {
       "id": "cmi-api",
@@ -107,7 +219,36 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfloris/1MB-CoreProtect-AntiXray",
-      "defaultSource": "../1MB-CoreProtect-AntiXray"
+      "defaultSource": "../1MB-CoreProtect-AntiXray",
+      "publicFiles": {
+        "README.md": [
+          "# 1MB-AntiXRay",
+          "Commands",
+          "Permissions",
+          "Reading The Output",
+          "Credits"
+        ],
+        "docs/commands.md": "full",
+        "docs/configuration.md": [
+          "Startup",
+          "Queue",
+          "Reports and Display",
+          "Console Report",
+          "In-Game Report",
+          "Command-Driven Config Edits"
+        ],
+        "docs/installation.md": [
+          "Requirements",
+          "Fresh Install",
+          "Updating",
+          "Files Created by the Plugin",
+          "Compatibility Notes"
+        ],
+        "docs/integrations.md": "full",
+        "docs/permissions.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     },
     {
       "id": "eventfloaties",
@@ -115,7 +256,59 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/1MB-EventFloaties",
-      "defaultSource": "../EventFloaties"
+      "defaultSource": "../EventFloaties",
+      "publicFiles": {
+        "README.md": [
+          "Player Instructions",
+          "Player Commands",
+          "PlaceholderAPI",
+          "Cooldowns"
+        ],
+        "docs/commands.md": [
+          "Player Commands",
+          "Admin Commands",
+          "Examples"
+        ],
+        "docs/configuration.md": [
+          "`event`",
+          "`scanner`",
+          "Inspection Tile Environment Rules",
+          "`token`",
+          "`messages`"
+        ],
+        "docs/floatie-book-text.md": "full",
+        "docs/installation.md": [
+          "Requirements",
+          "Install",
+          "Update",
+          "Data Files"
+        ],
+        "docs/integrations.md": [
+          "Paper",
+          "PlaceholderAPI",
+          "CMI and CMILib",
+          "Inventory protection",
+          "WorldEdit or FAWE",
+          "Seasonal Event Plugins",
+          "Token Trading"
+        ],
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": [
+          "`/floatie` says the event is not live",
+          "Player needs a token",
+          "Build is close but not complete",
+          "Water or beach floatie fails",
+          "Player cannot claim in a world",
+          "Reward did not arrive",
+          "A build was already claimed",
+          "Commands do not tab-complete as expected",
+          "Placeholder returns `0` or appears as text",
+          "Blueprint changes did not apply",
+          "Auto-Detection Chooses The Wrong Floatie"
+        ]
+      }
     },
     {
       "id": "headdisplays",
@@ -123,7 +316,21 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "not-published",
-      "defaultSource": "../HeadDisplays"
+      "defaultSource": "../HeadDisplays",
+      "publicFiles": {
+        "README.md": [
+          "What It Does",
+          "Important Limitations"
+        ],
+        "docs/commands.md": "full",
+        "docs/configuration.md": "full",
+        "docs/installation.md": "full",
+        "docs/integrations.md": "full",
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     },
     {
       "id": "lootbox",
@@ -131,7 +338,26 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/1MB-LootChest",
-      "defaultSource": "../Floodgate"
+      "defaultSource": "../Floodgate",
+      "publicFiles": {
+        "README.md": [
+          "# Lootbox",
+          "Features",
+          "Administrative Quick Start",
+          "Privacy"
+        ],
+        "docs/commands.md": "full",
+        "docs/configuration.md": "full",
+        "docs/installation.md": [
+          "Requirements",
+          "Fresh Installation",
+          "Updating"
+        ],
+        "docs/integrations.md": "full",
+        "docs/permissions.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     },
     {
       "id": "maphide",
@@ -139,7 +365,32 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/1MB-MapHide",
-      "defaultSource": "../1MB-MapHide"
+      "defaultSource": "../1MB-MapHide",
+      "publicFiles": {
+        "README.md": [
+          "# 1MB-MapHide",
+          "Supported Servers",
+          "Configuration",
+          "Commands",
+          "Permissions",
+          "Placeholders",
+          "Credits"
+        ],
+        "docs/commands.md": "full",
+        "docs/configuration.md": "full",
+        "docs/installation.md": [
+          "Requirements",
+          "Runtime Dependencies",
+          "Install",
+          "Update",
+          "Readiness Check"
+        ],
+        "docs/integrations.md": "full",
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     },
     {
       "id": "mcmmo-discord-alerts",
@@ -147,7 +398,32 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "not-published",
-      "defaultSource": "../mcMMODiscordAlert"
+      "defaultSource": "../mcMMODiscordAlert",
+      "publicFiles": {
+        "README.md": [
+          "What This Provides",
+          "mcMMO Alert Behavior"
+        ],
+        "docs/commands.md": "full",
+        "docs/configuration.md": "full",
+        "docs/installation.md": [
+          "Requirements",
+          "Prepare the block",
+          "Validate changes locally"
+        ],
+        "docs/integrations.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": [
+          "DiscordSRV Warns About Simple Class Names",
+          "The Alert Does Not Fire",
+          "The Full Profile Is Missing",
+          "Two Cards Appear at the Same Milestone",
+          "Emotes Show As Raw Text",
+          "Webhook Avatar Is Missing",
+          "SpEL Errors When The Event Fires"
+        ]
+      }
     },
     {
       "id": "mcmmo-more",
@@ -155,7 +431,59 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/1MB-mcMMO-Skills",
-      "defaultSource": "../1MB-mcMMO-Skills"
+      "defaultSource": "../1MB-mcMMO-Skills",
+      "publicFiles": {
+        "README.md": [
+          "Current MVP",
+          "Relationship To mcMMO",
+          "Commands",
+          "Permissions",
+          "Perks",
+          "Eligibility",
+          "Placeholders"
+        ],
+        "docs/commands.md": "full",
+        "docs/configuration.md": [
+          "Files",
+          "Main Config Sections",
+          "Skill Model",
+          "Presence Active Play",
+          "Runtime Editing"
+        ],
+        "docs/installation.md": [
+          "Requirements",
+          "Install",
+          "Update"
+        ],
+        "docs/integrations.md": "full",
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/plugins/mcmmomore.md": [
+          "mcMMO Relationship",
+          "Commands",
+          "Permissions",
+          "Current Skills",
+          "Perks",
+          "Conversion",
+          "Eligibility",
+          "Presence Active Play",
+          "Visuals",
+          "Milestone Effects",
+          "Integrations",
+          "Placeholders"
+        ],
+        "docs/troubleshooting.md": [
+          "Start Here",
+          "Players Do Not Earn XP",
+          "Presence Does Not Award XP",
+          "`/mcstats` Does Not Show These Skills",
+          "`/mctop` Does Not Show These Skills",
+          "Conversion Is Disabled",
+          "PlaceholderAPI Values Are Empty",
+          "Missing Defaults Warning"
+        ]
+      }
     },
     {
       "id": "plotmarkers",
@@ -163,7 +491,24 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/PlotMarkers",
-      "defaultSource": "../PlotMarkers"
+      "defaultSource": "../PlotMarkers",
+      "requiredPrivateDocs": [
+        "agents",
+        "releases",
+        "testing.md"
+      ],
+      "publicFiles": {
+        "docs/commands.md": "full",
+        "docs/configuration.md": "full",
+        "docs/installation.md": [
+          "Requirements",
+          "Deployment target"
+        ],
+        "docs/integrations.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/public-readme.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     },
     {
       "id": "shopchest",
@@ -175,7 +520,31 @@
       "requiredPrivateDocs": [
         "adr",
         "agents"
-      ]
+      ],
+      "publicFiles": {
+        "docs/catalogue/README.md": "full",
+        "docs/catalogue/marketplace-snapshot.csv": "full",
+        "docs/catalogue/marketplace-snapshot.json": "full",
+        "docs/commands.md": "full",
+        "docs/configuration.md": "full",
+        "docs/installation.md": [
+          "Requirements",
+          "Fresh Installation",
+          "Updating",
+          "Compatibility Policy"
+        ],
+        "docs/integrations.md": "full",
+        "docs/marketplace-snapshot.md": [
+          "# Marketplace Snapshot Export",
+          "What the Snapshot Means",
+          "Public Data Boundary"
+        ],
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/public-readme.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     },
     {
       "id": "xmas-tree",
@@ -186,7 +555,40 @@
       "defaultSource": "../XMasTree",
       "requiredPrivateDocs": [
         "agents"
-      ]
+      ],
+      "publicFiles": {
+        "README.md": [
+          "Features",
+          "Player flow",
+          "Permissions"
+        ],
+        "docs/README.md": "full",
+        "docs/commands.md": [
+          "Player Commands",
+          "Gift Management"
+        ],
+        "docs/configuration.md": "full",
+        "docs/installation.md": [
+          "Target Environment",
+          "Install"
+        ],
+        "docs/integrations.md": [
+          "1MB Library AutoSell",
+          "PlaceholderAPI",
+          "LuckPerms",
+          "Paper API"
+        ],
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": [
+          "The Tree Will Not Grow",
+          "Presents Do Not Spawn",
+          "Present Rewards Look Wrong",
+          "Placeholder Values Are Empty",
+          "Config Changes Did Not Apply"
+        ]
+      }
     },
     {
       "id": "xrayheuristics",
@@ -194,7 +596,45 @@
       "category": "custom-server-plugin",
       "adapter": "manifest",
       "repository": "mrfdev/AntiXrayHeuristics",
-      "defaultSource": "../AntiXrayHeuristics"
+      "defaultSource": "../AntiXrayHeuristics",
+      "publicFiles": {
+        "README.md": [
+          "Technical Overview",
+          "Commands",
+          "Permissions",
+          "Placeholders",
+          "Ore Coverage",
+          "Credits"
+        ],
+        "docs/commands.md": [
+          "Command Reference",
+          "Command Behavior Notes"
+        ],
+        "docs/configuration.md": [
+          "# Configuration",
+          "Reload Behavior",
+          "Tools and GUI Keys",
+          "Generated Companion Files"
+        ],
+        "docs/installation.md": [
+          "Requirements",
+          "Install On A Server",
+          "First-Run Output And Files",
+          "Recommended Readiness Checks",
+          "Updates"
+        ],
+        "docs/integrations.md": [
+          "Required Integration",
+          "Optional Storage Integration",
+          "Permissions Integration",
+          "Placeholder Integration",
+          "Paper / Java Compatibility Metadata"
+        ],
+        "docs/permissions.md": "full",
+        "docs/placeholders.md": "full",
+        "docs/player-guide.md": "full",
+        "docs/troubleshooting.md": "full"
+      }
     }
   ]
 }

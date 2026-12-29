@@ -4,23 +4,56 @@ Lootbox stores global behavior in `plugins/LootChest/config.yml`, translatable
 messages and menu labels in `lang.yml`, and persistent Lootbox definitions in
 `data.yml`. The folder name remains `LootChest` for update compatibility.
 
-Lootbox owns these files directly through Paper's YAML API. Existing files are
-never replaced during a normal startup, and missing defaults are added without
-overwriting local values. Saves use ordered atomic file replacement. On clean
+Lootbox manages these files through Paper's YAML API. A new installation
+starts with the packaged defaults. Upgrades preserve existing settings and
+apply targeted migrations. A minimal existing file can omit settings that
+are enabled on a fresh install. Check `RemoveEmptyChests`,
+`Destroy_Naturally_Instead_Of_Removing_Chest` and
+`PreventHopperPlacingUnderLootChest` explicitly when comparing fixtures.
+Saves use ordered atomic file replacement. On clean
 shutdown, `data.yml` is copied to the existing numbered `backups/` format and
-the newest ten backups are retained. If `data.yml` is invalid, the damaged file
-is preserved as `data.yml.invalid-<timestamp>` before the newest valid numbered
-backup is restored.
+the newest ten backups are retained. If `data.yml` cannot be parsed or its
+top-level `chests` section is unusable, the damaged document is preserved as
+`data.yml.invalid-<timestamp>` before the newest usable numbered backup is
+restored.
+
+A child definition that Paper's YAML loader can deserialize, but that fails the
+per-chest schema, does not trigger whole-file recovery because restoring a backup
+could roll back unrelated valid Lootboxes. Lootbox instead preserves that child
+in `data.yml`, excludes it from runtime activation, loads valid siblings, and
+reports each rejected field at startup and through `/lc audit [name]`. Automatic
+saved-data migrations also skip rejected children. A broken YAML document or a
+Bukkit object that cannot be deserialized is still a document-level load failure.
+
+## Paper 26.4.1 compatibility
+
+Existing configuration, permissions, player identities and the named-world YAML
+format remain in place. The exact stock 26.2, 26.3 and 26.4 help headings
+migrate to 26.4.1. The new `RewardDeliveryFailed` key is added only when absent.
+Tooltip wrapping stays off by default. Display changes apply to menu icons and
+chance previews, leaving editable and delivered items intact.
+
+Saved `SNOWBALL`, `SNOW_SHOVEL` and `ITEM_SNOWBALL` effects display as
+`SNOWFLAKE`. Unknown and typed particles use the configured fallback. Saving,
+copying or restarting preserves the original identifier until an explicit edit.
+The payload-free `FREEZING` effect is available in the particle menu.
+
+Close the contents, chance or respawn menu before reloading. Authorized
+changes are saved on normal close. If another editor replaces a reward or
+changes a displayed value, reopen the editor to work with the current
+state. The existing `SaveDataFileDuringReload` policy still controls reloads.
 
 ## General Settings
 
 | Key | Default | Meaning |
 | --- | --- | --- |
+| `gui.auto-wrap-tooltips` | `false` | Use Minecraft automatic wrapping for Lootbox menu controls and chances previews. Run `/lc reload` and reopen the menu to apply. |
 | `Debug` | `false` | Log verbose Lootbox diagnostic details. |
 | `ConsoleMessages` | `true` | Enable normal plugin startup/status messages. |
 | `Cooldown_Before_Plugin_Start` | `0` | Delay chest loading, in seconds, to allow worlds to load. |
-| `UseHologram` | `true` | Request CMI holograms. They are disabled safely when CMI is unavailable. |
-| `Hologram_distance_to_chest` | `1` | Vertical hologram offset. |
+| `Quiet_Unloaded_Worlds` | `[]` | Suppress per-Lootbox unloaded-world warnings at startup and on ordinary reloads for the listed world names. |
+| `UseHologram` | `true` | Request holograms when CMI and CMILib are enabled and the CMI hologram API is available. Lootbox keeps this preference and retries on reload. |
+| `Hologram_distance_to_chest` | `1` | Extra vertical distance in blocks above the center of the container block. |
 | `RemoveEmptyChests` | `true` | Remove the physical container when it is closed empty. |
 | `RemoveChestAfterFirstOpening` | `false` | Remove the physical container after its first completed opening. |
 | `Destroy_Naturally_Instead_Of_Removing_Chest` | `true` | Drop the container item when a Lootbox is collected or broken. |
@@ -45,6 +78,17 @@ backup is restored.
 Reward contents, chances, respawn time, current/anchor position, random radius,
 hologram text, particle, message toggles, protection, container type, and last reset
 time are stored per Lootbox in `data.yml`.
+
+Saved definitions require a nonblank world name and finite, safe `x`, `y`, and
+`z` anchor coordinates. Loaded-world Y values must also fit that world's build
+height. Inventory slots must resolve unambiguously to `0` through `26` and
+contain serialized Bukkit items. Missing optional legacy fields, empty
+inventories, stale unused chance or inactive random-position entries, unknown
+material names that use the historical `CHEST` fallback, and unknown extra
+fields remain supported. Existing names may contain ordinary spaces for legacy
+compatibility, but new names cannot contain whitespace. Blank names, control
+characters, and periods are rejected because they are unsafe commands or YAML
+paths.
 
 ## Random Spawn Safety
 
@@ -86,25 +130,63 @@ per-chest `fall` values are migrated to `false` when data is saved.
 
 ## Timer and Notifications
 
-`Timer_on_hologram` controls the optional CMI countdown and its MiniMessage format.
-Available timer substitutions are `%Hours`, `%Minutes`, `%Seconds`, `%Hsep`, `%Msep`,
-`%Ssep`, and `%Hologram`.
+Set `Timer_on_hologram.Show_Timer_On_Hologram` to `true` to show the CMI countdown.
+It defaults to `false`. The MiniMessage value in `Timer_on_hologram.Format`
+supports `%Hours`, `%Minutes`, `%Seconds`, `%Hsep`, `%Msep`, `%Ssep`, and
+`%Hologram`.
 
-The supported hologram runtime is CMI `9.8.8.5` with CMILib `1.5.9.9`. When
-either optional dependency is unavailable, Lootbox keeps all non-hologram
-features active and reports the integration state through `/lc info`.
+When either optional dependency is unavailable, Lootbox keeps all non-hologram
+features active and reports the integration state through `/lc info`. See the
+[tested CMI/CMILib pairs](integrations.md#cmi-and-cmilib).
 
-`respawn_notify` controls natural, command, bulk, world-only, and collection
-messages. Notification text supports MiniMessage plus `[Chest]`, `[World]`, `[x]`,
-`[y]`, and `[z]` where the corresponding message path supplies them. Notifications
-are delivered only to players on the current Paper server; this edition has no
-proxy or cross-server broadcast mode.
+`respawn_notify` enables natural, command, bulk, and collection messages by
+default. Set `per_world_message` to `true` to keep natural respawn messages in the
+Lootbox's world. Notification text supports MiniMessage plus `[Chest]`,
+`[World]`, `[x]`, `[y]`, and `[z]` where the corresponding message path
+supplies them. Notifications stay on the current Paper server.
+
+## AutoSell Collection Messages
+
+When `1MB-CMIAPI-AutoSell` is enabled, collection checks apply automatically;
+there is no Lootbox configuration toggle or permission bypass for this guard.
+Customize `AutoSellCannotOpen`, `AutoSellCannotCollect`, `AutoSellBusy`,
+`AutoSellUnavailable`, and `AutoSellGiveBlocked` in `lang.yml`. Missing keys are
+added on upgrade while existing translations are preserved.
+
+Marked ground rewards cannot be collected by hoppers while AutoSell is enabled,
+independently of `PreventHopperPlacingUnderLootChest`. See the
+[integration reference](integrations.md#1mb-library-autosell) for the guard's
+scope and [troubleshooting](troubleshooting.md#autosell-blocks-loot-collection)
+for retry and recovery guidance.
 
 ## Reload and Restart Behavior
 
 Use `/lc reload` for `config.yml`, `lang.yml`, and `data.yml`. It rebuilds the
 particle catalog, recreates its scheduler tasks, and respawns loaded Lootboxes in
-batches. The completion message is sent only after every batch has finished.
+batches. Raw file reads and durable writes run on the file worker; Bukkit item
+decoding and every world operation stay on the server thread. Candidate files
+are decoded without publication, then previously active physical containers are
+removed in batches from full block-state snapshots. An abort restores those
+snapshots without rerolling rewards and preserves the exact disk candidate as
+`data.yml.reload-aborted-*.yml`. Candidate objects are published only after the
+disk commit succeeds. Successful but degraded reloads report rejected, deferred,
+and failed counts and point operators to `/lc audit`. The completion message is
+sent only after every batch has finished.
+
+For a seasonal world, add its exact saved world name to `Quiet_Unloaded_Worlds`
+in `config.yml` and run `/lc reload`.
+
+```yaml
+Quiet_Unloaded_Worlds:
+  - halloween
+```
+
+Deferred definitions stay saved in `data.yml` and still appear in the deferred
+count and in `/lc audit`. Other warnings, including invalid definitions and
+activation failures, still report normally. Run `/lc reload --warn-unloaded`
+to show the suppressed warnings in the server log for one reload. Once all
+worlds required by a saved Lootbox are loaded, run `/lc reload` to activate it.
+
 Restart Paper after adding or removing CMI or another integration plugin.
 
 An invalid `config.yml` or `lang.yml` fails startup without overwriting the

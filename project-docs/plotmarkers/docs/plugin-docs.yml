@@ -6,7 +6,10 @@ main_command: /plotmarkers
 docs_url: https://docs.1moreblock.com/custom-server-plugins/plotmarkers/
 player_guide: player-guide.md
 technical_readme: ../README.md
+public_readme: public-readme.md
 java_target: 25
-paper_target: 26.1.2
+paper_target: 26.4.1
+paper_channel: BETA
+paper_build: 91
 official_project: true
 repository: mrfdev/PlotMarkers

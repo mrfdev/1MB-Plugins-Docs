@@ -27,6 +27,14 @@ These are the AFKShrine features players should be able to learn about from the 
 
 ## Player FAQ
 
+### How can I see my pending tokens after reconnecting?
+
+Try `/afkshrine next` or open **Ready rewards** in `/next`. After your saved progress loads, the card shows the unclaimed total and the earliest expiry in the server's configured time zone. Expiry can also be paused. Use **Review balance** to open `/afkshrine balance`. Only `/afkshrine claim` or the normal claim control moves pending tokens to your trade balance.
+
+If a card has changed, refresh it. Pending saves, recovery, missing access or a blocked item reward can delay a ready card. If the balance cannot be verified, ask staff to check your saved points. An incomplete expiry record hides the suggestion and leaves the saved balance untouched.
+
+To hide animated shrine particles for yourself and stop your shrine bar rotating, enable **Reduced motion** in `/menu settings`.
+
 ### How do I collect what I earned while AFK?
 
 Return from AFK and use `/afkshrine claim` to move pending tokens into your spendable balance. Then browse `/afkshrine rewards` and use `/afkshrine trade` to spend them. Going AFK does not automatically deliver reward kits.
@@ -60,6 +68,10 @@ Open `/afkshrine exchanges` to exchange **8 physical AFKShrine Notes** for eithe
 Follow the message for missing tokens, access, inventory space, or AutoSell protection. If it reports an unfinished delivery needing recovery, give staff the message and reference so they can check it.
 
 ## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/afkshrine next` | Shows unclaimed tokens and their earliest expiry, with a link to review your balance. |
 
 ```text
 /afkshrine

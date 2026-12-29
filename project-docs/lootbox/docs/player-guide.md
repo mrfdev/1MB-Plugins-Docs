@@ -9,7 +9,8 @@ Particles, announcements, and a floating name can help you spot an available box
 ## How Players Use It
 
 1. Find an available Lootbox in the world or follow a server announcement.
-2. Open it and collect the contents, or break it when that location allows it.
+2. If AutoSell is on, run `/autosell toggle` to turn it off. Then open the box
+   and collect the contents, or break it when that location allows it.
 3. The container may disappear after it is emptied or closed.
 4. Wait for its configured respawn before collecting from that location again.
 
@@ -36,13 +37,14 @@ shown on one visit is not guaranteed on the next visit.
 
 | Command | What it does |
 | --- | --- |
+| `/lc` | Shows the Lootbox help list. |
 | `/lc info` | Shows Lootbox information, version, starting commands, and documentation. |
 | `/lc locate` | Lists eligible available Lootboxes when your rank grants access. |
-| `/lc help` | Shows commands you are permitted to use. Most entries are staff tools. |
+| `/lc help` | Shows the same help list, including commands reserved for staff. |
 
 All creation, editing, teleportation, forced respawn, and removal commands are
 administrative. See the
-[technical command reference](https://github.com/mrfdev/1MB-LootChest/blob/master/docs/commands.md)
+[technical command reference](commands.md)
 for those tools.
 
 ## Rank Requirements
@@ -69,6 +71,25 @@ opening an available Lootbox does not itself require a Lootbox command permissio
 - Particles and holograms are visual aids. The physical container and server messages
   remain authoritative.
 
+## Collecting With AutoSell
+
+Keep AutoSell off while opening or breaking a Lootbox, receiving rewards from
+staff, or picking up its dropped loot. If AutoSell is on, run `/autosell toggle`
+once to turn it off, then try the action again. Switching it on while a Lootbox
+is open also blocks inventory actions until it is off again.
+
+If the message says AutoSell is finishing a transaction or saving its off setting,
+wait briefly and retry. If it says the safety check is unavailable, ask staff for
+help. A blocked action does not move the rewards; a blocked staff grant needs
+staff to run the command again after the check allows it.
+
+Dropped rewards are not reserved for you and still follow normal item despawn
+rules. Pick them up yourself while AutoSell is off; hoppers cannot collect these
+drops while the AutoSell integration is active.
+
+Store rewards you want to keep before switching AutoSell back on. Once collected,
+ordinary reward items in your inventory can become eligible for selling.
+
 ## Placeholders
 
 Lootbox does not currently provide public PlaceholderAPI placeholders.
@@ -81,6 +102,6 @@ regions and world rules can also control where random Lootboxes are allowed to a
 ## Technical Documentation
 
 Administrators and developers can use the
-[Lootbox technical overview](https://github.com/mrfdev/1MB-LootChest/blob/master/README.md).
+[Lootbox technical overview](../README.md).
 The canonical public page is
 [docs.1moreblock.com/custom-server-plugins/lootbox/](https://docs.1moreblock.com/custom-server-plugins/lootbox/).

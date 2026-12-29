@@ -41,6 +41,7 @@ If the plugin is configured for paginated in-game output, you can also open cach
 - In-game cached pages and `/xlu last`
 - Staff Verdict heuristic lines
 - Optional Server Baseline comparison lines when a cached baseline exists
+- Optional, separately labelled Observed Lookup Baseline context when staff enabled collection and enough eligible observations exist
 
 ## Quick Start
 
@@ -55,7 +56,7 @@ Examples:
 - `/xlu info`
 - `/xlu mrfloris`
 - `/xlu yakirarage 350`
-- `/xlu 631e3896-da2a-4077-974b-d047859d76bc 900`
+- `/xlu <player-uuid> 900`
 - `/xlu compare mrfloris yakirarage 30 -sort percent`
 - `/xlu mrfloris 30 -world world_nether`
 
@@ -93,6 +94,7 @@ This plugin does not register its own PlaceholderAPI placeholders.
 
 - `Staff Verdict` is a heuristic quick-read, not proof of cheating.
 - `Server Baseline` only appears when baseline support is enabled and a cached `baseline.yml` exists.
+- `Observed Lookup Baseline` is staff-selected lookup context, not a server-wide average or evidence of cheating. It never replaces the `Server Baseline` or changes the `Staff Verdict`.
 - A report with `Tracked breaks: 0` means no matching tracked materials were found for that player and window in the CoreProtect history being queried.
 - World filters only work with valid loaded world names.
 - UUID input is supported directly, but `/xlu uuid <player-uuid>` is still the clearest form when sharing commands with other staff.

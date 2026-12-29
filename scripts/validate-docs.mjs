@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkCommands } from './docs-health.mjs';
 import { checkLibraryGuide } from './library-guides.mjs';
+import { checkStandaloneGuide } from './standalone-guides.mjs';
 import {
   CATEGORY_DEFINITIONS,
   assertPathRelativeToDocs,
@@ -91,7 +92,10 @@ async function listPublishedFiles(root) {
   const files = [];
   for (const entry of await readdir(root, { withFileTypes: true })) {
     const absolute = path.join(root, entry.name);
-    if (entry.isDirectory()) {
+    if (entry.name === '.DS_Store') continue;
+    if (entry.isSymbolicLink()) {
+      problem(`Symbolic link in public documentation: ${path.relative(repoRoot, absolute)}`);
+    } else if (entry.isDirectory()) {
       files.push(...await listPublishedFiles(absolute));
     } else if (entry.isFile()) {
       files.push(absolute);
@@ -106,8 +110,22 @@ async function validatePublishedPrivacy(registry) {
     if (!await pathIsDirectory(namespace)) {
       continue;
     }
+    const reviewed = project.publicFiles && new Set([
+      'README.md', 'SYNCED_FROM.md', 'docs/plugin-docs.yml', ...Object.keys(project.publicFiles),
+    ]);
     for (const file of await listPublishedFiles(namespace)) {
+      const relativeFile = path.relative(namespace, file).split(path.sep).join('/');
+      if (reviewed && !reviewed.has(relativeFile)) {
+        problem(`Unreviewed public file: ${path.relative(repoRoot, file)}`);
+      }
       const contents = await readFile(file);
+      if (reviewed) {
+        try {
+          checkStandaloneGuide(contents.toString('utf8'), path.relative(repoRoot, file), project.publicFiles[relativeFile]);
+        } catch (error) {
+          problem(error.message);
+        }
+      }
       if (project.id === 'cmi-api') {
         const relative = path.relative(repoRoot, file);
         if (!/\.(?:md|txt)$/.test(file) || contents.includes(0)) {

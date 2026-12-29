@@ -3,29 +3,29 @@
 ## Requirements
 
 - Paper server
-- Java `25`
+- Java `25` or newer; automated tests and the maintained development launcher use installed Oracle JDK `27`
 - CoreProtect installed and enabled
 
 Server target:
 
-- Paper `26.2` build `84` stable or a newer compatible 26.2 build
+- Paper `26.3` build `175`, STABLE channel
 
 Compile target:
 
-- Paper API `26.2.build.84-stable`
+- Paper API `26.3.build.175-stable`
 
 Declared plugin API version:
 
-- `api-version: '26.2'`
+- `api-version: '26.3'`
 
 CoreProtect target:
 
-- CoreProtect `24.0-dev1`
-- CoreProtect API `12`
+- CoreProtect `25.0`
+- CoreProtect API `13`
 
 Notes:
 
-- The current maintained support target is CoreProtect API `11` or `12`.
+- The current maintained support target is CoreProtect API `13`.
 - The runtime hook still accepts some older API numbers internally, but those older versions are not the documented target for this branch.
 
 ## Installing The Release Jar
@@ -41,7 +41,7 @@ Notes:
 ## Updating An Existing Installation
 
 1. Stop the server cleanly.
-2. Replace the old XRayHunter jar in `plugins/`.
+2. Replace the old XRayHunter jar in `plugins/`; do not leave both old and new jars installed.
 3. Start the server again.
 4. Review the startup self-check and `config.yml`.
 5. Run `/xrayhunter debug` to confirm the build metadata and CoreProtect hook status.
@@ -50,33 +50,7 @@ The plugin keeps its own data folder as:
 
 - `plugins/1MB-XRayHunter/`
 
-## Building From Source
-
-Use the normal Gradle build:
-
-```bash
-JAVA_HOME=/path/to/jdk-25 ./gradlew build
-```
-
-Jar naming pattern:
-
-```text
-build/libs/1MB-XRayHunter-v<plugin-version>-<build-number>-j25-26.2.jar
-```
-
-Build behavior:
-
-- a successful jar build increments `version.properties`
-- a new jar is written into `build/libs/`
-- older jars remain until you run `clean`
-
-Optional clean rebuild:
-
-```bash
-JAVA_HOME=/path/to/jdk-25 ./gradlew clean build
-```
-
-The build must run on JDK `25.0.4` and emits Java `25` bytecode. Runtime smoke testing is also supported on JDK `26.0.2` through the shared runner's `JAVA_BIN` override.
+The internal Java package refactor does not move or rename that folder and does not require a configuration migration. A future move into the unified CoreProtect add-on will require its own documented import or compatibility procedure; do not install standalone XRayHunter alongside a combined implementation that already includes it.
 
 ## First-Run Readiness Checks
 

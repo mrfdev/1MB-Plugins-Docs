@@ -47,7 +47,7 @@ Stand on the inspection tile and run:
 ### Page 5
 
 ```text
-If the summer spirit says it is not finished yet, keep adjusting the build and try again.
+If the summer spirit says it is not finished yet, adjust the build and try again after the cooldown.
 
 If auto-detect picks the wrong floatie, use:
 
@@ -57,11 +57,11 @@ If auto-detect picks the wrong floatie, use:
 ### Page 6
 
 ```text
-At 100%, you get a floatie reward.
+Reach 100% to complete the floatie and earn its reward.
 
 Build every summer floatie to earn the final event reward box.
 
-Your token is not consumed.
+Keep your token. Use /floatie progress to check your reward and /kits to collect it.
 ```
 
 ## Short Book
@@ -75,10 +75,10 @@ Place the inspection tile marker where the guide shows it.
 
 Stand on the inspection tile and run /floatie.
 
-At 100%, you get your reward.
+Reach 100% to complete the floatie and earn its reward.
 Build all floaties for the final reward box.
 
-Your token is not consumed.
+Keep your token. Use /floatie progress to check your reward and /kits to collect it.
 ```
 
 ## Inspection Tile Reminder

@@ -16,14 +16,9 @@ Most players only need one command:
 
 Running `/map hide` toggles your marker. If you are visible, it hides you. If you are hidden, it shows you again.
 
-The legacy command is still available:
+If the server changes or disables the `/map hide` alias, use `/bmpc toggle`. `/bmpc` is a shortcut for the same action.
 
-```text
-/bmpc
-/bmpc toggle
-```
-
-Use `/bmpc info` to see what MapHide is, which version is installed, useful starting commands, and the canonical docs link.
+Use `/bmpc info` or `/bmpc version` to see what MapHide is, which version is installed, useful starting commands, and the canonical docs link.
 
 ## Available Features
 
@@ -32,6 +27,7 @@ Use `/bmpc info` to see what MapHide is, which version is installed, useful star
 - Explicitly hide yourself with `/bmpc hide`.
 - Use `/bmpc help` for command help.
 - Use `/bmpc info` for plugin information and the docs URL.
+- Use `/bmpc version` as an alias for `/bmpc info`.
 
 ## Quick Start
 
@@ -51,6 +47,7 @@ Use `/bmpc info` to see what MapHide is, which version is installed, useful star
 | `/bmpc hide` | Hides your BlueMap marker. |
 | `/bmpc help [page]` | Shows command help. |
 | `/bmpc info` | Shows plugin information, starting commands, version/build, and the docs link. |
+| `/bmpc version` | Alias for `/bmpc info`. |
 
 ## Permissions Or Rank Requirements
 
@@ -63,7 +60,7 @@ The default player permissions are enabled for everyone:
 | `maphide.player.show` | everyone | `/bmpc show`. |
 | `maphide.player.hide` | everyone | `/bmpc hide`. |
 | `maphide.player.help` | everyone | `/bmpc help`. |
-| `maphide.player.info` | everyone | `/bmpc info`. |
+| `maphide.player.info` | everyone | `/bmpc info` and `/bmpc version`. |
 
 Some ranks or staff-managed states can force your marker to stay visible or hidden. If that happens, the command tells you that your permissions are forcing your map state.
 
@@ -71,7 +68,7 @@ Some ranks or staff-managed states can force your marker to stay visible or hidd
 
 There are no rewards, currency costs, or item costs.
 
-By default there is no cooldown and no automatic timer. The server can optionally configure an auto-toggle timer. If enabled, using `/map hide` before the timer ends resets that timer.
+By default there is no cooldown and no automatic timer. If the server enables the timer, a self-toggle schedules another visibility change. Toggling again resets the timer. Use `/bmpc show` or `/bmpc hide` to set your marker explicitly and cancel the timer.
 
 ## Placeholders
 

@@ -13,17 +13,23 @@ onembmcmmore
 | `%onembmcmmore_enabled%` | Plugin master switch state. |
 | `%onembmcmmore_mcmmo_present%` | Whether mcMMO is installed. |
 | `%onembmcmmore_mcmmo_enabled%` | Whether mcMMO is enabled. |
-| `%onembmcmmore_cmiapi_bridge_available%` | Whether `1MB-CMIAPI-Lib` is installed and enabled. |
+| `%onembmcmmore_cmiapi_bridge_available%` | Whether the bridge is enabled in config and `1MB-CMIAPI-Lib` is running. |
 | `%onembmcmmore_cmiapi_bridge_registered%` | Whether mcMMO More registered with the 1MB CMIAPI feature registry. |
 | `%onembmcmmore_cmiapi_bridge_status%` | Short CMIAPI bridge status. |
 | `%onembmcmmore_skill_count%` | Number of configured custom skills. |
 | `%onembmcmmore_mcmmo_power_level%` | Native mcMMO power level read from mcMMO's API, or `0` when unavailable. |
-| `%onembmcmmore_power_level%` | Sum of the player's configured mcMMO More skill levels. |
+| `%onembmcmmore_power_level%` | Sum of the player's levels in all configured mcMMO More skills, including retained levels in disabled skills. |
 | `%onembmcmmore_combined_power_level%` | Native mcMMO power plus mcMMO More power for display only. |
+
+`/mcmmore stats` totals enabled skills only. Both power placeholders include all configured skills in their mcMMO More total.
+
+Native offline power can initially return zero while mcMMO reads the UUID's
+record. Online levels are read directly. See [PlaceholderAPI behavior](integrations.md#placeholderapi)
+for cache lifetime and asynchronous caller limits.
 
 ## Skill Progress Placeholders
 
-Replace `<skill>` with a configured skill id such as `exploration`, `aquatics`, `airborne`, `defense`, `arcane`, or `husbandry`.
+Replace `<skill>` with a configured skill id such as `exploration`, `aquatics`, `airborne`, `defense`, `arcane`, `husbandry`, or `presence`.
 
 | Placeholder | Meaning |
 | --- | --- |
@@ -35,7 +41,7 @@ Replace `<skill>` with a configured skill id such as `exploration`, `aquatics`, 
 
 ## Source Placeholders
 
-Replace `<source>` with a source id under the parent skill, such as `running`, `diving`, `dragon_breath`, or `breeding`.
+Replace `<source>` with a source id under the parent skill, such as `running`, `diving`, `dragon_breath`, `breeding`, or Presence's `active_play`.
 
 | Placeholder | Meaning |
 | --- | --- |
@@ -77,8 +83,10 @@ Ranks are `1` through `100`.
 ```text
 %onembmcmmore_combined_power_level%
 %onembmcmmore_level_exploration%
+%onembmcmmore_level_presence%
 %onembmcmmore_xp_remaining_aquatics%
 %onembmcmmore_source_xp_exploration_running%
+%onembmcmmore_source_xp_presence_active_play%
 %onembmcmmore_source_percent_aquatics_diving%
 %onembmcmmore_source_xp_arcane_dragon_breath%
 %onembmcmmore_skill_unlocked_airborne%

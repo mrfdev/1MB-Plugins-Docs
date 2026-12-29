@@ -2,7 +2,7 @@
 
 Summer Floaties is a seasonal build-and-reward event.
 
-During the event, you can earn special floatie tokens. Each token tells you which floatie to build at your base, island, or wilderness build area. When the build is correct, the plugin confirms it and gives the event reward.
+During the event, you can earn special floatie tokens. Each token tells you which floatie to build at your base, island, or wilderness build area. After you complete the build, wait for the unlock message. Use `/kits` in your preferred world to collect the reward. Finish all eight for the final kit.
 
 ## How Players Use It
 
@@ -12,7 +12,8 @@ During the event, you can earn special floatie tokens. Each token tells you whic
 4. Include the inspection tile marker shown in the guide.
 5. Stand on the inspection tile.
 6. Run `/floatie`.
-7. Keep adjusting the build until it reaches 100%.
+7. Keep adjusting the build until it reaches 100%. Wait for the cooldown before trying again.
+8. After the unlock message, use `/kits` in your preferred world. Make room in your inventory first.
 
 The inspection tile is important. It tells the plugin where to check the build from.
 
@@ -24,6 +25,7 @@ The inspection tile is important. It tells the plugin where to check the build f
 /floatie
 /floatie check duck
 /floatie progress
+/kits
 ```
 
 Use `/floatie` first. It tries to detect the correct floatie automatically.
@@ -40,19 +42,21 @@ Use `/floatie check <id>` only when auto-detect gets confused, for example:
 - `/floatie help` - show in-game help.
 - `/floatie` - check the floatie near your inspection tile.
 - `/floatie check [id]` - check a specific floatie, or all floaties you have tokens for when no id is given.
-- `/floatie progress` - show how many floaties you have completed.
+- `/floatie progress` - show your completed floaties and reward status.
 
 ## Rewards, Limits, and Cooldowns
 
-- You get a smaller reward for each completed floatie.
-- You get a bigger event reward box when you complete every registered floatie.
+- Each completed floatie unlocks one kit. You can collect it once.
+- Complete all eight to unlock the final reward kit.
 - A floatie only counts at 100%.
 - A completed floatie can only be claimed once per player.
 - The same completed build location cannot be claimed again by another player for the same floatie.
 - Tokens are not consumed when you complete a floatie.
-- Normal checks have a short shared cooldown and a personal cooldown to keep the event smooth.
+- By default, checks have a 15-second shared cooldown and a 60-second personal cooldown. Follow the wait time shown in chat.
 
-Some worlds may block `/floatie` rewards, especially spawn or event guide worlds. Build at your own base or island.
+Rewards can be checked in `general`, `wild`, `cave`, `acid`, `oneblock`, `skyblock`, and `skygrid`. The `summer` showcase world and every unlisted world are blocked. Build at your own base, island, or wilderness build area.
+
+If a reward is missing, run `/floatie progress` and contact staff. Include the support reference if you see “Delivery needs attention.”
 
 ## Inspection Tile Types
 
@@ -65,7 +69,7 @@ Place the inspection tile exactly where the guide shows it, then stand on it bef
 
 ## Permissions or Rank Requirements
 
-Most players can use the player commands by default through `eventfloaties.use`.
+Most players can scan their builds by default through `eventfloaties.use`.
 
 Staff may have additional setup and testing commands.
 

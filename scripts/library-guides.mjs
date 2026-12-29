@@ -3,7 +3,7 @@ import path from 'node:path';
 
 // The title stays. Select the introduction with its exact "# Title" and
 // level-two sections by name. Renames and duplicate headings require review.
-function selectSections(text, headings, file) {
+export function selectSections(text, headings, file) {
   const wanted = new Set(headings);
   if (!wanted.size || wanted.size !== headings.length || headings.some(h => typeof h !== 'string' || !h.trim())) {
     throw new Error(`Invalid sections for ${file}`);
@@ -39,7 +39,7 @@ function selectSections(text, headings, file) {
   return result.join('\n').trimEnd() + '\n';
 }
 
-async function readSource(root, file) {
+export async function readSource(root, file) {
   const source = path.join(root, file);
   if (await realpath(source) !== source) throw new Error(`Review symbolic link at ${file}`);
   return readFile(source, 'utf8');

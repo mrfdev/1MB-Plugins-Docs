@@ -1,14 +1,13 @@
 id: antipopup
 name: AntiPopup
 category: custom-server-plugin
-summary: Hide Minecraft's unsafe-server login popup for native Paper 26.2 players.
-# The modern build is commandless; false keeps generated command indexes empty.
+summary: Hides the unsafe-server login popup for eligible Java clients on Paper 26.4.1.
 main_command: false
 docs_url: https://docs.1moreblock.com/custom-server-plugins/antipopup/
 player_guide: player-guide.md
-# Imported projects still publish links to their mirrored README automatically.
 technical_readme: false
-java_target: "25"
-paper_target: "26.2"
+java_target: '25'
+paper_target: 26.4.1
+paper_channel: BETA
 official_project: true
 repository: mrfdev/AntiPopup

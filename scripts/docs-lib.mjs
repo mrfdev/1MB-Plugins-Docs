@@ -240,6 +240,24 @@ export async function loadRegistry(repoRoot) {
     if (path.isAbsolute(project.defaultSource)) {
       throw new Error(`Registry project ${project.id} defaultSource must be a portable relative path.`);
     }
+    if (project.publicFiles !== undefined) {
+      const { publicFiles } = project;
+      const label = `Registry project ${project.id} publicFiles`;
+      if (project.adapter !== 'manifest' || !publicFiles || typeof publicFiles !== 'object'
+          || Array.isArray(publicFiles) || !Object.keys(publicFiles).length) {
+        throw new Error(`${label} must map standalone documentation paths to selections.`);
+      }
+      for (const [file, choice] of Object.entries(publicFiles)) {
+        if (file !== 'README.md' && !/^docs\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:md|csv|json)$/i.test(file)) {
+          throw new Error(`${label} contains an invalid document path: ${file}`);
+        }
+        if (choice !== 'full' && !(file.endsWith('.md') && Array.isArray(choice) && choice.length
+            && choice.every(heading => typeof heading === 'string' && heading.trim())
+            && new Set(choice).size === choice.length)) {
+          throw new Error(`${label} needs "full" or unique Markdown headings for ${file}.`);
+        }
+      }
+    }
     if (project.requiredPrivateDocs !== undefined) {
       if (!Array.isArray(project.requiredPrivateDocs)) {
         throw new Error(`Registry project ${project.id} requiredPrivateDocs must be an array.`);

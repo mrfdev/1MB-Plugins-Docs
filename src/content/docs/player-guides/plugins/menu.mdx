@@ -11,9 +11,9 @@ Configurable /menu GUI for server discovery, travel, economy, progression, and s
 
 ## How Players Use It
 
-Players run /menu to open the first page. Each button shows its title, a short description, the direct command in gray, and a gold left-click hint. That lets players discover features visually while also learning the normal command they can type later.
+Players run /menu to open the first page. Left-click a button to use it. By default the description includes its direct command and the controls for opening and saving it. The **My menu** star uses a free slot, usually beside Close. If a custom layout fills every slot, use /menu settings instead.
 
-The default button list includes:
+If personal settings are unavailable, ordinary buttons and search still work. Wait for login to finish, then try /guidance retry or reconnect.
 
 Available features include:
 
@@ -67,6 +67,31 @@ Available features include:
       <td>Shows the Menu commands available to you.</td>
       <td><code>/menu help</code></td>
     </tr>
+    <tr>
+      <td><code>/menu search &lt;words&gt;</code></td>
+      <td>Finds buttons you can use by name, id or visible command.</td>
+      <td><code>/menu search worlds</code></td>
+    </tr>
+    <tr>
+      <td><code>/menu favourite [id]</code></td>
+      <td>Opens the editor or adds or removes a button by id.</td>
+      <td><code>/menu favourite worlds</code></td>
+    </tr>
+    <tr>
+      <td><code>/menu favourites [clear [confirm]]</code></td>
+      <td>Opens your saved buttons or asks you to confirm clearing them.</td>
+      <td><code>/menu favourites</code></td>
+    </tr>
+    <tr>
+      <td><code>/menu recent [clear]</code></td>
+      <td>Shows recent choices or clears the list.</td>
+      <td><code>/menu recent</code></td>
+    </tr>
+    <tr>
+      <td><code>/menu settings</code></td>
+      <td>Opens your personal display and history controls.</td>
+      <td><code>/menu settings</code></td>
+    </tr>
   </tbody>
 </table>
 
@@ -74,10 +99,30 @@ Available features include:
 
 - `/menu`
 - `/menu 2`
+- `/menu search game types`
+- `/menu favourite worlds`
+- `/menu favourites`
+- `/menu recent`
+- `/menu settings`
 - `/menu status`
 - `/menu info`
+- `/menu search worlds`
 
 ## Player FAQ
+
+### How do I find a button quickly?
+
+Try `/menu search worlds` or `/menu search game types`. Search matches all the words, in any order, against the button name, id and displayed command when enabled. Use up to 64 characters. Select a result to open it. **Back to server menu** returns to the page you were browsing if it still exists.
+
+### How do I save a favourite without a right-click?
+
+Choose the star **My menu**, then **Edit favourites**, or type `/menu favourite`. Left-click a button in the editor to add or remove it. Select **Favourites** to use the saved buttons. In normal menus you can also right-click an entry to toggle its star. This never runs the button's command.
+
+Save up to 42 favourites with `/menu favourite <id>`. Use tab completion for ids. Both `favorite` and `favorites` work too. A saved button disappears when it becomes unavailable and returns with your access. To remove every favourite, including hidden ones, type `/menu favourites clear` and review the confirmation command.
+
+### Can I switch off history?
+
+Yes. Open `/menu settings` and turn off **Remember recent choices**. This clears your list and stops new entries. To clear it once, use `/menu recent clear`. The list contains up to 14 different buttons, most recent first. It records a navigation choice, never proof that a purchase or reward completed.
 
 ### Where do I start if I do not know the commands?
 
@@ -85,7 +130,7 @@ Run `/menu`. Hover a button to see what it does and the direct command, then lef
 
 ### Why is a feature missing from my menu?
 
-Buttons depend on the server configuration, installed and enabled features, and your access. A missing button does not necessarily mean your progress was lost.
+Buttons depend on the server configuration, installed and enabled features, and your access. If an activity closes, your permissions change or staff reload Menu while you are browsing, reopen `/menu` to see your current choices. Your progress stays with each activity.
 
 ### Where does the home compass take me?
 
@@ -95,6 +140,7 @@ By default it tries your home named `home`, then `bed`, then opens `/homes`. The
 
 - Some commands may be hidden until your group, event progress, or unlocks allow them.
 - If a command opens a menu, follow the buttons in-game; the website is only the learning guide.
+- Settings commands only change your own player preferences unless the page says otherwise.
 
 ## Full Reference
 

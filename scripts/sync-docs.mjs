@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { fileChanges, previewSite } from './sync-preview.mjs';
 import { publishLibraryGuides } from './library-guides.mjs';
+import { publishSelectedFiles } from './standalone-guides.mjs';
 import {
   loadAdditionalEntries,
   loadRegistry,
@@ -39,17 +40,26 @@ function portableSourcePath(sourceRoot) {
   return path.relative(repoRoot, sibling).replaceAll(path.sep, '/');
 }
 
+async function sourceManifest(sourceRoot) {
+  const file = path.join(sourceRoot, 'docs', 'plugin-docs.yml');
+  if (await realpath(file) !== file) throw new Error('Review symbolic link at docs/plugin-docs.yml');
+  return readManifest(file);
+}
+
 async function validateSource(project, sourceRoot) {
   if (!await pathIsFile(path.join(sourceRoot, 'README.md')) || !await pathIsDirectory(path.join(sourceRoot, 'docs'))) {
     throw new Error(`Documentation source ${sourceRoot} must contain README.md and docs/.`);
   }
   if (project.adapter === 'manifest') {
-    const manifest = await readManifest(path.join(sourceRoot, 'docs', 'plugin-docs.yml'));
+    const manifest = await sourceManifest(sourceRoot);
     if (manifest.id !== project.id) {
       throw new Error(`Source manifest id ${manifest.id} does not match registry project ${project.id}.`);
     }
     if (manifest.category !== project.category) {
       throw new Error(`Source manifest category ${manifest.category} does not match registry category ${project.category}.`);
+    }
+    if (!await pathIsFile(path.join(sourceRoot, 'docs', manifest.player_guide))) {
+      throw new Error(`Player guide is missing for ${project.id}: ${manifest.player_guide}`);
     }
     return manifest;
   }
@@ -147,17 +157,21 @@ async function stageProject(project, source, workspace) {
     if (await realpath(publicReadme) !== publicReadme) {
       throw new Error(`Review symbolic link in public README for ${project.id}.`);
     }
-    await cp(publicReadme, path.join(stagingRoot, 'README.md'));
-    await cp(docsRoot, path.join(stagingRoot, 'docs'), {
-      recursive: true,
-      filter: async (source) => {
-        if (source.endsWith('.DS_Store') || isExcludedDoc(source, docsRoot, publicDocsExclusions)) return false;
-        if ((await lstat(source)).isSymbolicLink()) {
-          throw new Error(`Review symbolic link at ${path.relative(sourceRoot, source)}`);
-        }
-        return true;
-      },
-    });
+    if (project.publicFiles !== undefined) {
+      await publishSelectedFiles(project, manifest, sourceRoot, stagingRoot, publicReadme, publicDocsExclusions);
+    } else {
+      await cp(publicReadme, path.join(stagingRoot, 'README.md'));
+      await cp(docsRoot, path.join(stagingRoot, 'docs'), {
+        recursive: true,
+        filter: async (source) => {
+          if (source.endsWith('.DS_Store') || isExcludedDoc(source, docsRoot, publicDocsExclusions)) return false;
+          if ((await lstat(source)).isSymbolicLink()) {
+            throw new Error(`Review symbolic link at ${path.relative(sourceRoot, source)}`);
+          }
+          return true;
+        },
+      });
+    }
     // Validate the selected files after exclusions, before replacing the current mirror.
     await loadAdditionalEntries(workspace, { projects: [project] });
   }
@@ -182,8 +196,8 @@ async function stageProject(project, source, workspace) {
   const readmeSource = project.id === 'cmi-api' ? 'public-docs/README.md' : manifest?.public_readme
     ? `docs/${assertSafeRelativePath(manifest.public_readme, `${project.id} public_readme`)}`
     : 'README.md';
-  const coverage = project.id === 'cmi-api'
-    ? '- Copied files: reviewed public guides and selected sections only\n- Required private exclusions checked: ' + project.requiredPrivateDocs.length
+  const coverage = project.id === 'cmi-api' || project.publicFiles
+    ? '- Copied files: reviewed public guides and selected sections only\n- Required private exclusions checked: ' + (project.requiredPrivateDocs?.length ?? 0)
     : `- Copied files: public \`README.md\` and \`docs/\`\n- Source-declared private docs exclusions: ${exclusionSummary}\n- Public-repository required private docs exclusions: ${requiredExclusionSummary}`;
   await writeFile(
     path.join(stagingRoot, 'SYNCED_FROM.md'),
@@ -237,7 +251,7 @@ async function importProject(outputRoot, registry, sourceOption) {
     }
     return;
   }
-  const manifest = await readManifest(path.join(sourceRoot, 'docs', 'plugin-docs.yml'));
+  const manifest = await sourceManifest(canonicalSourceRoot);
   if (manifest.category !== 'custom-server-plugin') {
     throw new Error('Imported source projects must use category: custom-server-plugin. Curated third-party features belong in catalog/other-server-features/.');
   }

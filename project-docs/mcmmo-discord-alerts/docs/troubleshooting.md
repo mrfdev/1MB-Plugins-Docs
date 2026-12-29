@@ -1,22 +1,8 @@
 # Troubleshooting
 
-## DiscordSRV Reload Fails
-
-Run a YAML parser against the file first:
-
-```sh
-ruby -e 'require "yaml"; YAML.load_file("alerts.yml"); puts "YAML OK"'
-```
-
-Common causes:
-
-- Wrong indentation under a list item.
-- A block scalar such as `Description: |` swallowing the next alert because the next alert is indented too far.
-- Unescaped quotes inside a SpEL expression.
-
 ## DiscordSRV Warns About Simple Class Names
 
-Use fully-qualified event class names, for example:
+Use fully qualified event class names.
 
 ```text
 com.gmail.nossr50.events.experience.McMMOPlayerLevelUpEvent
@@ -27,13 +13,23 @@ Avoid old simple names such as `PlayerCommandPreprocessEvent`.
 
 ## The Alert Does Not Fire
 
-Check:
+Check the event, value and destination.
 
-- The player reached a power level divisible by 25.
+- The final total was a positive multiple of 25. One level-up from 24 to 26 can skip 25.
 - mcMMO is installed and firing level-up events.
-- PlaceholderAPI returns a numeric value for `%mcmmo_power_level%`.
-- The DiscordSRV channel name in `Channel` exists in DiscordSRV config.
+- `/papi parse me %mcmmo_power_level%` returns a positive whole number for the player.
+- Both rules use the intended DiscordSRV channel mapping.
 - `/discord reload` completed without errors.
+
+## The Full Profile Is Missing
+
+The short card at 25, 50 and 75 is intentional. Check a multiple of 100 for all three groups. A gold title appears only at a multiple of 1,000.
+
+If the card says “Skill summary unavailable,” test the [skill placeholders](placeholders.md) with `/papi parse me %mcmmo_level_mining%` and substitute each other key in turn. A single unresolved value suppresses the rankings to avoid showing an incorrect top three. Zero is a valid skill level.
+
+## Two Cards Appear at the Same Milestone
+
+Search the destination config for `McMMOPlayerLevelUpEvent`. Keep the two marked milestone rules together and check for a leftover copy of the old rule. The standard condition must exclude multiples of 1,000. Run the validator against the local copies to check overlap. Independent level-up events can report the same total.
 
 ## Emotes Show As Raw Text
 
@@ -41,7 +37,7 @@ Discord custom emotes must exist on the Discord server. If an emote such as `:mc
 
 ## Webhook Avatar Is Missing
 
-Confirm the avatar URL is reachable:
+Check that this avatar URL is reachable.
 
 ```text
 https://omgboards.com/media/1MB-mcMMO-logo.png
@@ -53,12 +49,10 @@ If the URL returns an error or redirects unexpectedly, Discord may omit the avat
 
 SpEL expressions are evaluated when DiscordSRV processes the alert. A file can pass YAML validation but still fail later if an expression references a missing class, missing plugin, bad placeholder, or invalid method.
 
-For plugin map access in DiscordSRV SpEL, use map syntax:
+The local validator exercises the expressions with simulated player values. A successful check still requires a server test for real plugin registration and Discord delivery.
+
+Use map syntax to access a plugin in DiscordSRV SpEL.
 
 ```text
 #plugins['PluginName']
 ```
-
-## Test Server Warnings For Missing Shop Events
-
-If the test server does not have shop plugins installed, DiscordSRV may warn that shop event triggers cannot be found. That warning is expected for a test environment that does not include those plugins.

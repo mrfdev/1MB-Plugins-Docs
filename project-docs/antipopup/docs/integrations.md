@@ -1,46 +1,49 @@
-# Runtime Boundary and Bundled Libraries
+# Runtime behavior and dependencies
 
-## Standalone Runtime
+## Java login
 
-The deployable JAR relocates the runtime libraries it needs:
+The plugin listens at `MONITOR` on
+[PlayerConnectionValidateLoginEvent](https://jd.papermc.io/paper/26.4.1/io/papermc/paper/event/connection/PlayerConnectionValidateLoginEvent.html).
+Paper may validate a connection more than once. Only an allowed, synchronous
+`PlayerConfigurationConnection` is eligible. The listener observes the event
+without changing the login decision. It checks the active socket, server socket
+parent and actual profile UUID before queueing work on that channel's event loop.
+No Bukkit player or world state is accessed from the packet handler.
 
-- PacketEvents `2.13.0`
-- Adventure NBT `5.2.0`
+Paper queues the play encoder transition before validation completes. The
+queued one-shot handler attaches before `encoder` after that transition.
+PacketEvents decodes a private copy of native Play Login ID 51 for protocol 779.
+The encoded result must consume the entire frame and match every byte except
+the final false-to-true secure-chat indicator. Existing true flags, cancellation,
+a failed decode, mismatched channel or UUID and unknown layouts preserve the
+original data. Disconnect, disable and a five-second timeout remove pending work.
 
-PacketEvents is relocated. Adventure NBT is kept in its standard package because
-it implements Paper's Adventure 5 API; bundling or relocating a second Adventure
-API would create incompatible component types.
-PacketEvents' bundled bStats implementation is excluded. Its hard-coded metrics
-bootstrap is redirected to inert linkage shims, so the embedded packet engine
-does not start a telemetry service.
+## Client validation
 
-AntiPopup itself owns only five classes. The standalone JAR remains about 4.5
-MiB because PacketEvents' complete reflection-driven injector and protocol
-library is retained; its generic compatibility internals do not make old
-clients or proxies supported deployment paths.
+In the installed vanilla 26.4.1 client the warning depends on both this
+indicator and the client's ability to validate profile keys. A fresh client
+with no usable service keys can still show the warning. A previously dismissed
+warning can also make a control misleading.
 
-Paper supplies the Paper API, Adventure API 5.2.0, and Netty.
-AntiPopup does not bundle CraftBukkit/NMS, BoostedYAML, FoliaLib, ViaVersion API,
-or a proxy implementation.
+The client uses the same decision to choose the fallback player-message
+validator when a sender lacks a valid chat session. With profile keys and the
+indicator set, the client can reject unsigned player messages. The server
+plugin never rewrites those messages. A network trace showing delivery cannot
+prove their presentation in the client. Before deployment, check real signed
+Java chat, unsigned senders and bridged chat with the intended chat plugins.
+Treat a missing message or validation error as a reason to hold the rollout.
 
-PacketEvents calls its Paper/Bukkit bootstrap artifact and builder `spigot`.
-Those upstream names remain visible in source imports, but this fork compiles,
-describes, verifies, and tests only a Paper plugin. No Spigot server artifact is
-produced or supported.
+## Optional bridges
 
-## No External Integrations
+Geyser's local transport is excluded. On Java TCP connections the public
+Floodgate `isFloodgatePlayer(UUID)` and Geyser `isBedrockPlayer(UUID)` APIs
+are queried when their plugins are present, via those plugins' class loaders.
+Both must exclude Bedrock. A disabled or unreadable provider leaves the
+login unchanged. Lookup exceptions produce a rate-limited warning. No
+name-based inference, identity service, permissions plugin or external call
+is needed. No bridge is mandatory.
 
-Build `007` declares no soft dependencies and supports no proxy or
-protocol-translation integration. Its only certified path is a native 26.2
-client joining Paper 26.2 directly. A proxy or translated old-client connection
-is not a supported deployment path.
-
-The plugin does not expose commands, permissions, settings, placeholders, or a
-public API.
-
-## Paper Runtime
-
-The production source uses the Paper/Bukkit API, while embedded PacketEvents
-uses Paper's Adventure types. It contains no versioned NMS class and no Folia
-support declaration. Build `007` handles only the modern `JOIN_GAME` packet;
-the historical `SERVER_DATA` old-client path is not included.
+The handler runs on the native side before any Via translation. ViaVersion
+and ViaBackwards remain external, with no hook or load-order requirement.
+Test the actual installed versions. An upstream proxy hiding transport and
+bridge identity is outside the verified boundary.

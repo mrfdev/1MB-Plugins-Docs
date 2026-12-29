@@ -101,6 +101,16 @@ test('examples use real arguments or stay empty if players must supply a value',
   assert.doesNotMatch(await playerPage('plugins/passportdiscovery.mdx'), /\/passport stats oneblock/);
 });
 
+test('alternative commands from a single table cell can be copied separately', async () => {
+  const { commands } = JSON.parse(await readFile(new URL('../public/commands.json', import.meta.url), 'utf8'));
+  for (const command of ['/xmastree menu', '/xmastree gui']) {
+    const row = commands.find(item => item.command === command);
+    assert.equal(row?.example, command);
+    assert.match(row.description, /guide menu/);
+  }
+  assert.ok(!commands.some(item => / or \//.test(item.example)));
+});
+
 test('quick starts check your own status and avoid repeating the same command', async () => {
   const quickStart = async slug => (await playerPage(`plugins/${slug}.mdx`)).split('## Quick Start')[1].split('## Commands')[0];
   assert.match(await quickStart('discordchat'), /`\/discordchat status`/);

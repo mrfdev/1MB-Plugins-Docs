@@ -1,9 +1,5 @@
 # 1MB-AntiXRay Configuration
 
-Runtime config file: `plugins/1MB-AntiXRay/config.yml`
-
-The plugin uses Bukkit's comment-aware `YamlConfiguration` support. Missing defaults and missing comments are restored on startup, `/xlu reload`, and `/xlu debug set` without overwriting existing admin-edited values.
-
 ## Startup
 
 | Setting | Default | Valid values | Reload behavior | What it controls |
@@ -16,37 +12,13 @@ The plugin uses Bukkit's comment-aware `YamlConfiguration` support. Missing defa
 | --- | --- | --- | --- | --- |
 | `queue.enabled` | `true` | `true`, `false` | Takes effect on `/xlu reload`, `/xlu debug set`, or server restart for new requests. | Queues new lookups instead of rejecting them while another lookup is running. |
 
-## Baseline
-
-| Setting | Default | Valid values | Reload behavior | What it controls |
-| --- | --- | --- | --- | --- |
-| `baseline.enabled` | `true` | `true`, `false` | Takes effect on `/xlu reload`, `/xlu debug set`, or server restart. | Enables cached server-baseline comparisons when `baseline.yml` exists. |
-| `baseline.include-in-reports` | `true` | `true`, `false` | Takes effect on `/xlu reload`, `/xlu debug set`, or server restart. | Shows the `Server Baseline` line in reports when baseline data is available. |
-| `baseline.periods` | `30`, `90`, `365`, `alltime` | YAML list of positive whole numbers and/or `alltime` | Takes effect on reload, but only influences future baseline rebuilds and future matching. | Controls which windows `/xlu debug baseline rebuild` caches. |
-
-## Staff Verdict
-
-| Setting | Default | Valid values | Reload behavior | What it controls |
-| --- | --- | --- | --- | --- |
-| `staff-verdict.minimum-tracked-breaks` | `500` | whole numbers `>= 0` | Applies on reload or restart. | Minimum tracked breaks required before the plugin stops saying there is too little data. |
-| `staff-verdict.review.diamond-percent` | `1.00` | decimal `>= 0` | Applies on reload or restart. | Diamond threshold for `Worth review`. |
-| `staff-verdict.review.redstone-percent` | `2.50` | decimal `>= 0` | Applies on reload or restart. | Redstone threshold for `Worth review`. |
-| `staff-verdict.review.emerald-percent` | `0.25` | decimal `>= 0` | Applies on reload or restart. | Emerald threshold for `Worth review`. |
-| `staff-verdict.review.high-value-percent` | `5.00` | decimal `>= 0` | Applies on reload or restart. | Combined high-value threshold for `Worth review`. |
-| `staff-verdict.alert.diamond-percent` | `2.00` | decimal `>= 0` | Applies on reload or restart. | Diamond threshold for `Unusual pattern`. |
-| `staff-verdict.alert.redstone-percent` | `4.00` | decimal `>= 0` | Applies on reload or restart. | Redstone threshold for `Unusual pattern`. |
-| `staff-verdict.alert.emerald-percent` | `0.50` | decimal `>= 0` | Applies on reload or restart. | Emerald threshold for `Unusual pattern`. |
-| `staff-verdict.alert.high-value-percent` | `8.00` | decimal `>= 0` | Applies on reload or restart. | Combined high-value threshold for `Unusual pattern`. |
-
-All percentage settings are percentage points, not fractions. For example, `1.00` means `1.00%`.
-
 ## Reports and Display
 
 | Setting | Default | Valid values | Reload behavior | What it controls |
 | --- | --- | --- | --- | --- |
 | `reports.auto-export` | `true` | `true`, `false` | Applies on reload or restart for future exports. | Automatically writes lookup and compare reports to `plugins/1MB-AntiXRay/reports/`. |
 | `display.friendly-material-names` | `false` | `true`, `false` | Applies on reload or restart. | Uses friendly names such as `Diamond Ore` instead of `diamond_ore`. |
-| `defaults.lookup-days` | `30` | whole numbers `>= 1` | Applies on reload or restart. | Default lookup window for `/xlu <player-or-uuid>` when `[days]` is omitted. |
+| `defaults.lookup-days` | `30` | whole numbers from `1` through `24855` | Applies on reload or restart. | Default lookup window for `/xlu <player-or-uuid>` when `[days]` is omitted. The maximum keeps conversion to CoreProtect's signed-int seconds parameter safe. |
 
 ## Console Report
 

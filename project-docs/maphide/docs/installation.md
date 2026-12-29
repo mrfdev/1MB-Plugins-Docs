@@ -3,20 +3,25 @@
 ## Requirements
 
 - Paper server with BlueMap installed.
-- Java 25 for this build.
-- Paper 26.1.2 is the compile target.
-- Paper 1.21.11, 26.1.2, and 26.2 have local compatibility test coverage for this code line.
+- Installed Oracle JDK 25 for Gradle and compilation, targeting Java 25 bytecode.
+- Installed Oracle JDK 27 for all automated Java tests and Paper runtime verification.
+- Installed Gradle 9.8.0+ and Python 3.11+ on PATH for build and fixture verification.
+- Paper 26.3 build 263 stable is the maintained compile and release-test target.
+- The exact compile coordinate is `io.papermc.paper:paper-api:26.3.build.263-stable`.
+- BlueMapAPI `de.bluecolored:bluemap-api:2.8.2` and PlaceholderAPI `me.clip:placeholderapi:2.12.3` are resolved from their official Maven repositories.
 - PlaceholderAPI is optional.
+
+This release declares `api-version: 26.3` and is not intended for older Paper versions.
 
 ## Runtime Dependencies
 
 Required:
 
-- BlueMap
+- BlueMap 5.29 Paper JAR for this verification target.
 
 Optional:
 
-- PlaceholderAPI, for `%maphide_*%` placeholders.
+- PlaceholderAPI 2.12.3, for `%maphide_*%` placeholders.
 - A permissions plugin such as LuckPerms, for rank-specific access and forced visibility nodes.
 
 ## Install
@@ -41,24 +46,6 @@ Optional:
 
 Existing `config.yml` values are preserved. Missing defaults and managed comments are added during reload/startup.
 
-## Build
-
-The normal local build command is:
-
-```sh
-gradle --no-daemon build
-```
-
-The jar name follows this pattern:
-
-```text
-1MB-BlueMap-MapHide-v2.0.0-<build>-j25-26.1.2.jar
-```
-
-`2.0.0` is the plugin version. The three-digit build number is stored in `build-number.txt` and advances for each new build. The `j25` and `26.1.2` parts identify the local Java and Paper target used for the build.
-
-The Gradle deploy task copies the jar into local ignored test-server plugin folders and appends `.disabled` to older active MapHide jars.
-
 ## Readiness Check
 
 Use:
@@ -71,4 +58,4 @@ Use:
 /bmpc debug placeholders
 ```
 
-The status output should show the MapHide version/build, BlueMap version, server version, Java runtime, and target build.
+The status output should show the MapHide version/build, exact compiled Paper API, BlueMap version, server version, Java runtime, and target build.

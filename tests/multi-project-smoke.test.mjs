@@ -127,11 +127,15 @@ official_project: true
 `);
   await writeFile(path.join(standalone, 'docs', 'staff-guide.md'), `# Lootboxes Staff Reference
 
-Use reviewed configuration and backups.
+Use reviewed configuration and backups. See the [commands](commands.md#access).
 `);
   await writeFile(path.join(standalone, 'docs', 'commands.md'), `# Lootboxes Commands
 
 Only reviewed commands belong here.
+
+## Access
+
+See the [staff guide](staff-guide.md) or [player guide](player-guide.md).
 `);
   await mkdir(path.join(standalone, 'docs', 'catalogue'), { recursive: true });
   await writeFile(path.join(standalone, 'docs', 'catalogue', 'price-catalogue.json'), JSON.stringify({
@@ -173,6 +177,10 @@ See the [overview](../README.md), [reference](commands.md#lootboxes-commands), a
 | \`/lootbox info\` | Explains Lootboxes. | \`/lootbox info\` |
 `);
 
+  // Exercise a new registration, independently of the real Lootbox project's reviewed files.
+  await writeFile(path.join(repoRoot, 'docs-sources.json'), JSON.stringify({
+    ...registry, projects: registry.projects.filter(project => project.id !== 'lootbox'),
+  }));
   runNode(repoRoot, 'scripts/sync-docs.mjs', ['--import', '--source', standalone]);
   assert.equal(
     await readFile(cmiReadme, 'utf8'),
@@ -279,6 +287,12 @@ Train the mcMMO skills that are enabled on 1MoreBlock.
     await readFile(path.join(repoRoot, 'src', 'content', 'docs', 'staff-reference', 'custom-server-plugins', 'lootbox', 'commands.md'), 'utf8'),
     /Only reviewed commands belong here/,
   );
+  const staffDir = path.join(repoRoot, 'src/content/docs/staff-reference/custom-server-plugins/lootbox');
+  const staffHome = await readFile(path.join(staffDir, 'index.md'), 'utf8');
+  const staffCommands = await readFile(path.join(staffDir, 'commands.md'), 'utf8');
+  assert.ok(staffHome.includes('[commands](/staff-reference/custom-server-plugins/lootbox/commands/#access)'));
+  assert.ok(staffCommands.includes('[staff guide](/staff-reference/custom-server-plugins/lootbox/)'));
+  assert.ok(staffCommands.includes('[player guide](/player-guides/custom-server-plugins/lootbox/)'));
   assert.match(
     await readFile(path.join(repoRoot, 'src', 'content', 'docs', 'player-guides', 'custom-server-plugins', 'lootbox', 'price-catalogue', 'index.mdx'), 'utf8'),
     /PriceCatalogue/,

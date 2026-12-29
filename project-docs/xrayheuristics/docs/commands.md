@@ -1,9 +1,5 @@
 # Commands
 
-Main command: `/xrayer`
-
-The bare `/xrayer` command with no arguments opens the help page. `/xrayer info` is the public onboarding command required by the central docs system.
-
 ## Command Reference
 
 | Command | Aliases | Permission | Console | Notes |
@@ -26,26 +22,6 @@ The bare `/xrayer` command with no arguments opens the help page. `/xrayer info`
 | `/xrayer vault` | `v` | `xrayheuristics.admin` or `AXH.Commands.Vault` | no | Opens the handled-player vault GUI. |
 | `/xrayer absolve <player>` | `a` | `xrayheuristics.admin` or `AXH.Commands.AbsolvePlayer` | yes | The target must be online so items can be returned. |
 | `/xrayer purge <player>` | `p` | `xrayheuristics.admin` or `AXH.Commands.PurgePlayer` | yes | Command path only removes online targets. |
-
-## Debug Set Keys
-
-`/xrayer debug set` supports a verified subset of `config.yml`, including:
-
-- `suspicion-threshold`
-- `debug-verbose-mining-session`
-- `track-worlds`
-- `consider-adjacent-within-distance`
-- `minimum-blocks-mined-to-next-vein`
-- `ignore-higher-than-overworld-altitude`
-- `ignore-higher-than-nether-altitude`
-- `store-copy`
-- `cleanse-player-items`
-- `send-message-to-player`
-- `nullify-suspicion-after-punish`
-- `tell-players-with-permission`
-- `add-random-dummy-xrayer`
-- `use-heads-in-gui`
-- all verified ore-weight keys shown in [configuration.md](configuration.md)
 
 ## Command Behavior Notes
 

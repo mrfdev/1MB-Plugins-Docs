@@ -6,7 +6,7 @@ This namespace is a public documentation-only copy from the source project regis
 - Project id: `cmi-api`
 - Source repository: `mrfdev/1MB-Library`
 - Source commit: `6b722897`
-- Source state: `clean`
+- Source state: `local changes present at sync time`
 - Public README source: `public-docs/README.md`
 - Copied files: reviewed public guides and selected sections only
 - Required private exclusions checked: 52

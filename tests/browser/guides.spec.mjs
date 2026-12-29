@@ -1,5 +1,30 @@
 import { test, expect } from '@playwright/test';
 
+for (const [id, title, command] of [
+  ['1mb-xrayhunter', '1MB-XRayHunter Guide', '/xrayhunter info'],
+  ['plotmarkers', 'PlotMarkers Guide', '/plotmarkers status'],
+]) {
+  test(`${title} opens from the plugin link and the command directory`, async ({ page }) => {
+    const alias = `/custom-server-plugins/${id}/`;
+    const guide = '/player-guides' + alias;
+    await page.goto(alias);
+    await expect(page).toHaveURL(guide);
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    await expect(page.getByRole('main')).toContainText(command);
+    await expect(page.getByRole('main').getByRole('link', { name: 'Technical overview', exact: true }).first())
+      .toHaveAttribute('href', `https://github.com/mrfdev/1MB-Plugins-Docs/blob/main/project-docs/${id}/README.md`);
+
+    await page.goto('/player-guides/commands/?q=' + encodeURIComponent(command));
+    const directory = page.getByRole('region', { name: 'Command directory' });
+    const copy = page.getByRole('button', { name: 'Copy ' + command, exact: true });
+    const result = directory.getByRole('row').filter({ has: copy });
+    await result.getByRole('button').click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
+    await result.getByRole('link').first().click();
+    await expect(page).toHaveURL(guide);
+  });
+}
+
 test('players can go from the home page to Bedrock setup or a price lookup', async ({ page }) => {
   await page.goto('/');
   const home = page.getByRole('main');

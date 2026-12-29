@@ -7,13 +7,15 @@ TeamMsg combines the existing 1MBStaffMsg and NotableMsg features into one staff
 Available features include:
 
 - the existing `/s`, `/staffmsg`, `/cmi staffmsg`, and `/1mbstaffmsg` recent-history workflow;
-- the existing `/n` notable/community-assistant channel, persistent toggle, recent history, and DiscordSRV bridge;
+- the existing `/n` notable/community-assistant channel, runtime toggle, recent history, and DiscordSRV bridge
 - the same StaffMsg and NotableMsg prefixes, commands, permissions, placeholders, translations, and data paths used before consolidation;
 - one TeamMsg lifecycle switch for making both modules active or dormant;
 - independent StaffMsg and NotableMsg module switches for live isolation and hotfixes;
 - a global debug logging switch without changing either channel's normal behavior.
 
 Detailed module references remain available in [1MBStaffMsg](staffmsg.md) and [NotableMsg](notablemsg.md).
+
+The `/n on` choice applies to subsequent chat messages while NotableMsg is running. The module clears that choice when disabled or restarted. Check `/n status` before sending private text after a restart.
 
 ## Commands
 

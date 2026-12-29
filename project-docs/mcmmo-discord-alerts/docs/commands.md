@@ -1,10 +1,10 @@
 # Commands
 
-This repository does not implement Minecraft commands. It configures DiscordSRV alerts around mcMMO and related server events.
+This project uses existing mcMMO and DiscordSRV commands.
 
 ## Player-Facing Commands Mentioned By The Alert
 
-The mcMMO Discord embed points players toward these existing mcMMO commands:
+Every milestone card includes the same progress hint, even when skill data is unavailable.
 
 | Command | Purpose |
 | --- | --- |
@@ -13,18 +13,31 @@ The mcMMO Discord embed points players toward these existing mcMMO commands:
 | `/mctop` | Shows top mcMMO players. |
 | `/mcstats discord` | Shows Discord-oriented mcMMO progress output when available on the server. |
 
-These commands are owned by mcMMO or the server's mcMMO setup, not by this alert configuration.
+The server's mcMMO setup controls which commands are available.
 
 ## Maintainer Commands
 
-After editing `alerts.yml`, maintainers reload DiscordSRV with:
+Run the local check from the project root after updating both copies.
+
+```sh
+./scripts/validate.sh
+```
+
+In game, use [PlaceholderAPI's parse command](https://wiki.placeholderapi.com/users/commands/) to check your own power level and one skill on a test server.
+
+```text
+/papi parse me %mcmmo_power_level%
+/papi parse me %mcmmo_level_mining%
+```
+
+After saving the [marked block](installation.md) on the test server, reload DiscordSRV.
 
 ```text
 /discord reload
 ```
 
-Use the server console if player permissions are not available in-game.
+The server console can also run `discord reload`.
 
 ## Info Command Note
 
-There is no `/mcstats info` command provided by this alert package. The central docs entry uses `/mcstats` as the main player-facing command because that is the mcMMO command shown in the Discord alert, but the alert package itself is configuration rather than a command-owning Paper plugin.
+The docs list `/mcstats` as the main command for checking progress. The alert adds no `/mcstats info` command.

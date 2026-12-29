@@ -2254,16 +2254,20 @@ function commandRowsFromMarkdownTables(section) {
       headers = cells.map(normalizeHeading);
       continue;
     }
-    const command = cells[headers.indexOf('command')];
+    // Help without its optional topic is the public, copyable command.
+    const command = cells[headers.indexOf('command')]?.replace(/^(\/\S+ help) \[command\]$/i, '$1');
     if (!command?.startsWith('/') || command.toLowerCase().includes('command')) continue;
     const who = headers.findIndex(header => ['who', 'who it helps', 'audience'].includes(header));
     if (who >= 0 && !/^(?:player(?:\/console)?|anyone|everyone)$/i.test(cells[who])) continue;
     const purpose = headers.findIndex(header => /^(?:what |behavior |description|explanation|purpose|use$)/.test(header));
-    rows.push({
-      command,
-      explanation: cells[purpose] ?? cells[headers.indexOf('notes')] ?? '',
-      example: cells[headers.indexOf('example')] ?? '',
-    });
+    const alternatives = command.split(/\s+or\s+(?=\/)/i);
+    for (const option of alternatives) {
+      rows.push({
+        command: option,
+        explanation: cells[purpose] ?? cells[headers.indexOf('notes')] ?? '',
+        example: alternatives.length === 1 ? cells[headers.indexOf('example')] ?? '' : '',
+      });
+    }
   }
   return rows;
 }
@@ -2783,8 +2787,22 @@ This is a reviewed documentation snapshot of shops found at <code>/warp shops</c
       }
 
       if (entry.staffGuideFile) {
+        const staffBodyFor = (text, source) => {
+          const body = stripDocumentPreamble(text);
+          if (entry.kind !== 'imported') return body;
+          const { id, player_guide, staff_guide, staff_documents } = entry.manifest;
+          const base = `/staff-reference/${definition.playerDirectory}/${id}/`;
+          return rewriteRelativeDocLinks(body, source, (resolved, anchor) => {
+            if (resolved === staff_guide) return base + anchor;
+            if (resolved === player_guide) return `/player-guides/${definition.playerDirectory}/${id}/${anchor}`;
+            const child = Object.entries(staff_documents ?? {}).find(([, file]) => file === resolved);
+            if (child) return `${base}${child[0]}/${anchor}`;
+            const file = assertPathRelativeToDocs(resolved, `${id} staff guide link`);
+            return `${publicRepoBlob}/project-docs/${id}/${file}${anchor}`;
+          });
+        };
         const staffSource = await readFile(entry.staffGuideFile, 'utf8');
-        const staffBody = stripDocumentPreamble(staffSource);
+        const staffBody = staffBodyFor(staffSource, entry.manifest.staff_guide);
         const staffProjectOutput = path.join(staffOutputRoots.get(entry.manifest.category), entry.manifest.id);
         await mkdir(staffProjectOutput, { recursive: true });
         await writeFile(path.join(staffProjectOutput, 'index.md'), `---
@@ -2806,7 +2824,7 @@ ${entry.kind === 'imported'
 
         for (const document of entry.staffDocumentFiles) {
           const documentSource = await readFile(document.file, 'utf8');
-          const documentBody = stripDocumentPreamble(documentSource);
+          const documentBody = staffBodyFor(documentSource, entry.manifest.staff_documents[document.slug]);
           const heading = documentSource.match(/^#\s+(.+?)\s*$/m)?.[1] ?? `${entry.manifest.name} ${document.slug}`;
           await writeFile(path.join(staffProjectOutput, `${document.slug}.md`), `---
 title: ${JSON.stringify(heading)}

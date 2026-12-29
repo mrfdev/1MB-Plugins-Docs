@@ -1,41 +1,36 @@
 # 1MB Shop staff operations
 
-This is the public-safe staff reference for the maintained 1MoreBlock buy-only shop. It intentionally excludes live values, private builds, databases, player records, server paths, and internal incident procedures.
+This is the public-safe staff reference for the maintained 1MoreBlock buy-only shop. It intentionally excludes live values, private builds, database contents, player records, credentials, and private incident records.
 
 ## First checks
 
 | Command | Purpose |
 | --- | --- |
 | `/buy version` | Show plugin, Java, Paper target, and runtime metadata. |
-| `/buy status` | Show catalogue generation/counts, default shop, database, economy, and PlaceholderAPI state. |
+| `/buy status` | Show catalogue generation/counts, default shop, database, economy, purchase journal and recovery, and PlaceholderAPI state. |
 | `/buy admin` | Open permission-filtered staff reference pages. |
 | `/buy debug health` | Review read-only service and hook health. |
 | `/buy debug illegal` | Audit every listing against the plain-vanilla survival and CMI Worth policy. |
+| `/buy admin whyprice [material] [online-player]` | Explain the current Worth, listing multiplier, optional player modifier, sale, and final price; click to copy a short player answer. |
 
 After configuration or shop changes, use `/buy reload`, wait for the catalogue to finish loading, and rerun status plus the illegal-listing audit. A reload is not a substitute for stopped-state backup or purchase regression checks.
+
+If a purchase says AutoSell is on, have the player run `/autosell toggle`
+and confirm that selling is off. A wait-and-retry message means AutoSell is
+still settling a request or cannot be checked; toggling again can turn it back
+on. If the message persists, check that `1MB-CMIAPI-AutoSell` is enabled and
+exposes the 1MB-Library reward-safety API. The shop logs unavailable API checks
+with rate limiting. If AutoSell changes after charging, verify the refund or
+follow the purchase recovery runbook if the outcome is uncertain.
+
+The messages are configurable under `MSG.AUTOSELL.ENABLED`,
+`MSG.AUTOSELL.UNAVAILABLE`, `MSG.AUTOSELL.CHANGED`, and `MSG.AUTOSELL.REFUNDED` in `lang.yml`.
 
 ## Catalogue policy
 
 Real purchase listings must be obtainable vanilla survival items with an exact base entry in CMI `Worth.yml`. Do not list renamed, enchanted, custom-model, filled-container, spawner, potion, suspicious-state, or other custom/component-bearing variants.
 
 `/buy debug illegal [blockers|policy|worth|safe|all] [page]` is read-only. Fix source YAML deliberately, back it up, reload, and rerun the audit. GUI-only controls such as player heads and navigation items are classified separately from purchasable listings.
-
-## CMI Worth comparison
-
-- `/buy admin worthdrift [drift|above|below|missing|all] [page]` compares configured unit prices with exact CMI base Worth values.
-- `/buy admin worthhelper <material> [page]` lists every source location and a descriptive median-based helper total.
-
-These commands are diagnostic. Their helper values are not automatic pricing authority and do not edit files.
-
-## Controlled price editing
-
-1. Create a read-only plan with `/buy admin price preview <material> <multiplier>`.
-2. Review every location and value with `/buy admin price plan <plan-id> [page]`.
-3. Apply only the intended, unexpired plan with `/buy admin price apply <plan-id>`.
-4. Review `/buy admin price history [page]` and verify the catalogue plus representative purchases.
-5. Use `/buy admin price rollback <change-id>` only when the affected YAML still matches the applied hashes.
-
-Apply and rollback require separate permissions. The editor creates local backups and manifests, validates stable source snapshots, writes atomically, and performs a controlled catalogue reload. Never manually modify an active plan or its audit directory.
 
 ## Daily caps
 
@@ -45,22 +40,14 @@ Apply and rollback require separate permissions. The editor creates local backup
 
 `/buy admin stats status`, `global`, and `player` provide retained operational summaries. Authorized staff can change retention/timezone/top/failure settings, enable or disable recording, reload policy, purge expired rows, and request aggregate-only CSV exports.
 
-Statistics are local operational records. Do not publish player-level output or database files. Review even aggregate exports before sharing.
+Statistics are local operational records. Success notification, post-transaction events, and statistics happen after journal completion and may be absent after a crash, so they are never recovery proof. Do not publish player-level output or database files. Review even aggregate exports before sharing.
 
-## Safe change procedure
+## Listing limits and sales
 
-1. Back up the JAR and complete data folder while stopped when the change affects runtime files.
-2. Record exactly which YAML values are intentionally changed.
-3. Apply the smallest change and reload only when the feature supports it.
-4. Wait for catalogue publication and inspect `/buy status` plus `/buy debug illegal`.
-5. Test permissions, browsing, price display, one normal purchase, insufficient funds, and full inventory as appropriate.
-6. Confirm no unexpected persisted changes or ShopGUIPlus errors.
-7. Retain the matching rollback snapshot until the change is accepted.
+Use `/buy admin itemlimits audit` to inspect configured limits and candidates, then `/buy admin itemlimits status <online-player> <shop> <item>` for a player's usage. A separately authorized reset takes `<daily|all>` and is refused during active purchase/recovery work. Global-cap and listing-limit bypasses are separate and neither bypasses recovery or AutoSell checks.
 
-## More reference
+`/buy admin rate status` shows the current sale. Authorized staff can start one with `/buy admin rate 15m 25`, stop it with `stop`, or reload `purchase-rates.yml` with `reload`. Expiry survives restarts. A sale applies once to effective prices without rewriting base shop prices. Players inspect it through `/buy sale`.
 
-- [Complete command reference](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/commands/)
-- [Permission reference](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/permissions/)
-- [Placeholder reference](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/placeholders/)
-- [Technical overview](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/technical-overview/)
-- [Searchable price catalogue](https://docs.1moreblock.com/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/)
+## Explaining a price
+
+Use `/buy admin whyprice <material> [online-player]`, or hold the item and run `/buy admin whyprice`. In-game reports use your own modifiers unless you name another online player. Console reports use the listing and active sale when you omit the player. Treat the recipe section as an estimate based on current inputs. CMI Worth.yml stores the saved Worth value. Hover the final copy action to preview the answer, click to copy it, and read it before pasting into chat.

@@ -738,6 +738,22 @@
       ]
     },
     {
+      "command": "/afkshrine next",
+      "description": "Shows unclaimed tokens and their earliest expiry, with a link to review your balance.",
+      "example": "/afkshrine next",
+      "aliases": [],
+      "feature": "AFKShrine",
+      "guide": "/player-guides/plugins/afkshrine/",
+      "category": "1MoreBlock Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/plugins/journeymap/",
+        "/player-guides/plugins/kitstreaks/",
+        "/player-guides/plugins/passportdiscovery/",
+        "/player-guides/other-server-features/advanced-achievements/"
+      ]
+    },
+    {
       "command": "/recording",
       "description": "Toggles recording mode for your account.",
       "example": "/recording",
@@ -7615,6 +7631,86 @@
       ]
     },
     {
+      "command": "/menu search <words>",
+      "description": "Finds buttons you can use by name, id or visible command.",
+      "example": "/menu search worlds",
+      "aliases": [],
+      "feature": "Menu",
+      "guide": "/player-guides/plugins/menu/",
+      "category": "1MoreBlock Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/next-and-guidance/",
+        "/player-guides/commands/",
+        "/player-guides/plugins/wiki/",
+        "/player-guides/plugins/scheduledtips/"
+      ]
+    },
+    {
+      "command": "/menu favourite [id]",
+      "description": "Opens the editor or adds or removes a button by id.",
+      "example": "/menu favourite worlds",
+      "aliases": [],
+      "feature": "Menu",
+      "guide": "/player-guides/plugins/menu/",
+      "category": "1MoreBlock Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/next-and-guidance/",
+        "/player-guides/commands/",
+        "/player-guides/plugins/wiki/",
+        "/player-guides/plugins/scheduledtips/"
+      ]
+    },
+    {
+      "command": "/menu favourites [clear [confirm]]",
+      "description": "Opens your saved buttons or asks you to confirm clearing them.",
+      "example": "/menu favourites",
+      "aliases": [],
+      "feature": "Menu",
+      "guide": "/player-guides/plugins/menu/",
+      "category": "1MoreBlock Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/next-and-guidance/",
+        "/player-guides/commands/",
+        "/player-guides/plugins/wiki/",
+        "/player-guides/plugins/scheduledtips/"
+      ]
+    },
+    {
+      "command": "/menu recent [clear]",
+      "description": "Shows recent choices or clears the list.",
+      "example": "/menu recent",
+      "aliases": [],
+      "feature": "Menu",
+      "guide": "/player-guides/plugins/menu/",
+      "category": "1MoreBlock Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/next-and-guidance/",
+        "/player-guides/commands/",
+        "/player-guides/plugins/wiki/",
+        "/player-guides/plugins/scheduledtips/"
+      ]
+    },
+    {
+      "command": "/menu settings",
+      "description": "Opens your personal display and history controls.",
+      "example": "/menu settings",
+      "aliases": [],
+      "feature": "Menu",
+      "guide": "/player-guides/plugins/menu/",
+      "category": "1MoreBlock Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/next-and-guidance/",
+        "/player-guides/commands/",
+        "/player-guides/plugins/wiki/",
+        "/player-guides/plugins/scheduledtips/"
+      ]
+    },
+    {
       "command": "/potions",
       "description": "Inspect a custom event potion held in either hand.",
       "example": "/potions",
@@ -7759,9 +7855,73 @@
       ]
     },
     {
-      "command": "/buy search <query> [page]",
-      "description": "Searches accessible vanilla listings by material or name.",
+      "command": "/buy search [query] [page]",
+      "description": "Searches accessible listings by material, name, or item ID.",
       "example": "/buy search oak log",
+      "aliases": [],
+      "feature": "1MB Shop",
+      "guide": "/player-guides/custom-server-plugins/1mb-shopgui-plus/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/buy favorite [open|status|set [shop] [page]|clear]",
+      "description": "Saves or opens one accessible shop page.",
+      "example": "/buy favorite set",
+      "aliases": [],
+      "feature": "1MB Shop",
+      "guide": "/player-guides/custom-server-plugins/1mb-shopgui-plus/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/buy recent",
+      "description": "Shows up to eight newest retained successful purchases.",
+      "example": "/buy recent",
+      "aliases": [],
+      "feature": "1MB Shop",
+      "guide": "/player-guides/custom-server-plugins/1mb-shopgui-plus/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/buy rebuy",
+      "description": "Reopens your newest retained purchase's current listing without buying it.",
+      "example": "/buy rebuy",
+      "aliases": [],
+      "feature": "1MB Shop",
+      "guide": "/player-guides/custom-server-plugins/1mb-shopgui-plus/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/buy sale",
+      "description": "Shows the current announced discount and time remaining.",
+      "example": "/buy sale",
       "aliases": [],
       "feature": "1MB Shop",
       "guide": "/player-guides/custom-server-plugins/1mb-shopgui-plus/",
@@ -7871,7 +8031,7 @@
     },
     {
       "command": "/bookexport help",
-      "description": "Shows the commands available to you.",
+      "description": "Shows commands available to you or help for one topic.",
       "example": "/bookexport help",
       "aliases": [
         "/bexport"
@@ -8009,7 +8169,7 @@
     },
     {
       "command": "/floatie progress",
-      "description": "Show how many floaties you have completed.",
+      "description": "Show your completed floaties and reward status.",
       "example": "/floatie progress",
       "aliases": [],
       "feature": "Summer Floaties",
@@ -8024,7 +8184,7 @@
     },
     {
       "command": "/lc",
-      "description": "Find Lootbox help and the commands available to you.",
+      "description": "Shows the Lootbox help list.",
       "example": "/lc",
       "aliases": [],
       "feature": "Lootbox",
@@ -8069,7 +8229,7 @@
     },
     {
       "command": "/lc help",
-      "description": "Shows commands you are permitted to use.",
+      "description": "Shows the same help list, including commands reserved for staff.",
       "example": "/lc help",
       "aliases": [],
       "feature": "Lootbox",
@@ -8195,6 +8355,22 @@
       ]
     },
     {
+      "command": "/bmpc version",
+      "description": "Alias for /bmpc info.",
+      "example": "/bmpc version",
+      "aliases": [],
+      "feature": "1MB-MapHide",
+      "guide": "/player-guides/custom-server-plugins/maphide/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/other-server-features/bluemap/",
+        "/player-guides/custom-server-plugins/plotmarkers/",
+        "/player-guides/plugins/visit/",
+        "/player-guides/plugins/recordingmode/"
+      ]
+    },
+    {
       "command": "/mcstats",
       "description": "Check the skill levels shown in your mcMMO progress alerts.",
       "example": "/mcstats",
@@ -8242,7 +8418,7 @@
     },
     {
       "command": "/mcmmore stats",
-      "description": "Show your mcMMO More levels and XP.",
+      "description": "Show your levels and XP for enabled mcMMO More skills.",
       "example": "/mcmmore stats",
       "aliases": [],
       "feature": "1MB mcMMO More",
@@ -8369,6 +8545,22 @@
       ]
     },
     {
+      "command": "/mcmmore skills convert <skill>",
+      "description": "Show the native mcMMO targets available for one More skill.",
+      "example": null,
+      "aliases": [],
+      "feature": "1MB mcMMO More",
+      "guide": "/player-guides/custom-server-plugins/mcmmo-more/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/other-server-features/mcmmo/",
+        "/player-guides/other-server-features/jobs/",
+        "/player-guides/other-server-features/pyrofishingpro/",
+        "/player-guides/other-server-features/pyromining/"
+      ]
+    },
+    {
       "command": "/mcmmore skills convert <skill> <mcmmo-skill>",
       "description": "Quote a conversion when available.",
       "example": null,
@@ -8401,9 +8593,9 @@
       ]
     },
     {
-      "command": "/mcmmore convert <skill> [mcmmo-skill]",
-      "description": "Shorter conversion command.",
-      "example": null,
+      "command": "/mcmmore convert",
+      "description": "Shorter form of /mcmmore skills convert, with the same optional arguments.",
+      "example": "/mcmmore convert",
       "aliases": [],
       "feature": "1MB mcMMO More",
       "guide": "/player-guides/custom-server-plugins/mcmmo-more/",
@@ -8447,9 +8639,55 @@
       ]
     },
     {
+      "command": "/plotmarkers version",
+      "description": "Shows the installed release and build number.",
+      "example": "/plotmarkers version",
+      "aliases": [],
+      "feature": "PlotMarkers",
+      "guide": "/player-guides/custom-server-plugins/plotmarkers/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/other-server-features/bluemap/",
+        "/player-guides/custom-server-plugins/maphide/",
+        "/player-guides/plugins/visit/"
+      ]
+    },
+    {
+      "command": "/plotmarkers status",
+      "description": "Shows whether the map integrations are enabled.",
+      "example": "/plotmarkers status",
+      "aliases": [],
+      "feature": "PlotMarkers",
+      "guide": "/player-guides/custom-server-plugins/plotmarkers/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/other-server-features/bluemap/",
+        "/player-guides/custom-server-plugins/maphide/",
+        "/player-guides/plugins/visit/"
+      ]
+    },
+    {
       "command": "/shops",
-      "description": "Show the player commands available to you.",
+      "description": "Open your shop dashboard.",
       "example": "/shops",
+      "aliases": [],
+      "feature": "ShopChest",
+      "guide": "/player-guides/custom-server-plugins/shopchest/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/shops menu",
+      "description": "Open the targeted shop's details, or your dashboard when no shop is targeted.",
+      "example": "/shops menu",
       "aliases": [],
       "feature": "ShopChest",
       "guide": "/player-guides/custom-server-plugins/shopchest/",
@@ -8592,7 +8830,7 @@
     },
     {
       "command": "/shops search <item> [page]",
-      "description": "Find in-stock normal player shops selling an exact base material, four per page.",
+      "description": "Find normal player offers for an exact base material, four per page; unloaded shop stock is clearly marked unchecked.",
       "example": "/shops search stone_bricks",
       "aliases": [],
       "feature": "ShopChest",
@@ -8607,9 +8845,25 @@
       ]
     },
     {
-      "command": "/shops profile [player|uuid] [shops [page]]",
-      "description": "View a seller's Storefront Profile and scoped public shops.",
+      "command": "/shops profile [shops [page]]",
+      "description": "View your Storefront Profile and scoped public shops.",
       "example": "/shops profile",
+      "aliases": [],
+      "feature": "ShopChest",
+      "guide": "/player-guides/custom-server-plugins/shopchest/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/shops profile shopowner <player|uuid> [shops [page]]",
+      "description": "View another seller's Storefront Profile and scoped public shops; player names are suggested after shopowner.",
+      "example": null,
       "aliases": [],
       "feature": "ShopChest",
       "guide": "/player-guides/custom-server-plugins/shopchest/",
@@ -8657,6 +8911,22 @@
     {
       "command": "/shops profile featured <add|remove> <shop-id>",
       "description": "Manage up to three ordered Featured Listings; use featured clear to remove all.",
+      "example": null,
+      "aliases": [],
+      "feature": "ShopChest",
+      "guide": "/player-guides/custom-server-plugins/shopchest/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/shops profile display <create|remove|status>",
+      "description": "Place, remove, or inspect your one persistent Ender Chest-anchored Storefront Display.",
       "example": null,
       "aliases": [],
       "feature": "ShopChest",
@@ -8798,6 +9068,34 @@
       "command": "/xmastree info",
       "description": "Shows a short in-game event guide and the canonical docs link.",
       "example": "/xmastree info",
+      "aliases": [],
+      "feature": "XMas Tree",
+      "guide": "/player-guides/custom-server-plugins/xmas-tree/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/plugins/advent/",
+        "/player-guides/plugins/fireworks/"
+      ]
+    },
+    {
+      "command": "/xmastree menu",
+      "description": "Opens the in-game guide menu with crystal, tree, and present instructions, plus event progress links.",
+      "example": "/xmastree menu",
+      "aliases": [],
+      "feature": "XMas Tree",
+      "guide": "/player-guides/custom-server-plugins/xmas-tree/",
+      "category": "Custom Server Plugins",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/plugins/advent/",
+        "/player-guides/plugins/fireworks/"
+      ]
+    },
+    {
+      "command": "/xmastree gui",
+      "description": "Opens the in-game guide menu with crystal, tree, and present instructions, plus event progress links.",
+      "example": "/xmastree gui",
       "aliases": [],
       "feature": "XMas Tree",
       "guide": "/player-guides/custom-server-plugins/xmas-tree/",

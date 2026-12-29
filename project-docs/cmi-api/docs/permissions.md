@@ -6,12 +6,17 @@ Permission nodes follow this pattern:
 onembcmi.<plugin>.<type>.<specifics>
 ```
 
+The `/1mblib dashboard` command requires `onembcmi.global.dashboard` plus each section permission. For a basic feature overview add `onembcmi.global.features`. For receipt review add `onembcmi.global.transactions` and grant only the relevant feature admin nodes. Grant `onembcmi.global.explain` separately to staff trusted to inspect online player access. These new permissions default to operators.
+
 Use `global` for shared library commands:
 
 ```text
 onembcmi.global.guidance
 onembcmi.global.use
 onembcmi.global.status
+onembcmi.global.dashboard
+onembcmi.global.explain
+onembcmi.global.transactions
 onembcmi.global.doctor
 onembcmi.global.features
 onembcmi.global.storage

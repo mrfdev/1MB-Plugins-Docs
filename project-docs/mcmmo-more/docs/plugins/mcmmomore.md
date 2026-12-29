@@ -1,13 +1,5 @@
 # 1MB mcMMO More
 
-`1MB-mcMMO-More` is a companion Paper plugin that adds 1MB-owned custom skills without modifying mcMMO.
-
-It remains a standalone jar. When `1MB-CMIAPI-Lib` is installed, mcMMO More can optionally register itself with that shared library so other 1MB diagnostics can see this feature.
-
-Canonical public docs URL:
-
-`https://docs.1moreblock.com/custom-server-plugins/mcmmo-more/`
-
 ## mcMMO Relationship
 
 The plugin appends custom skills alongside mcMMO, but it does not register them as native mcMMO skills.
@@ -15,22 +7,25 @@ The plugin appends custom skills alongside mcMMO, but it does not register them 
 - `/mcstats` does not show mcMMO More skills. Use `/mcmmore stats`.
 - `/mctop` does not show mcMMO More skills. Use `/mcmmore top` or `/mcmmore top <skill>`.
 - Native mcMMO power level does not include mcMMO More levels.
-- The mcMMO More equivalent is the custom power shown by `/mcmmore stats` and `%onembmcmmore_power_level%`.
-- `%onembmcmmore_combined_power_level%` is available for display-only scoreboard totals. It reads native mcMMO power through mcMMO's API and adds mcMMO More custom power without writing to mcMMO data.
+- `/mcmmore stats` totals levels in enabled custom skills. `%onembmcmmore_power_level%` includes all configured custom skills, including retained levels in disabled skills.
+- `%onembmcmmore_combined_power_level%` adds native mcMMO power to the custom placeholder total for display.
 
 ## Commands
 
-- `/mcmmore stats [player]`: show custom skill stats. Inspecting another player requires admin permission and supports online players, saved plugin playerdata, and cached offline players.
+- `/mcmmore stats [player]`: show custom skill stats. Supplying a player requires both `onembmcmmore.command.use` and `onembmcmmore.admin`. The command supports online players, saved profiles, and cached offline players.
 - `/mcmmore skills`: list configured custom skills.
 - `/mcmmore skills convert [skill] [target]`: self-convert eligible More skill levels into native mcMMO levels when conversion is enabled.
-- `/mcmmore convert <skill> [target]`: shorter alias for the conversion flow.
+- `/mcmmore convert`: shorter form of `/mcmmore skills convert`, with the same optional arguments.
 - `/mcmmore help [skill]`: show command help or explain one configured skill, including description, activation, and perk tiers.
 - `/mcmmore activate <skill>`: activate the best unlocked perk tier for one skill.
 - `/mcmmore top`: show compact top lists for every configured custom skill.
 - `/mcmmore top <skill>`: show a detailed leaderboard for one custom skill.
 - `/mcmmore info`: show plugin info, version/build, starter commands, integration mode, and the canonical docs URL.
-- `/mcmmore reload`: admin reload of config and skill definitions.
-- `/mcmmore reset <player> [skill]`: admin test reset for an online player.
+- `/mcmmore validate` checks all five files without writing or applying settings.
+- `/mcmmore reload` validates settings, applies them and lists changed keys.
+- `/mcmmore why <online-player> <skill>` checks XP eligibility, including rank and skill settings.
+- `/mcmmore debug watch <online-player> [skill]` privately summarizes activity for 30 seconds. Use `/mcmmore debug watch stop` to stop early.
+- `/mcmmore reset <online-player> <skill|all>` previews progress. To proceed within 30 seconds, submit the suggested command including `confirm <token>`. A missing scope never resets a player. Conversion spending and history are retained.
 - `/mcmmore debug [page]`: admin diagnostics for status, build/runtime versions, commands, permissions, placeholders, config, health, player inspect, and skill inspect.
 - `/mcmmore debug skills <add|set|remove> <online-player> <skill> <levels>`: admin test command for mutating custom skill levels.
 - `/mcmmore debug reload <all|config|conversion|locale>`: admin runtime reload surface.
@@ -51,6 +46,7 @@ Debug pages:
 - `permissions`
 - `placeholders`
 - `inspect <player>`
+- `watch <online-player> [skill]` or `watch stop`
 - `skill <skill>`
 - `skills <add|set|remove> <online-player> <skill> <levels>`
 - `config`
@@ -58,9 +54,9 @@ Debug pages:
 - `reload <all|config|conversion|locale>`
 - `set <config> <key> <value>`
 
-`/mcmmore debug status` includes plugin version/build, Java build target, runtime Java version, Paper target, server engine/version, compile-time API dependency versions, detected dependency plugin versions, and the optional 1MB CMIAPI bridge state.
+`/mcmmore debug status` includes plugin version/build, Java build target and release JDK baseline, runtime Java version, Paper target, validated Paper build/channel/jar/checksum, PaperScript baseline, server engine/version, compile-time API dependency versions, detected dependency plugin versions, and the optional 1MB CMIAPI bridge state.
 
-Guarded list editing uses explicit operations:
+Guarded edits use explicit operations. Wait for each acknowledgement before the next change.
 
 ```text
 /mcmmore debug set locale prefix.hover-lines list:add &7Extra hover line
@@ -75,10 +71,10 @@ Only known scalar/list keys are editable through this command.
 
 ## Permissions
 
-- `onembmcmmore.command.use`: view own custom skill stats and plugin info.
+- `onembmcmmore.command.use`: use stats, skills, help, activate, and info commands.
 - `onembmcmmore.command.top`: view custom skill leaderboards.
 - `onembmcmmore.command.convert`: use conversion commands when conversion is enabled.
-- `onembmcmmore.admin`: reload, reset, and inspect other players.
+- `onembmcmmore.admin` allows validation, reloads, resets, XP watches and diagnostics such as `/mcmmore why <online-player> <skill>`.
 - `onembmcmmore.skills.<skill>`: earn a specific configured parent skill when that skill is enabled.
 - `onembmcmmore.convert.<more-skill>`: open conversion offers for one More skill.
 - `onembmcmmore.convert.<more-skill>.<mcmmo-skill>`: convert one More skill into one native mcMMO target.
@@ -108,6 +104,7 @@ Configured but disabled by default:
 - Defense: shield blocks, hostile damage survived, hostile projectiles survived, and optional PvP damage survived. Disabled while tuning.
 - Arcane: enchanting table, anvil combine, Dragon Breath collection, and disabled grindstone reclaim sources. Disabled while economy and loop controls are tested.
 - Husbandry: successful breeding and disabled care-feeding sources. Disabled while farm-density and cooldown controls are tested.
+- Presence: sustained qualifying active play through the `active_play` source. Disabled by default and deliberately awards only 1 XP per eligible minute.
 - Action: reserved for future wrecking/impact-style sources.
 
 ## Perks
@@ -122,6 +119,7 @@ Default tiers:
 - Defense: `250` Resistance I and Absorption I; `500` Resistance II and Absorption II; `1000` adds stronger Absorption and Regeneration.
 - Arcane: `250` Luck I; `500` Luck II and Night Vision; `1000` adds stronger Luck and Glowing. Dragon Breath collection can feed this parent skill when Arcane is enabled.
 - Husbandry: `250` Regeneration I; `500` Regeneration I and Luck I; `1000` stronger Regeneration and Luck.
+- Presence: no activated perk tiers. It is an automatic record of eligible active play.
 
 Activation is intentionally simple for now:
 
@@ -132,6 +130,8 @@ Activation is intentionally simple for now:
 Tab completion suggests enabled skills that the sender has unlocked by permission and that have perks configured, even before the first perk tier is reachable.
 
 The command requires the normal command permission, the skill-specific `onembmcmmore.skills.<skill>` permission, the skill to be enabled, and the player's level to meet at least one configured perk tier.
+
+Presence is therefore never suggested by `/mcmmore activate`, even when the skill is enabled and the player has its permission.
 
 ## Conversion
 
@@ -148,7 +148,7 @@ Runtime rules:
 - default ratio is `10` More levels for `1` native mcMMO level
 - default minimum spend is `250` More levels
 - default maximum grant is `25` native mcMMO levels per transaction
-- quotes respect native mcMMO target caps when `require-target-cap-room: true`
+- native skill and power caps constrain grants. `require-target-cap-room` allows reducing a quote to fit
 - confirmations use expiring tokens and exact quote matching
 - conversion history is stored under `conversions.<skill>` in this plugin's playerdata
 
@@ -167,13 +167,31 @@ Default target mapping:
 Custom skill XP and perk activation require:
 
 - `tracking.required-game-mode: SURVIVAL`
-- player is alive, online, not flying, and not inside a non-mount vehicle
+- player is alive, online, and not flying
+- the source's vehicle policy allows the player's current state; Presence blocks all vehicles, while Exploration's mounted-travel source accepts real ridable mounts but not boats or minecarts
 - player is not vanished through CMI when `tracking.block-vanished: true`
 - player is not in Bukkit/CMI god mode when `tracking.allow-god-mode: false`
 
-`tracking.allow-god-mode` is currently true for test-server survival + god-mode testing. Turn it off before live release.
+New installations use `tracking.allow-god-mode: false`. Migration preserves an explicit `true`. Review it before deployment. Setting `enabled: false` stops XP, perks and conversion while keeping read-only commands and administration available.
 
-CMI god/vanish state prefers the shared `1MB-CMIAPI-Lib` player-state helper when that bridge is available. If the lib is missing or too old, mcMMO More falls back to local reflection against CMI when `tracking.use-cmi-player-state: true`, so this plugin still has no compile dependency on CMI. Generic Bukkit vanish metadata is not checked; vanish support is intentionally CMI-backed for this server.
+CMI god/vanish checks prefer the shared `1MB-CMIAPI-Lib` player-state helper when the bridge supplies it. The direct CMI fallback is controlled by `tracking.use-cmi-player-state`. To disable both CMI state providers, set `integrations.cmiapi-lib.enabled` and `tracking.use-cmi-player-state` to `false`. Vanish checks use CMI state.
+
+## Presence Active Play
+
+Presence is an opt-in skill and is disabled by default at `skills.presence.enabled`. When enabled, XP also requires `onembmcmmore.skills.presence`. Its only source is `active_play`, and it has no activated perks.
+
+The default rate is 1 XP per qualifying minute. Presence uses `base-xp: 60.0` and `xp-growth: 0.0`, so each level always costs 60 XP: approximately one level per eligible active hour. A source's `xp-per-meter` field is a weight for Presence and other non-movement sources, not a statement that their XP is earned by distance; the parent skill value is only its fallback. Presence's time rate is controlled by `xp-per-minute` in `anti-exploit.yml`.
+
+A full default 60-second window qualifies only while all of the following remain true:
+
+- the shared eligibility checks pass, including required game mode, alive/online state, no flying, no vehicle, CMI vanish blocking, and the configured god-mode policy
+- sleeping is not allowed (`allow-sleeping: false`)
+- activity has been observed after this join (`require-activity-after-join: true`)
+- the player has either performed a recent action recognized by Paper's idle timer, within the default 60-second idle grace, or has real displacement while current movement input is held
+
+The second activity path requires both displacement and current input. A held key against a wall is not enough, and movement without input, such as passive transport or knockback, is not activity evidence on its own. A recent Paper idle-reset action can independently satisfy the first path. Presence must observe that reset after the session begins; Paper's newly initialized low idle duration after login is not treated as an action, and movement only qualifies its current sample. The movement bounds also reject tiny jitter and teleport-sized displacement.
+
+With `reset-progress-when-ineligible: true`, an ineligible sample clears the unfinished qualifying window rather than saving it for later. Credit advances by a fixed number of configured tracking ticks per successful sample, not by elapsed wall-clock time, and award-interval remainder is preserved. If the configured tracking sample period cannot fit at least twice inside the enabled Presence award window, and also its idle-grace window while activity checks are effective, the runtime clamps it to half the shorter applicable window and logs a warning. Scheduler stalls and lag therefore do not create catch-up XP.
 
 ## Visuals
 
@@ -217,29 +235,6 @@ Current default templates:
 
 These effects do not affect XP, perks, permissions, mcMMO data, or anti-exploit checks.
 
-## Anti-Exploit
-
-Rules live in:
-
-`plugins/1MB-mcMMO-More/anti-exploit.yml`
-
-`config.yml`, `conversion.yml`, `anti-exploit.yml`, `effects.yml`, and `Translations/Locale_EN.yml` are checked against bundled defaults on startup and runtime reload. Missing keys and missing default comments are added without overwriting existing server values.
-
-Current checks:
-
-- per-skill and per-source `enabled` switch for anti-exploit checks.
-- `count-when-standing-still`, default false.
-- `min-distance-per-sample` to block tiny jitter and stationary key presses.
-- `max-distance-per-sample` to block teleport, lag, and knockback-sized jumps.
-- `minimum-water-blocks-nearby` plus `water-scan-radius` for swimming.
-- `require-y-change`, `min-y-change-per-sample`, and `max-same-y-samples` for quiet vertical-pattern checks.
-- `cooldown-millis`, `max-same-region-samples`, `recent-path-window`, and `min-unique-path-cells` for movement loop tuning.
-- Defense sources use event-specific checks such as `min-damage`, `xp-per-damage`, `max-xp-per-event`, `cooldown-millis`, `attacker-cooldown-millis`, `allow-pvp`, `require-hostile-attacker`, `require-survive`, `max-nearby-same-type`, and `max-source-distance`.
-- Arcane sources use event-specific checks such as `min-cost`, `max-cost`, `min-enchantments`, `xp-per-cost-level`, `xp-per-enchantment`, `xp-per-enchantment-level`, `max-xp-per-event`, `cooldown-millis`, `signature-cooldown-millis`, `require-second-input`, `ignore-rename-only`, `require-enchanted-input`, `require-nearby-area-effect-cloud`, and `nearby-radius`.
-- Husbandry sources use event-specific checks such as `species-cooldown-millis`, `chunk-cooldown-millis`, `max-nearby-same-type`, `max-animals-in-chunk`, `require-adult-parents`, and `require-player-breeder`.
-
-Source states are classified into one parent skill per sample/event. Running, sneaking, jumping, and mounted travel feed Exploration with multipliers instead of becoming separate public skills. Swimming and diving feed Aquatics. Elytra, riptide, levitation, wind-charge airborne movement, and falling can feed Airborne when that parent skill is enabled. Shield blocks and hostile hits survived can feed Defense when that parent skill is enabled. Enchanting table, anvil, grindstone transactions, and Dragon Breath bottle captures can feed Arcane when that parent skill is enabled. Successful breeding and optional care-feeding can feed Husbandry when that parent skill is enabled.
-
 ## Integrations
 
 mcMMO:
@@ -259,16 +254,6 @@ CMI, CMILib, CMI-API, PlaceholderAPI, LuckPerms, Vault, DiscordSRV:
 - PlaceholderAPI is optional and registers the `onembmcmmore` expansion when installed.
 - LuckPerms, Vault, DiscordSRV, and CMILib are not otherwise called by the current code.
 - document any future integration here before or alongside implementation.
-
-## Data
-
-Player custom skill data is stored under:
-
-`plugins/1MB-mcMMO-More/playerdata/<uuid>.yml`
-
-Each parent skill stores its own level/current XP/total XP plus optional source total XP, such as Exploration running or Aquatics diving. Source totals are for display and scoreboard breakdowns; parent skill totals remain the leveling source of truth. Conversion ledger data is stored under `conversions.<skill>.spent-levels` with a capped history list.
-
-The plugin does not write into mcMMO player data.
 
 ## Placeholders
 

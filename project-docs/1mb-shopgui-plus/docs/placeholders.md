@@ -1,6 +1,6 @@
 # 1MB Shop placeholders
 
-The PlaceholderAPI expansion identifier is `onembshopgui`. PlaceholderAPI is optional. Supported presentation templates can also use placeholders from other installed expansions, including CMI values such as `%cmi_user_world%`.
+Native `onembshopgui` placeholders work in supported shop presentation. With PlaceholderAPI installed and `placeholderApi.enabled: true`, ShopGUIPlus registers the `onembshopgui` expansion and resolves other installed expansions in supported templates, including CMI values such as `%cmi_user_world%`. If another plugin already owns `onembshopgui`, the shop logs the conflict and keeps native and external template resolution available.
 
 ## Global and player
 
@@ -12,9 +12,20 @@ The PlaceholderAPI expansion identifier is `onembshopgui`. PlaceholderAPI is opt
 | `%onembshopgui_global.placeholderapi.registered%` | Whether the expansion is registered. |
 | `%onembshopgui_player.name%` | Viewing player name. |
 | `%onembshopgui_player.uuid%` | Viewing player UUID. |
-| `%onembshopgui_player.world%` | Viewing player world. |
-| `%onembshopgui_player.balance%` | Formatted current/default shop balance. |
-| `%onembshopgui_player.balance_raw%` | Unformatted finite balance. |
+| `%onembshopgui_player.world%` | Viewing player's world when online and resolved on the server thread. |
+| `%onembshopgui_player.balance%` | Formatted current/default shop balance when online and resolved on the server thread. |
+| `%onembshopgui_player.balance_raw%` | Unformatted finite balance under the same conditions. |
+
+## Announced sale
+
+| Placeholder | Value |
+| --- | --- |
+| `%onembshopgui_global.rate.active%` | Whether a sale is active. |
+| `%onembshopgui_global.rate.id%` | Active sale ID, or empty. |
+| `%onembshopgui_global.rate.discount_percent%` | Active discount percent, or `0`. |
+| `%onembshopgui_global.rate.multiplier%` | Effective sale multiplier, or `1`. |
+| `%onembshopgui_global.rate.remaining%` | Compact time remaining, or empty. |
+| `%onembshopgui_global.rate.ends_at%` | ISO-8601 expiry timestamp, or empty. |
 
 ## Personal statistics
 
@@ -40,4 +51,4 @@ The following suffix groups are available when the local statistics service has 
 | `%onembshopgui_item.buy_price%` | Formatted effective price for the amount. |
 | `%onembshopgui_item.buy_price_raw%` | Unformatted finite effective price. |
 
-Context-only values are empty when there is no matching player, menu, shop, page, or item. Placeholder results are presentation data: they cannot change prices, permissions, actions, commands, or transaction authority.
+For PlaceholderAPI callers, GUI values require a matching open shop menu and a server-thread request. Missing context resolves to empty text. Placeholder results are inserted as literal presentation data.

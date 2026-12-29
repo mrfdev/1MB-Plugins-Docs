@@ -1,8 +1,8 @@
 # Permissions
 
-Permissions are registered explicitly in `plugin.yml`. Administrative nodes
-default to operators. Permission plugins such as LuckPerms can grant individual
-commands to selected groups.
+Command permissions are listed in `plugin.yml`. Operators inherit the
+administrative nodes through `lootchest.*`. Permission plugins such as LuckPerms
+can grant individual commands to selected groups.
 
 | Permission | Default | Purpose |
 | --- | --- | --- |
@@ -34,3 +34,13 @@ commands to selected groups.
 Regular interaction with a spawned Lootbox does not require one of these command
 permissions. Grant `lootchest.locate` separately when a player rank should be able
 to discover announced locations.
+
+In LuckPerms, target the intended group ID for rank grants and the player's actual
+server UUID for individual grants, including Floodgate players. Both
+`lootchest.admin` and `lootchest.*` let the sender run a command even if its
+individual permission is denied.
+
+The editor checks the opening permission, current player session and registered
+Lootbox again on actions, transitions and close. A creation session is limited
+to the new Lootbox. Retired menus and stale contents cannot overwrite a newer
+template. Access to the contents editor remains a trusted staff permission.

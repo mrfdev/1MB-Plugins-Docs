@@ -6,13 +6,30 @@ This public document describes installation and operation without publishing pri
 
 ## Supported platform
 
-- Java 25 bytecode and toolchain.
-- Paper 26.2 or newer; every Paper update still requires focused validation.
+- Java 25 bytecode and compiler toolchain; local automated tests run on Oracle JDK 27.
+- Paper 26.4.1 build 91 BETA, compile API `26.4.1.build.91-beta`. Build 90 is the runtime comparison. Earlier releases and previews are unsupported.
 - Vault-compatible economy, with CMI providing the server economy in the 1MoreBlock deployment.
 - PlaceholderAPI is optional and is never bundled.
+- 1MB-Library AutoSell is optional. When installed, its public reward-safety API
+  must confirm that selling is off and no sale or safe-off save is pending.
 - MiniMessage and Adventure are supplied by Paper.
 
 The plugin is intentionally Paper-only. It does not include FoliaLib, NMS, an update checker, bStats, or NBT-API.
+
+AutoSell is checked before purchase admission, after the pre-transaction event,
+before withdrawal, and immediately before item delivery. The check is repeated
+after asynchronous journal barriers. Turning AutoSell on during a purchase
+aborts it before charging, or triggers the existing checked refund if money
+was already withdrawn. An installed but disabled or incompatible AutoSell
+plugin blocks purchases until its safety check is restored. No profile files
+or placeholders are read and the shop does not dispatch toggle commands.
+
+Shop controls accept left and right clicks. Item listings also support explicitly
+configured shift-buys. The short permission cache is limited to button visibility.
+Shop, item, purchase-action and applicable bypass permissions are rechecked
+before charging and delivering. A viewer with no local skin texture gets a
+plain balance head. On disable the plugin closes views owned by its own
+inventory holders. Existing configuration and player data remain in place.
 
 ## Product scope
 
@@ -22,78 +39,9 @@ The plugin is intentionally Paper-only. It does not include FoliaLib, NMS, an up
 - Custom-model, renamed, enchanted, stateful, or otherwise policy-breaking listings are rejected by the catalogue audit.
 - Component- and PDC-aware checks protect transaction and inventory behavior.
 - Daily purchase caps and local purchase statistics can be configured independently.
-- Staff can preview, apply, audit, and roll back controlled price changes.
-
-## Build from source
-
-Requirements:
-
-- JDK 25.
-- The repository's Gradle wrapper.
-- Network access for Gradle dependencies on the first build.
-
-Run non-numbered verification before creating a release artifact:
-
-```sh
-./gradlew test compileJava --no-daemon
-```
-
-Create a numbered distributable only from the designated release worktree:
-
-```sh
-./gradlew clean build --no-daemon
-```
-
-The build audits the finished JAR and rejects forbidden legacy, telemetry, updater, NBT-API, FoliaLib, and offline-catalogue classes. Do not run numbered release builds concurrently in one worktree.
-
-## Install or upgrade
-
-1. Stop the Paper server cleanly.
-2. Back up the current plugin JAR and the complete `plugins/ShopGUIPlus/` data directory together.
-3. Ensure `plugins/` contains exactly one loadable ShopGUIPlus JAR.
-4. Install the reviewed artifact without replacing the data directory.
-5. Start the server and confirm the plugin version, Paper/Java gate, economy hook, shop count, and clean catalogue publication.
-6. Run `/buy status`, `/buy debug health`, `/buy debug illegal`, and the focused player purchase checks appropriate for the release.
-7. Stop cleanly and confirm persisted YAML/SQLite data was not unexpectedly rewritten.
-
-Rollback while stopped by restoring the matching JAR and complete data-folder backup from the same snapshot. Never mix a JAR from one release with an unrelated database or YAML snapshot.
-
-## Configuration and storage
-
-| Path | Purpose |
-| --- | --- |
-| `config.yml` | Economy, default shop, GUI behavior, item comparison, PlaceholderAPI, and presentation settings. |
-| `lang.yml` | Locale-driven command, error, and transaction messages. |
-| `shops/*.yml` | Canonical buy catalogue, pages, controls, links, and prices. |
-| `pricemodifiers.yml` | Permission-based buy-price modifiers. |
-| `purchase-caps.yml` | Daily money/item limits and reset policy. |
-| `purchase-statistics.yml` | Local recording, retention, timezone, and presentation policy. |
-| `database.db` | Player command-price modifiers. |
-| `purchase-cap-usage.db` | Current daily cap usage. |
-| `purchase-statistics.db` | Retained local purchase outcomes and aggregates. |
-| `price-edits/` | Local price-edit backups, manifests, and audit history. |
-
-Back up runtime data while stopped. Never publish or manually edit database files. Existing YAML is not replaced merely because bundled defaults change.
 
 ## Presentation
 
 `config.yml` and `lang.yml` independently support `LEGACY` or `MINIMESSAGE` text. Operator-authored templates may use formatting, while player, runtime, and PlaceholderAPI values are inserted as literal data so they cannot inject click or hover actions.
 
 The first-party PlaceholderAPI expansion uses the identifier `onembshopgui`. Other installed PlaceholderAPI expansions, including CMI placeholders such as `%cmi_user_world%`, can be used in supported presentation fields.
-
-## Operational boundaries
-
-- Shop YAML, cap policy, statistics policy, price-edit history, and databases remain local server data.
-- Catalogue generation is an explicit offline task; it never uploads during startup or reload.
-- Statistics exports are aggregate-only, but staff must still review them before sharing.
-- Price edits require a preview plan, validation, backup, atomic write, audit manifest, and controlled reload.
-- A successful startup is not final release acceptance; GUI, permissions, economy accounting, failure, restart, rollback, and private-beta checks remain release-specific.
-
-## Reference
-
-- [Player guide](https://docs.1moreblock.com/player-guides/custom-server-plugins/1mb-shopgui-plus/)
-- [Staff operations](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/)
-- [Commands](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/commands/)
-- [Permissions](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/permissions/)
-- [Placeholders](https://docs.1moreblock.com/staff-reference/custom-server-plugins/1mb-shopgui-plus/placeholders/)
-- [Public price catalogue](https://docs.1moreblock.com/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/)

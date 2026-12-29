@@ -2,52 +2,54 @@
 
 ## Requirements
 
-- Java 25
-- Paper runtime target 26.1.2+
-- mcMMO installed for the native mcMMO companion behavior
+- Java 25-compatible bytecode; the current automated server tests use installed Oracle JDK 27
+- Paper 26.4.1 build 91 BETA with an additional runtime check on build 90 BETA
 
 Optional integrations:
 
-- PlaceholderAPI for placeholders
-- CMI and CMILib for CMI vanish/god player-state checks
-- 1MB-CMIAPI-Lib for shared 1MB feature registration and player-state helper access
-- LuckPerms or another permission plugin for skill unlock permissions
+- mcMMO `2.3.003` for native power level reads and level conversion
+- PlaceholderAPI `2.12.4-DEV-270` (compile API `2.12.3`) for placeholders
+- CMI `9.8.12.3` with CMILib `1.6.1.6` for vanish/god player-state checks
+- 1MB Library Core `1.0.5-918` (`1MB-CMIAPI-Lib`) for shared feature registration and player-state reads
+- LuckPerms `5.5.98` or another permission plugin for skill unlock permissions
+- The additional local test matrix uses LuckPerms `5.5.103`, plus matching Library Core and AutoSell. More has no direct economy dependency.
 
 ## Install
 
-1. Build or download the mcMMO More jar.
-2. Put the jar in the server `plugins/` folder next to `mcMMO.jar`.
-3. Restart the server.
-4. Run `/mcmmore info` to confirm the plugin, version/build, and docs link.
-5. Run `/mcmmore debug status` as an admin to confirm dependency and runtime state.
-6. Grant skill permissions such as `onembmcmmore.skills.exploration`.
+1. Obtain separate deployment and restart approval. Recheck the running Paper revision and actual plugin set. Distinguish upstream `mcMMO` from this optional add-on. Check for an existing More JAR, a queued update or retained data before treating this as a first install.
+2. Verify the SHA-256 against the release record. With the server stopped, back up plugins, configuration, worlds and player databases together. Preserve any previous More JAR outside the active plugin directories.
+3. Place only the verified More release in `plugins/`. Leave mcMMO, Library and integration JARs in place. Never install the probe, synthetic data, harness or fixture properties.
+4. Start with normal authentication and exploit protections. Wait for the `Enabled with ... configured skill(s)` line. Check logs, `/mcmmore info`, `/mcmmore debug status` and `/mcmmore debug health` for the expected version, integrations, active tasks, storage and holds.
+5. Check permissions, stats, placeholders and a normal survival action. Existing permissions are retained. For new grants, use the intended group or exact server UUID. Review any existing `tracking.allow-god-mode: true` explicitly. Keep conversion disabled until the ledger, native backups and gameplay economics are approved.
 
-## Build
+### First XP check
 
-Use the project build command:
+1. Run `/mcmmore validate`, then `/mcmmore debug health`. Check the sampler,
+   autosave, profile locks and the integrations you installed.
+2. Exploration and Aquatics are enabled by default. Both need a rank grant.
+   If the default group should earn both skills, the LuckPerms console commands are
 
-```text
-gradle build
-```
+   ```text
+   lp group default permission set onembmcmmore.skills.exploration true
+   lp group default permission set onembmcmmore.skills.aquatics true
+   ```
 
-The jar name uses:
-
-```text
-1MB-mcMMO-More-v<version>-<build>-j<javaTarget>-<paperRuntimeTarget>.jar
-```
-
-Example:
-
-```text
-1MB-mcMMO-More-v1.0.0-048-j25-26.1.2.jar
-```
+3. Use a regular Survival player. Run `/mcmmore why Steve exploration`,
+   replacing Steve with the exact username. Keep a leading Bedrock dot.
+4. Ask the player to check `/mcmmore stats`, walk a short route and check
+   again. Watch with `/mcmmore debug watch Steve exploration` to verify XP
+   or see why a sample was blocked. A missing grant leaves stats visible.
 
 ## Update
 
-1. Stop the server.
-2. Replace the older mcMMO More jar with the new jar.
-3. Start the server.
-4. Run `/mcmmore info` and `/mcmmore debug status`.
-5. Review config changes. Missing defaults and comments are added safely without overwriting existing values.
+For 1.0.3, check custom skill names and run `/mcmmore validate` after
+startup. The skill ID `all` is reserved for resets. Update staff shortcuts
+that used a missing scope for full resets. All resets now start with a
+[preview](commands.md#resetting-progress).
 
-Normal mcMMO updates remain separate. mcMMO More does not patch mcMMO and does not write to mcMMO playerdata.
+Follow the same approval, backup and startup checks above. Preserve the existing
+More data directory. Compare every managed YAML file with its backup after the
+first start. Missing defaults and comments are added while explicit settings
+are retained. Check totals, spent balances and history before opening access.
+
+Update mcMMO separately. mcMMO manages its player data, and More grants native levels through the mcMMO API when conversion is enabled.

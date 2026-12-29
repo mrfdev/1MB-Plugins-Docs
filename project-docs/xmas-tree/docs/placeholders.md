@@ -1,6 +1,10 @@
 # XMas Tree Placeholders
 
+During dormant preparation, `%onembxmastree_event_active%` is `false` and `%onembxmastree_event_status%` is `Dormant`, even while an owner tests privately. Seasonal progress placeholders retain the real event totals; private test claims do not increment them.
+
 PlaceholderAPI is optional. When PlaceholderAPI is installed, XMas Tree registers the `onembxmastree` expansion.
+
+Asynchronous requests use a read-only snapshot refreshed every 20 server ticks. A just-completed payment or claim can take one refresh to appear. Player values are keyed by actual server UUID, including Bedrock identities. Unknown players receive the default empty statistics.
 
 Use an underscore after the expansion identifier:
 
@@ -42,7 +46,7 @@ The key after `onembxmastree_` can use dotted or underscore form. For example, b
 | `%onembxmastree_player.streak_best%` | `12` | Best daily present-opening streak for the placeholder player. |
 | `%onembxmastree_player.milestones_claimable%` | `1` | Claimable personal milestone count for the placeholder player. |
 | `%onembxmastree_community.gifts_opened%` | `100` | Community-wide present gifts opened. |
-| `%onembxmastree_version%` | `2.1.1-054` | Loaded plugin version. |
+| `%onembxmastree_version%` | `2.2.1-077` | Loaded plugin version. |
 
 ## Example CMI Hologram
 

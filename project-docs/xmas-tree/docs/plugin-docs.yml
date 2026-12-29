@@ -7,6 +7,9 @@ docs_url: https://docs.1moreblock.com/custom-server-plugins/xmas-tree/
 player_guide: player-guide.md
 technical_readme: ../README.md
 java_target: 25
-paper_target: 26.2
+paper_target: 26.4.1
+paper_build: 91
+paper_channel: BETA
+paper_api: 26.4.1.build.91-beta
 official_project: true
 repository: mrfdev/XMasTree

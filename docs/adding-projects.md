@@ -72,6 +72,8 @@ The catalogue UI inserts imported strings with DOM `textContent`, never as HTML.
 
 IDs use lowercase letters, numbers, and single hyphens. The canonical URL must exactly match the category and ID. Build numbers never belong in documentation URLs.
 
+For example, PlotMarkers declares `https://docs.1moreblock.com/custom-server-plugins/plotmarkers/`. The site redirects that short URL to the generated page under `/player-guides/`. Keep the short URL in the manifest even when a plugin links directly to the generated page.
+
 Import or refresh the source:
 
 ```bash
@@ -87,6 +89,28 @@ After the first import, `docs-sources.json` records the project. Refresh it with
 node scripts/sync-docs.mjs --project lootbox
 npm run docs:generate
 ```
+
+## Standalone guide selection
+
+Every current standalone entry in `docs-sources.json` has a `publicFiles` map. Paths start at the source project root. For a project with an internal README and mixed installation notes, a selection could look like this.
+
+```json
+{
+  "publicFiles": {
+    "docs/public-readme.md": "full",
+    "docs/player-guide.md": "full",
+    "docs/installation.md": ["Requirements", "Server Install"]
+  }
+}
+```
+
+In this example, the source manifest sets `public_readme: public-readme.md`. The selected overview is also copied to the public namespace's `README.md`. Otherwise select `README.md` itself. For a new registration, preview first and review the complete source. Without a selection the importer copies the README and every file in `docs/` outside the source exclusions. Add the selection before importing a project that contains private material.
+
+- Use `"full"` for a reviewed file. Include both files of a catalogue or marketplace export.
+- For mixed Markdown, list exact level-two headings. The title stays. Add the exact `"# Title"` for the introduction. Subsections follow their parent, so review their contents as well. A missing or duplicated heading stops the sync.
+- The importer publishes the supported fields of `docs/plugin-docs.yml` automatically. Include the player guide, any staff overview and each approved staff document in the selection. Unselected staff documents stay out of both the mirror and site navigation.
+- Source exclusions still take priority. For XRayHunter, for example, `agents` in the source's `.public-docs-excludes` protects `docs/agents/`. The matching `requiredPrivateDocs` entry makes the sync fail if that protection disappears.
+- Review the preview for broken references and accidental disclosures. Links to private source files become plain text. Links to reviewed GitHub source documents point to their public copies. Run `npm run docs:status` after syncing to confirm that the selected content matches.
 
 ## Other Server Features
 

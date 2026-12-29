@@ -5,12 +5,11 @@ This namespace is a public documentation-only copy from the source project regis
 - Project: `AntiPopup`
 - Project id: `antipopup`
 - Source repository: `mrfdev/AntiPopup`
-- Source commit: `8c281fe`
+- Source commit: `fe5c0a9`
 - Source state: `clean`
 - Public README source: `README.md`
-- Copied files: public `README.md` and `docs/`
-- Source-declared private docs exclusions: `docs/agents`
-- Public-repository required private docs exclusions: `docs/agents`
+- Copied files: reviewed public guides and selected sections only
+- Required private exclusions checked: 1
 - Excluded on purpose: source code, jars, servers, databases, task logs, and internal checklists
 
 Only `project-docs/antipopup/` is replaced when this source is synchronized. Other project namespaces remain untouched.

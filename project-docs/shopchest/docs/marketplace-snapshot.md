@@ -58,21 +58,3 @@ The artifact schema is currently version `2`, recorded as `schemaVersion` in
 JSON and `schema_version` in CSV. The CSV repeats the same aggregate counts on
 each listing row; an empty export contains one metadata-only row so
 its capture details and zero-listing outcome are still reviewable.
-
-## Review and Publication Workflow
-
-1. Run `/shops admin export marketplace` on the live server at the intended
-   capture time.
-2. Open both generated files and confirm the banner, timestamp, listing count,
-   owner names, directions, prices, and availability labels are suitable for
-   public release.
-3. Investigate unexpected omissions in game. Do not change an `UNCHECKED` row
-   to `IN_STOCK` by hand.
-4. Replace `docs/catalogue/marketplace-snapshot.json` and
-   `docs/catalogue/marketplace-snapshot.csv` with the reviewed pair.
-5. Run the documentation repository's validation and build tasks.
-6. Deploy the docs site. Keep the dated banner prominent and retain the in-game
-   `/shops search` recommendation.
-
-The two files should always come from the same export. Do not publish only one
-side of the pair or combine files captured at different times.

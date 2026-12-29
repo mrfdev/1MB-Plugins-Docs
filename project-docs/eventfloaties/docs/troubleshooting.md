@@ -4,7 +4,7 @@
 
 `event.live` is probably `false`.
 
-This is intentional during setup. Staff can test while the event is not live, but normal players cannot claim rewards.
+Staff can run a setup scan in an allowed world while reward storage is ready. Use `/floatie admin debug [id]` for a matching test while storage is still starting or in a blocked world.
 
 Set `event.live: true` only when the event is ready.
 
@@ -48,14 +48,21 @@ Nearby means horizontally around the inspection tile at the tile's Y level or on
 
 ## Player cannot claim in a world
 
-Normal checks are blocked in worlds listed under:
+Normal checks are accepted only in worlds listed under:
+
+```yaml
+scanner:
+  allowed-worlds:
+```
+
+They are also blocked in worlds listed under:
 
 ```yaml
 scanner:
   disabled-worlds:
 ```
 
-This protects spawn, event guide, and demo worlds.
+When the allowed list is non-empty, an unlisted world is blocked. The disabled list takes precedence and is the only world filter when the allowed list is empty.
 
 Admin debug still works in disabled worlds.
 
@@ -65,18 +72,31 @@ Check:
 
 - `event.live` is `true`.
 - The player reached a 100% match.
-- Reward commands are configured.
-- The expected CMI kit exists.
-- The CMI kit is deliverable by console command.
-- The player's inventory may have been full; CMI may drop items nearby depending on the reward command behavior.
+- Reward storage reports `READY`.
+- Structured reward components or the mutually exclusive legacy lists are valid.
+- CMI is enabled with a compatible CMILib version when the reward uses CMI.
+- The exact kit is enabled, limited to one collection and accessible through `/kits` with the saved LuckPerms node. Inspect permissions by the original server UUID and check CMI usage separately.
+- If `/kit` works but `/kits` is unknown, check `Alias.kits.Enabled` in CMI's `Settings/Alias.yml`. Restoring the alias does not require another reward grant.
+- If chat shows the prefix alone, merge the six delivery status messages. Check recorded evidence, the UUID permission and kit usage before considering any retry.
+- If a token grant was blocked, turn off AutoSell, wait for pending saves to finish, make room for the entire amount and retry. A denied grant does not drop items.
 
 Use:
 
 ```text
 /floatie admin progress <player>
+/floatie admin reward health
+/floatie admin reward unresolved
 ```
 
-to see completed floaties and reward markers.
+to distinguish pending, dispatch-accepted, confirmed, and review-required delivery.
+
+`DISPATCH_ACCEPTED` means Bukkit found a command target. It does not prove that an external plugin durably granted the effect. If the player sees “Delivery needs attention,” inspect the support reference:
+
+```text
+/floatie admin reward inspect <operation-id>
+```
+
+Then choose exactly one audited recovery action. Confirmation and retry apply to the whole unresolved component set, so verify every component first. Confirm only after all remaining effects are externally verified or manually fulfilled, retry only when evidence proves no effect, or use forced retry only after accepting duplicate risk for every ambiguous component. Legacy-import operations require manual fulfillment and cannot be replayed automatically. Never reset completion to retry a reward.
 
 ## A build was already claimed
 
@@ -86,16 +106,15 @@ Players should build their own floatie at their own base and stand on their own 
 
 ## Commands do not tab-complete as expected
 
-Check permissions:
+Scanning with `/floatie` or `/floatie check` requires `eventfloaties.use` or `eventfloaties.admin`. Admin commands and first-level completion for `admin` and `reload` require `eventfloaties.admin`.
 
-- Player commands need `eventfloaties.use`.
-- Admin commands need `eventfloaties.admin`.
+Reward recovery uses `eventfloaties.recovery`. If you have recovery access alone, type `/floatie admin reward` followed by the subcommand.
 
-## Placeholder returns `0`
+## Placeholder returns `0` or appears as text
 
-For `%summer_floaties_has_token_<id>%`, the player must be online because the placeholder checks the live inventory.
+For `%summerfloaties_has_token_<id>%`, confirm the player is online, the blueprint is registered and the matching token is in the player's inventory.
 
-Also confirm PlaceholderAPI is installed and EventFloaties registered its expansion on startup.
+If the placeholder appears as text, check its spelling against the [placeholder list](placeholders.md). Confirm PlaceholderAPI was enabled when EventFloaties started and check the startup log for expansion registration.
 
 ## Blueprint changes did not apply
 
@@ -107,12 +126,18 @@ After copying or editing blueprint files, run:
 
 or restart the server.
 
-## Before live testing
+## Auto-Detection Chooses The Wrong Floatie
 
-Run:
+Current builds rank candidate blueprints by completion percentage, then by the number of matching required blocks and the inspection tile's distance from the player. This prevents a large low-percentage blueprint from winning only because it has more raw matching blocks.
+
+Confirm that the player has the secure token for the intended blueprint and is standing on its inspection tile. As an immediate explicit check, use:
 
 ```text
-/floatie admin status
+/floatie check <id>
 ```
 
-and review the pre-live checklist in `docs/pre-live-checklist.md`.
+Admins can compare the structure without tokens, cooldowns, claims, or rewards:
+
+```text
+/floatie admin debug <id>
+```

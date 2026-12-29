@@ -85,7 +85,11 @@ Feature commands remain separate from these library controls. For the fall event
 /1mblib info
 /1mblib status
 /1mblib version
-/1mblib doctor
+/1mblib dashboard [text] [section] [filter] [page]
+/1mblib explain <feature> <online-player>
+/1mblib doctor [full]
+/1mblib config diff <id> [page]
+/1mblib config preview <id> <path> <value>
 /1mblib features
 /1mblib storage
 /1mblib colors
@@ -129,9 +133,13 @@ Feature commands remain separate from these library controls. For the fall event
 | `/1mblib help` | Shows the shared command reference. |
 | `/1mblib version` | Shows concise version, build, Java, Paper, and repository metadata. |
 | `/1mblib status` | Shows build, Java/Paper target, hook status, CMI status, and data root. |
-| `/1mblib doctor` | Runs support checks for hooks, feature registration, config validation, and storage paths. |
+| `/1mblib dashboard [text] [section] [filter] [page]` | Browse permitted tools in game or console. Sections include features, config, doctor, pending, performance, integrations, docs and changes. |
+| `/1mblib explain <feature> <online-player>` | Check shared access using a visible online account name or server UUID. |
+| `/1mblib doctor [full]` | Show findings and recovery guidance first. Add full for all successful checks. |
+| `/1mblib config diff <id> [page]` | Compare loaded settings and declared defaults without changing them. |
+| `/1mblib config preview <id> <path> <value>` | Validate a proposed scalar without writing the file. |
 | `/1mblib features [category]` | Lists registered 1MB Library features with active/config/dependency/validation health, optionally filtered by category. |
-| `/1mblib storage` | Shows shared data, cache, translation, debug, and playerdata storage sizes. |
+| `/1mblib storage` | Shows the latest background storage totals and sample age. A stale result keeps the last successful measurement. |
 | `/1mblib colors` | Privately previews muted straw text with current accents and bold, coloured status labels. Requires `onembcmi.global.debug`; sample text only, with no settings or balance changes. |
 | `/1mblib debug plugins [category]` | Lists registered features and health states in a compact debug-friendly view. |
 | `/1mblib debug cmi` | Prints CMI, CMILib, CMI-API, server, and plugin metadata for support. |
@@ -149,7 +157,7 @@ Feature commands remain separate from these library controls. For the fall event
 | `/1mblib docs permissions [all|plugin] [discord|github]` | Writes generated permission Markdown from plugin.yml metadata and command-help references. |
 | `/1mblib docs all [all|plugin] [discord|github]` | Writes one generated command and permission Markdown snapshot for admin review. |
 | `/1mblib config <plugin>` | Shows the config file and top-level config keys for a feature. |
-| `/1mblib config set <plugin> <path> <value>` | Updates a supported config value and reloads that feature. |
+| `/1mblib config set <plugin> <path> <value>` | Saves a supported setting and applies the change. Wait for confirmation. If the file changed, review and reload it before retrying. |
 | `/1mblib gui test` | Opens a shared GUI framework smoke-test page. |
 | `/1mblib gui examples` | Opens shared GUI framework examples with pagination and confirmation demos. |
 | `/1mblib rules [page]` | Lists configured safe shared action rules. |
@@ -164,7 +172,7 @@ Feature commands remain separate from these library controls. For the fall event
 
 ## Player next steps
 
-`/next [other|chat|focus|guide|welcome|help]` opens a focused global hub. AutoSell, Passport, JourneyMap, and Forage also accept `/autosell next`, `/passport next`, `/journeymap next`, and `/forage next`, with `other` and `help` options. See [Dynamic next steps](next-steps.md).
+`/next [other|chat|rewards|focus|guide|welcome|help]` opens a focused global hub. Use `/next rewards [chat] [page]` to review ready suggestions. Try `/afkshrine next` for pending tokens, or `/autosell next`, `/passport next`, `/journeymap next` and `/forage next` for other activities. See [Dynamic next steps](next-steps.md).
 
 ### One pinned focus goal
 

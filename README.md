@@ -69,7 +69,7 @@ src/content/docs/staff-reference/custom-server-plugins/<project-id>/index.md
 public/catalogues/<project-id>/
 ```
 
-Staff guides, child staff documents, and searchable catalogue assets are opt-in. They use the same project ID and cannot replace another project's namespace. A project with a private root README can declare a reviewed `public_readme` under its own `docs/` directory; projects without that field keep the original import behavior.
+Staff guides, child staff documents and searchable catalogue assets are opt-in. They use the same project ID and cannot replace another project's namespace. Each registered standalone project lists its reviewed files and Markdown sections in [docs-sources.json](docs-sources.json). Use [standalone guide selection](docs/adding-projects.md#standalone-guide-selection) to add a file, change a heading or select a public overview from a source with a private README.
 
 ## Existing 1MB Library Workflow
 

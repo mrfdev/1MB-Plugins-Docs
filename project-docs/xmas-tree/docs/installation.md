@@ -4,95 +4,24 @@
 
 | Requirement | Value |
 | --- | --- |
-| Server | Paper 26.2 |
-| Paper release | Build 84, `STABLE` channel |
-| Java runtime | Java 25 |
+| Server | Paper 26.4.1 |
+| Paper release | Build 91, `BETA` channel. Also test build 90 |
+| Verified server runtime | Latest installed Oracle JDK 27; live-server installation is unchanged |
+| Build and compiler JDK | Installed Oracle JDK 25 |
+| Automated test JDK | Installed Oracle JDK 27, including isolated Paper smoke tests |
+| Gradle | Installed 9.8.0 or newer |
 | Build target | Java 25 bytecode |
-| Compile API | `io.papermc.paper:paper-api:26.2.build.84-stable` |
-| Plugin API version | `26.2` |
-| Optional dependency | PlaceholderAPI `2.12.3-DEV-266` or compatible build |
+| Compile API | `io.papermc.paper:paper-api:26.4.1.build.91-beta` |
+| Plugin API version | `26.4.1` |
+| Optional dependency | PlaceholderAPI `2.12.4-DEV-270` |
+| AutoSell integration | Optional 1MB Library Core and AutoSell; paired builds 916 and 918 are the compatibility fixtures |
 
 ## Install
 
-1. Stop the Paper server.
-2. Back up `plugins/X-Mas` and relevant world folders.
-3. Remove old XMas Tree jars from the top-level `plugins` folder.
-4. Copy the current jar into `plugins`.
-5. Start the server.
-6. Check console for startup warnings.
-7. Run `/xmastree`, `/xmastree info`, `/xmastree smoke`, and `/xmastree debug diagnostics`.
+Only stage a release after the operator has approved that specific deployment. Keep the release, rollback copy and data private. Use a maintenance window and a stopped server.
 
-Current jar name:
-
-```text
-1MB-XMas-2026-v2.1.1-054-j25-26.2.jar
-```
-
-## Updating From an Older Event
-
-Preserve:
-
-- `plugins/X-Mas/trees.yml`
-- `plugins/X-Mas/config.yml`
-- `plugins/X-Mas/progress.yml`, if an active event already has progress
-- `plugins/X-Mas/translations/locale_en.yml`, if custom text was edited
-
-Before testing live data:
-
-```text
-/xmastree data backup all
-/xmastree data validate
-/xmastree smoke
-/xmastree debug diagnostics
-```
-
-If saved world names changed between old and new servers, configure `migration.world-aliases` or use `/xmastree data migrate-world`.
-
-## Building
-
-Requirements:
-
-- JDK 25
-- Gradle
-- Shared Paper 26.2 cache at `../servers/cache/Paper-26.2`
-- PlaceholderAPI build `266` in the centralized `servers/shared-plugins/` compile-support folder
-
-Set `CODEX_SHARED_SERVERS_ROOT` to use a shared servers directory somewhere other than the default sibling `../servers` directory.
-
-Build and copy the release jar into `libs/`:
-
-```bash
-gradle clean buildAllJars
-```
-
-Build only the jar:
-
-```bash
-gradle jar
-```
-
-Print build metadata:
-
-```bash
-gradle printBuildConfig
-```
-
-Run the complete release metadata, Java bytecode, documentation, and maintained Paper-state checks:
-
-```bash
-gradle releaseCheck
-```
-
-Optional deprecated API lint pass:
-
-```bash
-gradle clean compileJava -PlintDeprecatedApi=true
-```
-
-End users do not need a local `servers/` folder. Local test server folders are ignored development data.
-
-## Support
-
-Report bugs and upgrade issues here:
-
-[github.com/mrfdev/XMasTree/issues](https://github.com/mrfdev/XMasTree/issues)
+1. Restrict joins, finish or reconcile open rewards and queued actions, then perform a clean stop. Keep the previous JAR and its SHA-256 outside all plugin discovery directories.
+2. Take a consistent snapshot of `plugins/X-Mas/`, worlds, player inventories, Multiverse inventory data and any affected economy, kit or permission records. Retain external transaction receipts. Verify that the copy can be restored.
+3. Check `shasum -a 256 -c 1MB-XMas-2026-v2.2.1-077-j25-26.4.1.jar.sha256` from the local release directory. Stage just `1MB-XMas-2026-v2.2.1-077-j25-26.4.1.jar`. Remove older copies from plugin discovery and update directories. Keep the installed configuration, translations, trees and progress. Never stage the test probe or copied fixtures.
+4. Verify the Paper build, paired Core and AutoSell versions, configured event end and time zone, dormant settings, reward providers and reconciliation plan. Retain the existing public event state during upgrades. Missing dormant settings default to enabled.
+5. On the authorized start, confirm the console reports the correct Paper build and X-Mas version, one enabled plugin and the expected integrations. Check `/xmastree info`, `/xmastree smoke`, `/xmastree data validate` and `/xmastree debug diagnostics`. Compare counts and sample sites against the snapshot, check for pending actions and verify a clean restart before reopening.

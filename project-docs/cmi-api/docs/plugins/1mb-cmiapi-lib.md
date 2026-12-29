@@ -2,16 +2,24 @@
 
 ## Player guidance
 
+Use `/menu settings` to choose a simpler menu, hide shrine animations, shorten optional feedback or control recent choices. The [player guide](../player-navigation.md) also explains how to search, save favourites and review ready rewards.
+
 The Shared Library owns `/guidance`, a player menu for optional-hint frequency, chat/action-bar delivery, pauses, recent hints, and persistent hide/restore controls. ScheduledTips and AutoSell quest reminders share its per-player delivery budget, and RecordingMode supplies a temporary quiet preference. See [Player guidance](../player-guidance.md) for commands, defaults, data migration, and the provider contract.
 
 ## Commands
 
 ```text
+/next [other|chat|rewards|focus|guide|welcome|help]
+/next rewards [chat] [page]
 /1mblib info
 /1mblib help
 /1mblib version
 /1mblib status
-/1mblib doctor
+/1mblib dashboard [text] [section] [filter] [page]
+/1mblib explain <feature> <online-player>
+/1mblib doctor [full]
+/1mblib config diff <id> [page]
+/1mblib config preview <id> <path> <value>
 /1mblib features [category]
 /1mblib storage
 /1mblib colors
@@ -87,6 +95,9 @@ Useful examples:
 ```text
 onembcmi.global.use
 onembcmi.global.status
+onembcmi.global.dashboard
+onembcmi.global.explain
+onembcmi.global.transactions
 onembcmi.global.doctor
 onembcmi.global.features
 onembcmi.global.storage

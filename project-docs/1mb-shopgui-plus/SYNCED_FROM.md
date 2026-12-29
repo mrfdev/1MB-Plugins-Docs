@@ -5,11 +5,11 @@ This namespace is a public documentation-only copy from the source project regis
 - Project: `1MB Shop`
 - Project id: `1mb-shopgui-plus`
 - Source repository: `mrfdev/1MB-ShopGuiPlus`
-- Source commit: `1a44001`
-- Source state: `clean`
+- Source commit: `a7dab72`
+- Source state: `local changes present at sync time`
 - Public README source: `docs/technical-overview.md`
-- Copied files: public `README.md` and `docs/`
-- Source-declared private docs exclusions: none
+- Copied files: reviewed public guides and selected sections only
+- Required private exclusions checked: 0
 - Excluded on purpose: source code, jars, servers, databases, task logs, and internal checklists
 
 Only `project-docs/1mb-shopgui-plus/` is replaced when this source is synchronized. Other project namespaces remain untouched.

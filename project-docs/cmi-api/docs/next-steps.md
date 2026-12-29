@@ -2,6 +2,10 @@
 
 ## For players
 
+Use **`/next rewards`** for the current ready suggestions from participating activities. Each page has up to seven cards. Click to open the activity for review. Use **`/next rewards chat`** or **`/next rewards chat 2`** for a text page. Use **Refresh** if a balance or permission changes. A paused or unavailable reward may still have an explanation under **Continue**.
+
+After returning to the server, try **`/afkshrine next`** for the pending token total and first expiry. Review your balance, then decide when to claim. Opening the card never claims anything. A provider can offer a limited set of suggestions, so check the activity itself for its complete history and reward list.
+
 Use **`/next`** when you want an idea for what to do next. The menu offers at most three activity choices:
 
 | Choice | What it means |

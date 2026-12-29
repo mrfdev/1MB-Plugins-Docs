@@ -1,30 +1,15 @@
 # XMas Tree Troubleshooting
 
-## First Checks
-
-Run these commands before editing data:
-
-```text
-/xmastree
-/xmastree info
-/xmastree reload
-/xmastree smoke
-/xmastree debug diagnostics
-/xmastree data validate
-```
-
-For larger maintenance, back up first:
-
-```text
-/xmastree data backup all
-```
-
 ## The Tree Will Not Grow
+
+Check `/xmastree prep status` from console or an explicitly allowed owner account. Dormant mode is enabled by default, including with an old config. Public gameplay remains paused. Private tests require your actual UUID in `core.dormant.owner-uuids`, an exact allowed world name and no unlisted players in that world; OP alone is insufficient. Shared `wild` should not be allowlisted for private preparation. See [setup](installation.md#dormant-owner-preparation).
+
+X-Mas validates saved trees once after Paper finishes startup. The report names saved worlds that are still unavailable. If a world manager loads a world later, run `/xmastree reload` to refresh cached diagnostics. `/xmastree data validate` checks the saved file and the current world state directly.
 
 Check:
 
-- the event is active
-- the player owns the tree
+- the event is active, or the player is in an allowed private preparation world
+- AutoSell is off, if installed
 - the tree has enough empty space for the next stage
 - the player is holding the required material
 - the material name in config is a modern Paper/Bukkit material name
@@ -35,24 +20,7 @@ Use:
 /xmastree inspect
 ```
 
-This reports next level, remaining requirements, spent resources, chunk/world state, and whether the next level has room.
-
-## A Legacy Tree Does Not Load
-
-Run:
-
-```text
-/xmastree data validate
-```
-
-Common causes:
-
-- saved world name no longer exists
-- coordinates now point to unloaded or changed terrain
-- old material names are invalid on modern Paper
-- duplicate saved tree locations
-
-If the world was renamed, configure `migration.world-aliases` or use `/xmastree data migrate-world <from> <to> apply` after creating a backup.
+This reports the next level, remaining requirements, spent resources, chunk and world state, and whether the next level has room. Other players can help feed a tree during an active event.
 
 ## Presents Do Not Spawn
 
@@ -62,57 +30,24 @@ Check:
 - `xmas.tree-lvl.<stage>.gift-cooldown`
 - tree stage
 - present head diagnostics from `/xmastree debug diagnostics`
-- whether the server was recently reloaded and existing loaded trees need a restart to pick up stage changes
+- the remaining present timer in `/xmastree inspect`
+
+Reloading a stage cooldown leaves the current countdown in place.
 
 ## Present Rewards Look Wrong
 
 Use:
 
 ```text
+/xmastree gifts gui
 /xmastree gifts list
 /xmastree gifts roll
 /xmastree debug diagnostics
 ```
 
-Invalid material names, unsafe present texture URLs, and malformed Base64 gift entries are skipped and reported in diagnostics.
+Invalid material names, unsafe present texture URLs, and malformed Base64 gift entries are skipped and reported in diagnostics. If no valid reward is configured, the present stays in place and opening it does not count toward progress. Restore the gift pool and retry the same present.
 
-## Refunds Do Not Return Items
-
-Check:
-
-- `core.holiday-ends.resource-back`
-- `/xmastree inspect` refund preview
-- whether the tree has actually consumed upgrade ingredients
-
-Refund delivery order is:
-
-1. chest
-2. barrel
-3. player inventory
-4. floor drops
-
-Preview without changing anything:
-
-```text
-/xmastree test refund
-```
-
-## Milestone Rewards Did Not Run
-
-Use:
-
-```text
-/xmastree milestones test <key> [player]
-/xmastree community test <key>
-```
-
-Reward commands run from console when claimed. They should not include a leading slash. Check server logs for whether each command was accepted.
-
-Community milestone claims require:
-
-```text
-/xmastree community claim <key> confirm
-```
+If the Gift Manager reports that the pool changed, reopen or refresh it before editing. This is the stale-session guard working as intended. If it reports a save failure, the live pool was not changed; check `config.yml` ownership, free disk space, and the server log before retrying.
 
 ## Placeholder Values Are Empty
 
@@ -131,22 +66,4 @@ Most file edits apply with:
 /xmastree reload
 ```
 
-Restart is recommended for:
-
-- `core.update-speed`
-- `core.particles-delay`
-- fully consistent tree-stage changes on already loaded trees
-
-## Getting Help
-
-Open an issue with:
-
-- plugin jar version
-- Paper version
-- Java version
-- relevant console errors
-- `/xmastree debug diagnostics` output
-- `/xmastree smoke` output
-- `/xmastree data validate` output, if tree data is involved
-
-[github.com/mrfdev/XMasTree/issues](https://github.com/mrfdev/XMasTree/issues)
+Restart Paper after changing `core.update-speed` or `core.particles-delay`. Reload refreshes stage definitions for already loaded trees and preserves current payments and present timers.

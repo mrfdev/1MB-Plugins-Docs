@@ -4,11 +4,15 @@
 
 BlueMap is required. MapHide uses the BlueMap API to read and update player marker visibility in the BlueMap web app.
 
+Compilation uses the official `de.bluecolored:bluemap-api:2.8.2` artifact; the existing visibility API is retained for the installed BlueMap 5.29 Paper release (`bluemap-5.29-paper.jar`).
+
 If BlueMap is not ready yet, MapHide sends a "BlueMap is not ready yet" message and does not change visibility.
 
 ## PlaceholderAPI
 
 PlaceholderAPI is optional. When present, MapHide registers the `maphide` expansion and exposes `%maphide_*%` placeholders.
+
+Compilation uses the official `me.clip:placeholderapi:2.12.3` artifact; it is not bundled into the MapHide jar.
 
 Use `/bmpc debug placeholders` to confirm whether PlaceholderAPI is enabled and to list placeholder meanings.
 
@@ -20,7 +24,7 @@ A permissions plugin such as LuckPerms is recommended for production servers. Ma
 - Admin command access.
 - Forced visibility permissions.
 
-The plugin does not require LuckPerms specifically.
+MapHide works with Bukkit permission providers. The Paper 26.3 build 263 verification included LuckPerms 5.5.92.
 
 ## Command Menus And Aliases
 
@@ -30,12 +34,16 @@ The default `/map hide` alias is handled by MapHide itself and runs the same per
 
 ## Compatibility Notes
 
-The project is compiled for Java 25 and Paper 26.1.2. The current jar has been smoke-tested locally on:
+The project is compiled with dynamically selected installed Oracle JDK 25 for Java 25 and `paper-api:26.3.build.263-stable`. Automated Java tests run with installed Oracle JDK 27. The maintained test target is Paper 26.3 build 263 stable. The generated metadata declares `api-version: 26.3`; earlier Paper versions require an older MapHide release. Java 25 bytecode is retained without preview features.
 
-| Server | BlueMap | Result |
-| --- | --- | --- |
-| Paper 1.21.11 | BlueMap 5.16 | Compatible in local testing. |
-| Paper 26.1.2 | BlueMap 5.20 | Primary target. |
-| Paper 26.2 | BlueMap 5.20 | Experimental compatibility passed local smoke testing. |
+The isolated stable fixture uses BlueMap 5.29 (`bluemap-5.29-paper.jar`) and PlaceholderAPI 2.12.3, with fresh configuration and worlds. The smoke suite uses Oracle JDK 27, including operation without PlaceholderAPI and expected refusal to load without BlueMap. MapHide reads Bukkit permissions and targets BlueMap state by `Player#getUniqueId()`; it does not dispatch LuckPerms commands or perform external player identity lookups.
 
-Paper 26.2 is treated as compatibility testing only until the project target is intentionally moved.
+MapHide supports Paper. Evaluate MapHide placeholders on the server thread because the expansion reads live Bukkit and BlueMap state.
+
+On this Paper build, BlueMap 5.29 and CMILib 1.6.1.4 deadlocked during startup before MapHide enabled, even with CMI absent. CMI 9.8.12.0 requires an entitled download for testing the latest CMI/CMILib pair. Stable verification record
+
+### Historical verification
+
+Version 2.0.1 build 029 remains preserved at `v2.0.1-paper-26.2`. Its Java 25/26 verification record applies only to that baseline and its Paper 26.2 environment.
+
+The 2026-09-25 record describes the previous experimental 26.3 environment.
