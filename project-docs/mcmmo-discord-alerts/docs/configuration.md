@@ -1,6 +1,6 @@
 # Configuration
 
-The marked mcMMO block in `alerts.yml` contains two DiscordSRV entries. Copy the entire block, including its YAML anchors. Keep the standard rule above the gold rule.
+The marked block in `examples/mcmmo-milestones.yml` contains two DiscordSRV entries. Copy both entries and their YAML anchors into the server's `alerts.yml`. Keep the standard rule above the gold rule.
 
 ## Trigger
 
@@ -62,4 +62,4 @@ The formatter builds each 1MB emote name from `mcmmo` and the lowercase skill, f
 
 ## Reload Behavior
 
-Run `./scripts/validate.sh` after updating both local copies. Follow the [installation guide](installation.md) for a controlled reload and test.
+Run `./scripts/validate.sh` after updating the example and any local copies. Follow the [installation guide](installation.md) for a controlled reload and test.

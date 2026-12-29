@@ -20,7 +20,7 @@ com.gmail.nossr50.events.experience.McMMOPlayerLevelUpEvent
 
 ## PlaceholderAPI
 
-The bundled mcMMO 2.2.049 registers its own expansion with PlaceholderAPI. The rules depend on `%mcmmo_power_level%` and the 19 [skill placeholders](placeholders.md). Check their values on the server before installing any extra expansion.
+In the local test environment, mcMMO 2.2.049 registers its own expansion with PlaceholderAPI. The rules depend on `%mcmmo_power_level%` and the 19 [skill placeholders](placeholders.md). Check their values on the server before installing any extra expansion.
 
 ## Discord Custom Emotes
 

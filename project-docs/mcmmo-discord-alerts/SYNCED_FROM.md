@@ -4,9 +4,9 @@ This namespace is a public documentation-only copy from the source project regis
 
 - Project: `mcMMO Discord Alerts`
 - Project id: `mcmmo-discord-alerts`
-- Source repository: `not-published`
-- Source commit: `unknown`
-- Source state: `Git status unavailable`
+- Source repository: `mrfdev/mcMMODiscordAlert`
+- Source commit: `46b5a85`
+- Source state: `clean`
 - Public README source: `README.md`
 - Copied files: reviewed public guides and selected sections only
 - Required private exclusions checked: 0

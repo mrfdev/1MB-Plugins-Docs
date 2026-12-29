@@ -9,5 +9,6 @@ technical_readme: ../README.md
 java_target: not-applicable
 paper_target: 26.1.2
 official_project: true
+repository: mrfdev/mcMMODiscordAlert
 official_wiki: https://docs.discordsrv.com/alerts/
-last_reviewed: '2026-12-28'
+last_reviewed: '2026-12-29'

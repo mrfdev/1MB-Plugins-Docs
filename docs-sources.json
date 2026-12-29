@@ -397,7 +397,7 @@
       "name": "mcMMO Discord Alerts",
       "category": "custom-server-plugin",
       "adapter": "manifest",
-      "repository": "not-published",
+      "repository": "mrfdev/mcMMODiscordAlert",
       "defaultSource": "../mcMMODiscordAlert",
       "publicFiles": {
         "README.md": [

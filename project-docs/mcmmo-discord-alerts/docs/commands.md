@@ -17,7 +17,7 @@ The server's mcMMO setup controls which commands are available.
 
 ## Maintainer Commands
 
-Run the local check from the project root after updating both copies.
+Follow the [validator setup](installation.md#validate-changes-locally), then check the rules from the project root.
 
 ```sh
 ./scripts/validate.sh
