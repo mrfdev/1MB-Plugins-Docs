@@ -38,7 +38,7 @@ normal category pages are intentional. Light-blue panes form the border.
 
 `/buy search` shows the item, current price per item, shop, page, slot, and listing quantity. Hold an item and run `/buy search` without a query to find that vanilla material. Click a result's location to open its current accessible listing. `/buy worth` lists every accessible place where the exact item can be bought. Your current buy-price modifiers and any active sale are included.
 
-The [searchable public price catalogue](./price-catalogue/) compares the static configured shop price with CMI Worth. Its snapshot dates from 11 August 2026 and does not include later catalogue additions. Use `/buy search` or `/buy worth` for current accessible listings and prices, including your modifiers and any active sale.
+The [searchable public price catalogue](./price-catalogue/) compares configured shop prices with CMI Worth. The 29 December 2026 snapshot includes 1,593 buy locations for 1,420 materials. Another 162 materials have a Worth value only. Use `/buy search` or `/buy worth` to check your current price in game.
 
 ## Favorites and recent purchases
 

@@ -5,7 +5,7 @@ This namespace is a public documentation-only copy from the source project regis
 - Project: `ShopChest`
 - Project id: `shopchest`
 - Source repository: `mrfdev/ShopChest`
-- Source commit: `4dbff1b`
+- Source commit: `e264468`
 - Source state: `clean`
 - Public README source: `docs/public-readme.md`
 - Copied files: reviewed public guides and selected sections only

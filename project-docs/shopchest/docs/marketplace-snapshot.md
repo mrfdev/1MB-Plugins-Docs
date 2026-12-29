@@ -15,12 +15,10 @@ website.
 
 ## What the Snapshot Means
 
-The website is a dated directory, not a live stock promise. Its banner and
-capture timestamp must remain visible. A useful banner is:
-
-```text
-In August 2026, this is what we found to be sold at /warp shops. Prices and stock may have changed.
-```
+The website shows the offers found at capture time. Keep the date, time
+zone and stock warning visible. A read-only capture shows `UNCHECKED`
+for every listing because it does not inspect shop inventories. That label
+says nothing about whether the item has sold out.
 
 Players should use `/shops search <item>` in game for a fresher stock check.
 The website search may match an owner name, storefront name, canonical material,

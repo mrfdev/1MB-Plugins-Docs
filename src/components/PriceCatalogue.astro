@@ -141,8 +141,11 @@ const { dataUrl, csvUrl } = Astro.props;
         throw new Error('Unsupported catalogue schema');
       }
       const rows = flatten(data.items);
+      // The configured shop count also includes menus that only link to other shops.
+      const shops = new Set(rows.filter(row => row.listing).map(row => row.listing.shop));
+      const worthOnly = rows.filter(({ item, listing }) => !listing && item.cmiWorthPerItem != null).length;
       const generated = new Date(data.source.generatedAt).toLocaleString();
-      summaryText.textContent = `${data.summary.publishableLocations.toLocaleString()} buy locations across ${data.summary.shops.toLocaleString()} shops and ${data.summary.baseWorthMaterials.toLocaleString()} CMI Worth materials. Generated ${generated}.`;
+      summaryText.textContent = `${data.summary.publishableLocations.toLocaleString()} buy locations in ${shops.size.toLocaleString()} shops. Of the ${data.summary.baseWorthMaterials.toLocaleString()} materials with CMI Worth values, ${worthOnly.toLocaleString()} have no /buy listing. Generated ${generated}.`;
       bindCatalogue(root, ({ q, listings }) => filterPriceListings(rows, q, listings), render);
     } catch (error) {
       summaryText.textContent = 'The searchable catalogue could not be loaded.';

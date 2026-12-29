@@ -5,7 +5,7 @@ This namespace is a public documentation-only copy from the source project regis
 - Project: `1MB Shop`
 - Project id: `1mb-shopgui-plus`
 - Source repository: `mrfdev/1MB-ShopGuiPlus`
-- Source commit: `a7dab72`
+- Source commit: `b4f0c56`
 - Source state: `local changes present at sync time`
 - Public README source: `docs/technical-overview.md`
 - Copied files: reviewed public guides and selected sections only

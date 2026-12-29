@@ -1,29 +1,38 @@
 {
   "schemaVersion": 1,
   "source": {
-    "pluginVersion": "1.113.1",
-    "build": "source-d8f3e71",
-    "revision": "d8f3e71",
-    "generatedAt": "2026-08-11T06:02:43Z",
-    "inputFingerprintSha256": "58c1b9ee68b5cde928d7a16dcf9b92f745a715d017dddbb4abc0caabe8ab04a2"
+    "pluginVersion": "1.113.2",
+    "build": "045",
+    "revision": "a3ec29b",
+    "generatedAt": "2026-12-29T06:18:17Z",
+    "inputFingerprintSha256": "06240a88269ec09cb4d30330bffc771aad562325a12e3041dd1f44702a4febb3"
   },
   "summary": {
     "shopFiles": 48,
     "shops": 48,
-    "configuredDefinitions": 1758,
-    "realItemDefinitions": 1482,
+    "configuredDefinitions": 1869,
+    "realItemDefinitions": 1593,
     "controlDefinitions": 276,
     "unsupportedDefinitions": 0,
     "malformedDefinitions": 0,
-    "listingLocations": 1482,
-    "publishableLocations": 1482,
+    "listingLocations": 1593,
+    "publishableLocations": 1593,
     "policyBlockedLocations": 0,
-    "baseWorthMaterials": 1443,
-    "omittedVariantWorthEntries": 111,
+    "baseWorthMaterials": 1582,
+    "omittedVariantWorthEntries": 109,
     "invalidWorthEntries": 0,
-    "catalogueMaterials": 1443
+    "catalogueMaterials": 1582
   },
   "items": [
+    {
+      "material": "ABANDONED_CAMP_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
     {
       "material": "ACACIA_BOAT",
       "cmiWorthPerItem": 1.23,
@@ -233,7 +242,7 @@
           "shop": "survival_farming_trees",
           "itemId": "14",
           "page": 1,
-          "slot": 25,
+          "slot": 28,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -1069,7 +1078,7 @@
           "shop": "survival_farming_trees",
           "itemId": "19",
           "page": 1,
-          "slot": 32,
+          "slot": 38,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -1245,7 +1254,7 @@
           "shop": "survival_wood_products",
           "itemId": "97",
           "page": 4,
-          "slot": 39,
+          "slot": 40,
           "command": "/buy survival_wood_products 4",
           "quantity": 1,
           "listedBuyPrice": 22,
@@ -1273,7 +1282,7 @@
           "shop": "survival_wood_products",
           "itemId": "155",
           "page": 7,
-          "slot": 39,
+          "slot": 40,
           "command": "/buy survival_wood_products 7",
           "quantity": 1,
           "listedBuyPrice": 216,
@@ -1301,7 +1310,7 @@
           "shop": "survival_wood_products",
           "itemId": "73",
           "page": 3,
-          "slot": 39,
+          "slot": 40,
           "command": "/buy survival_wood_products 3",
           "quantity": 1,
           "listedBuyPrice": 44,
@@ -1329,7 +1338,7 @@
           "shop": "survival_wood_products",
           "itemId": "49",
           "page": 2,
-          "slot": 39,
+          "slot": 40,
           "command": "/buy survival_wood_products 2",
           "quantity": 1,
           "listedBuyPrice": 36,
@@ -1357,7 +1366,7 @@
           "shop": "survival_wood_products",
           "itemId": "61",
           "page": 3,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_wood_products 3",
           "quantity": 1,
           "listedBuyPrice": 85,
@@ -1385,7 +1394,7 @@
           "shop": "survival_wood_products",
           "itemId": "133",
           "page": 6,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_wood_products 6",
           "quantity": 1,
           "listedBuyPrice": 1796,
@@ -1413,7 +1422,7 @@
           "shop": "survival_wood_products",
           "itemId": "13",
           "page": 1,
-          "slot": 24,
+          "slot": 25,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 22,
@@ -1441,7 +1450,7 @@
           "shop": "survival_wood_products",
           "itemId": "26",
           "page": 1,
-          "slot": 42,
+          "slot": 43,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 11,
@@ -1469,7 +1478,7 @@
           "shop": "survival_wood_products",
           "itemId": "39",
           "page": 2,
-          "slot": 24,
+          "slot": 25,
           "command": "/buy survival_wood_products 2",
           "quantity": 1,
           "listedBuyPrice": 33,
@@ -1497,7 +1506,7 @@
           "shop": "survival_wood_products",
           "itemId": "10",
           "page": 1,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 22,
@@ -1525,7 +1534,7 @@
           "shop": "survival_wood_products",
           "itemId": "109",
           "page": 5,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_wood_products 5",
           "quantity": 1,
           "listedBuyPrice": 44,
@@ -1553,7 +1562,7 @@
           "shop": "survival_wood_products",
           "itemId": "145",
           "page": 7,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_wood_products 7",
           "quantity": 1,
           "listedBuyPrice": 112,
@@ -1609,7 +1618,7 @@
           "shop": "survival_wood_products",
           "itemId": "121",
           "page": 5,
-          "slot": 39,
+          "slot": 40,
           "command": "/buy survival_wood_products 5",
           "quantity": 1,
           "listedBuyPrice": 48,
@@ -1637,7 +1646,7 @@
           "shop": "survival_wood_products",
           "itemId": "23",
           "page": 1,
-          "slot": 39,
+          "slot": 40,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 11,
@@ -1665,7 +1674,7 @@
           "shop": "survival_wood_products",
           "itemId": "36",
           "page": 2,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_wood_products 2",
           "quantity": 1,
           "listedBuyPrice": 33,
@@ -1693,7 +1702,7 @@
           "shop": "survival_wood_products",
           "itemId": "85",
           "page": 4,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_wood_products 4",
           "quantity": 1,
           "listedBuyPrice": 67,
@@ -1998,7 +2007,7 @@
           "shop": "survival_farming_plants",
           "itemId": "49",
           "page": 2,
-          "slot": 34,
+          "slot": 37,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 100,
@@ -2222,7 +2231,7 @@
           "shop": "survival_farming_trees",
           "itemId": "12",
           "page": 1,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -2880,6 +2889,90 @@
       ]
     },
     {
+      "material": "BLACK_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "47",
+          "page": 3,
+          "slot": 28,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLACK_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "63",
+          "page": 4,
+          "slot": 28,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLACK_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "106",
+          "page": 8,
+          "slot": 13,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "BLACK_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -3096,6 +3189,62 @@
           "cmiWorthForQuantity": 0.49,
           "differenceTotal": 48.51,
           "differencePerItem": 48.51,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLACK_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "74",
+          "page": 6,
+          "slot": 13,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLACK_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.71,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 71,
+      "maximumShopUnitPrice": 71,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "90",
+          "page": 7,
+          "slot": 13,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 71,
+          "shopUnitPrice": 71,
+          "cmiWorthForQuantity": 0.71,
+          "differenceTotal": 70.29,
+          "differencePerItem": 70.29,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -3448,6 +3597,90 @@
       ]
     },
     {
+      "material": "BLUE_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "43",
+          "page": 3,
+          "slot": 22,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLUE_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "59",
+          "page": 4,
+          "slot": 22,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLUE_CUSHION",
+      "cmiWorthPerItem": 0.82,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 82,
+      "maximumShopUnitPrice": 82,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "115",
+          "page": 8,
+          "slot": 24,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 82,
+          "shopUnitPrice": 82,
+          "cmiWorthForQuantity": 0.82,
+          "differenceTotal": 81.18,
+          "differencePerItem": 81.18,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "BLUE_DYE",
       "cmiWorthPerItem": 0.12,
       "listingCount": 1,
@@ -3748,6 +3981,62 @@
           "cmiWorthForQuantity": 0.53,
           "differenceTotal": 52.47,
           "differencePerItem": 52.47,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLUE_WOOL_SLAB",
+      "cmiWorthPerItem": 0.27,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 27,
+      "maximumShopUnitPrice": 27,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "83",
+          "page": 6,
+          "slot": 24,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 27,
+          "shopUnitPrice": 27,
+          "cmiWorthForQuantity": 0.27,
+          "differenceTotal": 26.73,
+          "differencePerItem": 26.73,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BLUE_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.81,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 81,
+      "maximumShopUnitPrice": 81,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "99",
+          "page": 7,
+          "slot": 24,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 81,
+          "shopUnitPrice": 81,
+          "cmiWorthForQuantity": 0.81,
+          "differenceTotal": 80.19,
+          "differencePerItem": 80.19,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -4426,6 +4715,90 @@
       ]
     },
     {
+      "material": "BROWN_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.03,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 3,
+      "maximumShopUnitPrice": 3,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "44",
+          "page": 3,
+          "slot": 23,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 3,
+          "shopUnitPrice": 3,
+          "cmiWorthForQuantity": 0.03,
+          "differenceTotal": 2.97,
+          "differencePerItem": 2.97,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BROWN_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.06,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 6,
+      "maximumShopUnitPrice": 6,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "60",
+          "page": 4,
+          "slot": 23,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 6,
+          "shopUnitPrice": 6,
+          "cmiWorthForQuantity": 0.06,
+          "differenceTotal": 5.94,
+          "differencePerItem": 5.94,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BROWN_CUSHION",
+      "cmiWorthPerItem": 0.94,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 94,
+      "maximumShopUnitPrice": 94,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "107",
+          "page": 8,
+          "slot": 14,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 94,
+          "shopUnitPrice": 94,
+          "cmiWorthForQuantity": 0.94,
+          "differenceTotal": 93.06,
+          "differencePerItem": 93.06,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "BROWN_DYE",
       "cmiWorthPerItem": 0.2,
       "listingCount": 1,
@@ -4734,6 +5107,62 @@
       ]
     },
     {
+      "material": "BROWN_WOOL_SLAB",
+      "cmiWorthPerItem": 0.31,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 31,
+      "maximumShopUnitPrice": 31,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "75",
+          "page": 6,
+          "slot": 14,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 31,
+          "shopUnitPrice": 31,
+          "cmiWorthForQuantity": 0.31,
+          "differenceTotal": 30.69,
+          "differencePerItem": 30.69,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "BROWN_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.93,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 93,
+      "maximumShopUnitPrice": 93,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "91",
+          "page": 7,
+          "slot": 14,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 93,
+          "shopUnitPrice": 93,
+          "cmiWorthForQuantity": 0.93,
+          "differenceTotal": 92.07,
+          "differencePerItem": 92.07,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "BRUSH",
       "cmiWorthPerItem": 0.84,
       "listingCount": 2,
@@ -4947,6 +5376,42 @@
       ]
     },
     {
+      "material": "BURIED_ANCIENT_CITY_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "BURIED_MINESHAFT_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "BURIED_TREASURE_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "BURIED_TRIAL_CHAMBERS_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "BURN_POTTERY_SHERD",
       "cmiWorthPerItem": 25,
       "listingCount": 1,
@@ -5133,6 +5598,42 @@
       ]
     },
     {
+      "material": "CALCITE_PILLAR",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "CALCITE_SLAB",
+      "cmiWorthPerItem": 1.02,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "CALCITE_STAIRS",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "CALCITE_WALL",
+      "cmiWorthPerItem": 2.03,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "CALIBRATED_SCULK_SENSOR",
       "cmiWorthPerItem": 11.42,
       "listingCount": 1,
@@ -5163,11 +5664,30 @@
     {
       "material": "CAMPFIRE",
       "cmiWorthPerItem": 4.55,
-      "listingCount": 0,
-      "publishableListingCount": 0,
-      "minimumShopUnitPrice": null,
-      "maximumShopUnitPrice": null,
-      "listings": []
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 455,
+      "maximumShopUnitPrice": 455,
+      "listings": [
+        {
+          "file": "survival_misc.yml",
+          "shop": "survival_misc",
+          "itemId": "44",
+          "page": 1,
+          "slot": 37,
+          "command": "/buy survival_misc 1",
+          "quantity": 1,
+          "listedBuyPrice": 455,
+          "shopUnitPrice": 455,
+          "cmiWorthForQuantity": 4.55,
+          "differenceTotal": 450.45,
+          "differencePerItem": 450.45,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
     },
     {
       "material": "CANDLE",
@@ -5747,7 +6267,7 @@
           "shop": "survival_farming_trees",
           "itemId": "17",
           "page": 1,
-          "slot": 30,
+          "slot": 31,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -6272,6 +6792,15 @@
           "policyReasons": []
         }
       ]
+    },
+    {
+      "material": "CHISELED_PACKED_ICE",
+      "cmiWorthPerItem": 4.08,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
     },
     {
       "material": "CHISELED_POLISHED_BLACKSTONE",
@@ -8978,7 +9507,7 @@
           "shop": "survival_wood_products",
           "itemId": "98",
           "page": 4,
-          "slot": 40,
+          "slot": 41,
           "command": "/buy survival_wood_products 4",
           "quantity": 1,
           "listedBuyPrice": 30,
@@ -9006,7 +9535,7 @@
           "shop": "survival_wood_products",
           "itemId": "74",
           "page": 3,
-          "slot": 40,
+          "slot": 41,
           "command": "/buy survival_wood_products 3",
           "quantity": 1,
           "listedBuyPrice": 61,
@@ -9034,7 +9563,7 @@
           "shop": "survival_wood_products",
           "itemId": "50",
           "page": 2,
-          "slot": 40,
+          "slot": 41,
           "command": "/buy survival_wood_products 2",
           "quantity": 1,
           "listedBuyPrice": 47,
@@ -9062,7 +9591,7 @@
           "shop": "survival_wood_products",
           "itemId": "62",
           "page": 3,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_wood_products 3",
           "quantity": 1,
           "listedBuyPrice": 101,
@@ -9118,7 +9647,7 @@
           "shop": "survival_wood_products",
           "itemId": "134",
           "page": 6,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_wood_products 6",
           "quantity": 1,
           "listedBuyPrice": 1812,
@@ -9220,7 +9749,7 @@
           "shop": "survival_wood_products",
           "itemId": "11",
           "page": 1,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 30,
@@ -9248,7 +9777,7 @@
           "shop": "survival_wood_products",
           "itemId": "110",
           "page": 5,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_wood_products 5",
           "quantity": 1,
           "listedBuyPrice": 61,
@@ -9332,7 +9861,7 @@
           "shop": "survival_wood_products",
           "itemId": "122",
           "page": 5,
-          "slot": 40,
+          "slot": 41,
           "command": "/buy survival_wood_products 5",
           "quantity": 1,
           "listedBuyPrice": 130,
@@ -9360,7 +9889,7 @@
           "shop": "survival_wood_products",
           "itemId": "24",
           "page": 1,
-          "slot": 40,
+          "slot": 41,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 15,
@@ -9388,7 +9917,7 @@
           "shop": "survival_wood_products",
           "itemId": "37",
           "page": 2,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_wood_products 2",
           "quantity": 1,
           "listedBuyPrice": 45,
@@ -9444,7 +9973,7 @@
           "shop": "survival_wood_products",
           "itemId": "86",
           "page": 4,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_wood_products 4",
           "quantity": 1,
           "listedBuyPrice": 91,
@@ -9908,6 +10437,90 @@
       ]
     },
     {
+      "material": "CYAN_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "41",
+          "page": 3,
+          "slot": 20,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "CYAN_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "57",
+          "page": 4,
+          "slot": 20,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "CYAN_CUSHION",
+      "cmiWorthPerItem": 0.79,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 79,
+      "maximumShopUnitPrice": 79,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "113",
+          "page": 8,
+          "slot": 22,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 79,
+          "shopUnitPrice": 79,
+          "cmiWorthForQuantity": 0.79,
+          "differenceTotal": 78.21,
+          "differencePerItem": 78.21,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "CYAN_DYE",
       "cmiWorthPerItem": 0.1,
       "listingCount": 1,
@@ -10124,6 +10737,62 @@
           "cmiWorthForQuantity": 0.51,
           "differenceTotal": 50.49,
           "differencePerItem": 50.49,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "CYAN_WOOL_SLAB",
+      "cmiWorthPerItem": 0.26,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 26,
+      "maximumShopUnitPrice": 26,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "81",
+          "page": 6,
+          "slot": 22,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 26,
+          "shopUnitPrice": 26,
+          "cmiWorthForQuantity": 0.26,
+          "differenceTotal": 25.74,
+          "differencePerItem": 25.74,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "CYAN_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.72,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 72,
+      "maximumShopUnitPrice": 72,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "97",
+          "page": 7,
+          "slot": 22,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 72,
+          "shopUnitPrice": 72,
+          "cmiWorthForQuantity": 0.72,
+          "differenceTotal": 71.28,
+          "differencePerItem": 71.28,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -10405,7 +11074,7 @@
           "shop": "survival_farming_trees",
           "itemId": "15",
           "page": 1,
-          "slot": 28,
+          "slot": 29,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -11029,7 +11698,7 @@
           "shop": "survival_farming_plants",
           "itemId": "42",
           "page": 2,
-          "slot": 25,
+          "slot": 28,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 30,
@@ -11808,6 +12477,24 @@
           "policyReasons": []
         }
       ]
+    },
+    {
+      "material": "DESERT_PYRAMID_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "DESERT_VILLAGE_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
     },
     {
       "material": "DETECTOR_RAIL",
@@ -14028,7 +14715,7 @@
           "shop": "survival_farming_plants",
           "itemId": "51",
           "page": 2,
-          "slot": 38,
+          "slot": 39,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 20,
@@ -14408,7 +15095,7 @@
           "shop": "survival_farming_trees",
           "itemId": "20",
           "page": 1,
-          "slot": 33,
+          "slot": 39,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -14980,7 +15667,7 @@
           "shop": "survival_farming_plants",
           "itemId": "43",
           "page": 2,
-          "slot": 28,
+          "slot": 29,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 100,
@@ -16114,6 +16801,90 @@
       ]
     },
     {
+      "material": "GRAY_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "39",
+          "page": 3,
+          "slot": 16,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GRAY_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "55",
+          "page": 4,
+          "slot": 16,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GRAY_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "105",
+          "page": 8,
+          "slot": 12,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "GRAY_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -16338,6 +17109,62 @@
       ]
     },
     {
+      "material": "GRAY_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "73",
+          "page": 6,
+          "slot": 12,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GRAY_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "89",
+          "page": 7,
+          "slot": 12,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "GREEN_BANNER",
       "cmiWorthPerItem": 1,
       "listingCount": 1,
@@ -16526,6 +17353,90 @@
           "cmiWorthForQuantity": 0.05,
           "differenceTotal": 4.95,
           "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GREEN_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "45",
+          "page": 3,
+          "slot": 24,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GREEN_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "61",
+          "page": 4,
+          "slot": 24,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GREEN_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "112",
+          "page": 8,
+          "slot": 21,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -16750,6 +17661,62 @@
           "cmiWorthForQuantity": 0.49,
           "differenceTotal": 48.51,
           "differencePerItem": 48.51,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GREEN_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "80",
+          "page": 6,
+          "slot": 21,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "GREEN_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "96",
+          "page": 7,
+          "slot": 21,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -18454,7 +19421,7 @@
           "shop": "survival_farming_trees",
           "itemId": "13",
           "page": 1,
-          "slot": 24,
+          "slot": 25,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -18570,6 +19537,15 @@
           "policyReasons": []
         }
       ]
+    },
+    {
+      "material": "JUNGLE_PYRAMID_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
     },
     {
       "material": "JUNGLE_SAPLING",
@@ -18816,7 +19792,7 @@
           "shop": "survival_farming_plants",
           "itemId": "50",
           "page": 2,
-          "slot": 37,
+          "slot": 38,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 70,
@@ -19002,7 +19978,7 @@
           "shop": "survival_farming_plants",
           "itemId": "52",
           "page": 2,
-          "slot": 39,
+          "slot": 40,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 20,
@@ -19558,6 +20534,90 @@
       ]
     },
     {
+      "material": "LIGHT_BLUE_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "35",
+          "page": 3,
+          "slot": 12,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIGHT_BLUE_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "51",
+          "page": 4,
+          "slot": 12,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIGHT_BLUE_CUSHION",
+      "cmiWorthPerItem": 0.79,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 79,
+      "maximumShopUnitPrice": 79,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "114",
+          "page": 8,
+          "slot": 23,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 79,
+          "shopUnitPrice": 79,
+          "cmiWorthForQuantity": 0.79,
+          "differenceTotal": 78.21,
+          "differencePerItem": 78.21,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "LIGHT_BLUE_DYE",
       "cmiWorthPerItem": 0.1,
       "listingCount": 1,
@@ -19782,6 +20842,62 @@
       ]
     },
     {
+      "material": "LIGHT_BLUE_WOOL_SLAB",
+      "cmiWorthPerItem": 0.26,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 26,
+      "maximumShopUnitPrice": 26,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "82",
+          "page": 6,
+          "slot": 23,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 26,
+          "shopUnitPrice": 26,
+          "cmiWorthForQuantity": 0.26,
+          "differenceTotal": 25.74,
+          "differencePerItem": 25.74,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIGHT_BLUE_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.78,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 78,
+      "maximumShopUnitPrice": 78,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "98",
+          "page": 7,
+          "slot": 23,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 78,
+          "shopUnitPrice": 78,
+          "cmiWorthForQuantity": 0.78,
+          "differenceTotal": 77.22,
+          "differencePerItem": 77.22,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "LIGHT_GRAY_BANNER",
       "cmiWorthPerItem": 1,
       "listingCount": 1,
@@ -19970,6 +21086,90 @@
           "cmiWorthForQuantity": 0.05,
           "differenceTotal": 4.95,
           "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIGHT_GRAY_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "40",
+          "page": 3,
+          "slot": 19,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIGHT_GRAY_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "56",
+          "page": 4,
+          "slot": 19,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIGHT_GRAY_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "104",
+          "page": 8,
+          "slot": 11,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -20202,6 +21402,62 @@
       ]
     },
     {
+      "material": "LIGHT_GRAY_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "72",
+          "page": 6,
+          "slot": 11,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIGHT_GRAY_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "88",
+          "page": 7,
+          "slot": 11,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "LIGHT_WEIGHTED_PRESSURE_PLATE",
       "cmiWorthPerItem": 6.29,
       "listingCount": 2,
@@ -20316,7 +21572,7 @@
           "shop": "survival_farming_plants",
           "itemId": "47",
           "page": 2,
-          "slot": 32,
+          "slot": 33,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 110,
@@ -20520,6 +21776,90 @@
           "cmiWorthForQuantity": 0.05,
           "differenceTotal": 4.95,
           "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIME_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "37",
+          "page": 3,
+          "slot": 14,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIME_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "53",
+          "page": 4,
+          "slot": 14,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIME_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "111",
+          "page": 8,
+          "slot": 20,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -20752,13 +22092,60 @@
       ]
     },
     {
-      "material": "LINGERING_POTION",
-      "cmiWorthPerItem": 0,
-      "listingCount": 0,
-      "publishableListingCount": 0,
-      "minimumShopUnitPrice": null,
-      "maximumShopUnitPrice": null,
-      "listings": []
+      "material": "LIME_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "79",
+          "page": 6,
+          "slot": 20,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "LIME_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.71,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 71,
+      "maximumShopUnitPrice": 71,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "95",
+          "page": 7,
+          "slot": 20,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 71,
+          "shopUnitPrice": 71,
+          "cmiWorthForQuantity": 0.71,
+          "differenceTotal": 70.29,
+          "differencePerItem": 70.29,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
     },
     {
       "material": "LODESTONE",
@@ -21022,6 +22409,90 @@
       ]
     },
     {
+      "material": "MAGENTA_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "34",
+          "page": 3,
+          "slot": 11,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "MAGENTA_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "50",
+          "page": 4,
+          "slot": 11,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "MAGENTA_CUSHION",
+      "cmiWorthPerItem": 0.71,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 71,
+      "maximumShopUnitPrice": 71,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "117",
+          "page": 8,
+          "slot": 28,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 71,
+          "shopUnitPrice": 71,
+          "cmiWorthForQuantity": 0.71,
+          "differenceTotal": 70.29,
+          "differencePerItem": 70.29,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "MAGENTA_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -21238,6 +22709,62 @@
           "cmiWorthForQuantity": 0.49,
           "differenceTotal": 48.51,
           "differencePerItem": 48.51,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "MAGENTA_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "85",
+          "page": 6,
+          "slot": 28,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "MAGENTA_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "101",
+          "page": 7,
+          "slot": 28,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -21528,7 +23055,7 @@
           "shop": "survival_farming_trees",
           "itemId": "16",
           "page": 1,
-          "slot": 29,
+          "slot": 30,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -24896,7 +26423,7 @@
           "shop": "survival_farming_trees",
           "itemId": "10",
           "page": 1,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -25320,6 +26847,15 @@
       ]
     },
     {
+      "material": "OCEAN_MONUMENT_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "OCHRE_FROGLIGHT",
       "cmiWorthPerItem": 1,
       "listingCount": 1,
@@ -25346,6 +26882,15 @@
           "policyReasons": []
         }
       ]
+    },
+    {
+      "material": "OMINOUS_BOTTLE",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
     },
     {
       "material": "OMINOUS_TRIAL_KEY",
@@ -25581,6 +27126,90 @@
       ]
     },
     {
+      "material": "ORANGE_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "33",
+          "page": 3,
+          "slot": 10,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "ORANGE_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "49",
+          "page": 4,
+          "slot": 10,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "ORANGE_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "109",
+          "page": 8,
+          "slot": 16,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "ORANGE_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -25657,6 +27286,52 @@
           "cmiWorthForQuantity": 1.31,
           "differenceTotal": 129.69,
           "differencePerItem": 129.69,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "ORANGE_POPLAR_LEAVES",
+      "cmiWorthPerItem": 0.4,
+      "listingCount": 2,
+      "publishableListingCount": 2,
+      "minimumShopUnitPrice": 40,
+      "maximumShopUnitPrice": 40,
+      "listings": [
+        {
+          "file": "survival_farming_trees.yml",
+          "shop": "survival_farming_trees",
+          "itemId": "24",
+          "page": 1,
+          "slot": 34,
+          "command": "/buy survival_farming_trees 1",
+          "quantity": 1,
+          "listedBuyPrice": 40,
+          "shopUnitPrice": 40,
+          "cmiWorthForQuantity": 0.4,
+          "differenceTotal": 39.6,
+          "differencePerItem": 39.6,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        },
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "89",
+          "page": 4,
+          "slot": 39,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 40,
+          "shopUnitPrice": 40,
+          "cmiWorthForQuantity": 0.4,
+          "differenceTotal": 39.6,
+          "differencePerItem": 39.6,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -25825,6 +27500,62 @@
           "cmiWorthForQuantity": 0.49,
           "differenceTotal": 48.51,
           "differencePerItem": 48.51,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "ORANGE_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "77",
+          "page": 6,
+          "slot": 16,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "ORANGE_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "93",
+          "page": 7,
+          "slot": 16,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -26309,6 +28040,42 @@
       ]
     },
     {
+      "material": "PACKED_ICE_BRICKS",
+      "cmiWorthPerItem": 4.08,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "PACKED_ICE_BRICK_SLAB",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "PACKED_ICE_BRICK_STAIRS",
+      "cmiWorthPerItem": 4.08,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "PACKED_ICE_BRICK_WALL",
+      "cmiWorthPerItem": 4.08,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "PACKED_MUD",
       "cmiWorthPerItem": 0.71,
       "listingCount": 1,
@@ -26403,7 +28170,7 @@
         {
           "file": "survival_dirts.yml",
           "shop": "survival_dirts",
-          "itemId": "14",
+          "itemId": "13",
           "page": 1,
           "slot": 23,
           "command": "/buy survival_dirts 1",
@@ -26675,7 +28442,7 @@
           "shop": "survival_farming_trees",
           "itemId": "18",
           "page": 1,
-          "slot": 31,
+          "slot": 32,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -27342,6 +29109,90 @@
       ]
     },
     {
+      "material": "PINK_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "38",
+          "page": 3,
+          "slot": 15,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "PINK_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "54",
+          "page": 4,
+          "slot": 15,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "PINK_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "118",
+          "page": 8,
+          "slot": 29,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "PINK_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -27622,6 +29473,62 @@
       ]
     },
     {
+      "material": "PINK_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "86",
+          "page": 6,
+          "slot": 29,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "PINK_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "102",
+          "page": 7,
+          "slot": 29,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "PISTON",
       "cmiWorthPerItem": 3.5,
       "listingCount": 1,
@@ -27704,6 +29611,15 @@
           "policyReasons": []
         }
       ]
+    },
+    {
+      "material": "PLAINS_VILLAGE_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
     },
     {
       "material": "PLAYER_HEAD",
@@ -28160,6 +30076,78 @@
           "policyReasons": []
         }
       ]
+    },
+    {
+      "material": "POLISHED_CALCITE",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "POLISHED_CALCITE_BRICKS",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "POLISHED_CALCITE_BRICK_SLAB",
+      "cmiWorthPerItem": 1.02,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "POLISHED_CALCITE_BRICK_STAIRS",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "POLISHED_CALCITE_BRICK_WALL",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "POLISHED_CALCITE_SLAB",
+      "cmiWorthPerItem": 1.02,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "POLISHED_CALCITE_STAIRS",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "POLISHED_CALCITE_WALL",
+      "cmiWorthPerItem": 2.04,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
     },
     {
       "material": "POLISHED_CINNABAR",
@@ -28664,6 +30652,500 @@
       ]
     },
     {
+      "material": "POPLAR_BOAT",
+      "cmiWorthPerItem": 1.27,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 127,
+      "maximumShopUnitPrice": 127,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "167",
+          "page": 7,
+          "slot": 21,
+          "command": "/buy survival_wood_products 7",
+          "quantity": 1,
+          "listedBuyPrice": 127,
+          "shopUnitPrice": 127,
+          "cmiWorthForQuantity": 1.27,
+          "differenceTotal": 125.73,
+          "differencePerItem": 125.73,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_BUTTON",
+      "cmiWorthPerItem": 0.25,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 25,
+      "maximumShopUnitPrice": 25,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "163",
+          "page": 4,
+          "slot": 39,
+          "command": "/buy survival_wood_products 4",
+          "quantity": 1,
+          "listedBuyPrice": 25,
+          "shopUnitPrice": 25,
+          "cmiWorthForQuantity": 0.25,
+          "differenceTotal": 24.75,
+          "differencePerItem": 24.75,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_CHEST_BOAT",
+      "cmiWorthPerItem": 2.31,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 231,
+      "maximumShopUnitPrice": 231,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "168",
+          "page": 7,
+          "slot": 39,
+          "command": "/buy survival_wood_products 7",
+          "quantity": 1,
+          "listedBuyPrice": 231,
+          "shopUnitPrice": 231,
+          "cmiWorthForQuantity": 2.31,
+          "differenceTotal": 228.69,
+          "differencePerItem": 228.69,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_DOOR",
+      "cmiWorthPerItem": 0.5,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 50,
+      "maximumShopUnitPrice": 50,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "161",
+          "page": 3,
+          "slot": 39,
+          "command": "/buy survival_wood_products 3",
+          "quantity": 1,
+          "listedBuyPrice": 50,
+          "shopUnitPrice": 50,
+          "cmiWorthForQuantity": 0.5,
+          "differenceTotal": 49.5,
+          "differencePerItem": 49.5,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_FENCE",
+      "cmiWorthPerItem": 0.4,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 40,
+      "maximumShopUnitPrice": 40,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "159",
+          "page": 2,
+          "slot": 39,
+          "command": "/buy survival_wood_products 2",
+          "quantity": 1,
+          "listedBuyPrice": 40,
+          "shopUnitPrice": 40,
+          "cmiWorthForQuantity": 0.4,
+          "differenceTotal": 39.6,
+          "differencePerItem": 39.6,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_FENCE_GATE",
+      "cmiWorthPerItem": 0.91,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 91,
+      "maximumShopUnitPrice": 91,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "160",
+          "page": 3,
+          "slot": 21,
+          "command": "/buy survival_wood_products 3",
+          "quantity": 1,
+          "listedBuyPrice": 91,
+          "shopUnitPrice": 91,
+          "cmiWorthForQuantity": 0.91,
+          "differenceTotal": 90.09,
+          "differencePerItem": 90.09,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_HANGING_SIGN",
+      "cmiWorthPerItem": 18,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 1800,
+      "maximumShopUnitPrice": 1800,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "166",
+          "page": 6,
+          "slot": 21,
+          "command": "/buy survival_wood_products 6",
+          "quantity": 1,
+          "listedBuyPrice": 1800,
+          "shopUnitPrice": 1800,
+          "cmiWorthForQuantity": 18,
+          "differenceTotal": 1782,
+          "differencePerItem": 1782,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_LOG",
+      "cmiWorthPerItem": 1,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 100,
+      "maximumShopUnitPrice": 100,
+      "listings": [
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "83",
+          "page": 4,
+          "slot": 31,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 100,
+          "shopUnitPrice": 100,
+          "cmiWorthForQuantity": 1,
+          "differenceTotal": 99,
+          "differencePerItem": 99,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_PLANKS",
+      "cmiWorthPerItem": 0.25,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 25,
+      "maximumShopUnitPrice": 25,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "156",
+          "page": 1,
+          "slot": 21,
+          "command": "/buy survival_wood_products 1",
+          "quantity": 1,
+          "listedBuyPrice": 25,
+          "shopUnitPrice": 25,
+          "cmiWorthForQuantity": 0.25,
+          "differenceTotal": 24.75,
+          "differencePerItem": 24.75,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_PRESSURE_PLATE",
+      "cmiWorthPerItem": 0.51,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 51,
+      "maximumShopUnitPrice": 51,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "164",
+          "page": 5,
+          "slot": 21,
+          "command": "/buy survival_wood_products 5",
+          "quantity": 1,
+          "listedBuyPrice": 51,
+          "shopUnitPrice": 51,
+          "cmiWorthForQuantity": 0.51,
+          "differenceTotal": 50.49,
+          "differencePerItem": 50.49,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_SAPLING",
+      "cmiWorthPerItem": 0.31,
+      "listingCount": 2,
+      "publishableListingCount": 2,
+      "minimumShopUnitPrice": 31,
+      "maximumShopUnitPrice": 31,
+      "listings": [
+        {
+          "file": "survival_farming_trees.yml",
+          "shop": "survival_farming_trees",
+          "itemId": "22",
+          "page": 1,
+          "slot": 21,
+          "command": "/buy survival_farming_trees 1",
+          "quantity": 1,
+          "listedBuyPrice": 31,
+          "shopUnitPrice": 31,
+          "cmiWorthForQuantity": 0.31,
+          "differenceTotal": 30.69,
+          "differencePerItem": 30.69,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        },
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "87",
+          "page": 4,
+          "slot": 37,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 31,
+          "shopUnitPrice": 31,
+          "cmiWorthForQuantity": 0.31,
+          "differenceTotal": 30.69,
+          "differencePerItem": 30.69,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_SHELF",
+      "cmiWorthPerItem": 0.99,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 99,
+      "maximumShopUnitPrice": 99,
+      "listings": [
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "91",
+          "page": 4,
+          "slot": 41,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 99,
+          "shopUnitPrice": 99,
+          "cmiWorthForQuantity": 0.99,
+          "differenceTotal": 98.01,
+          "differencePerItem": 98.01,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_SIGN",
+      "cmiWorthPerItem": 0.54,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 54,
+      "maximumShopUnitPrice": 54,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "165",
+          "page": 5,
+          "slot": 39,
+          "command": "/buy survival_wood_products 5",
+          "quantity": 1,
+          "listedBuyPrice": 54,
+          "shopUnitPrice": 54,
+          "cmiWorthForQuantity": 0.54,
+          "differenceTotal": 53.46,
+          "differencePerItem": 53.46,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_SLAB",
+      "cmiWorthPerItem": 0.12,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 12,
+      "maximumShopUnitPrice": 12,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "157",
+          "page": 1,
+          "slot": 39,
+          "command": "/buy survival_wood_products 1",
+          "quantity": 1,
+          "listedBuyPrice": 12,
+          "shopUnitPrice": 12,
+          "cmiWorthForQuantity": 0.12,
+          "differenceTotal": 11.88,
+          "differencePerItem": 11.88,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_STAIRS",
+      "cmiWorthPerItem": 0.38,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 38,
+      "maximumShopUnitPrice": 38,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "158",
+          "page": 2,
+          "slot": 21,
+          "command": "/buy survival_wood_products 2",
+          "quantity": 1,
+          "listedBuyPrice": 38,
+          "shopUnitPrice": 38,
+          "cmiWorthForQuantity": 0.38,
+          "differenceTotal": 37.62,
+          "differencePerItem": 37.62,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_TRAPDOOR",
+      "cmiWorthPerItem": 0.76,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 76,
+      "maximumShopUnitPrice": 76,
+      "listings": [
+        {
+          "file": "survival_wood_products.yml",
+          "shop": "survival_wood_products",
+          "itemId": "162",
+          "page": 4,
+          "slot": 21,
+          "command": "/buy survival_wood_products 4",
+          "quantity": 1,
+          "listedBuyPrice": 76,
+          "shopUnitPrice": 76,
+          "cmiWorthForQuantity": 0.76,
+          "differenceTotal": 75.24,
+          "differencePerItem": 75.24,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "POPLAR_WOOD",
+      "cmiWorthPerItem": 1.36,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 136,
+      "maximumShopUnitPrice": 136,
+      "listings": [
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "84",
+          "page": 4,
+          "slot": 32,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 136,
+          "shopUnitPrice": 136,
+          "cmiWorthForQuantity": 1.36,
+          "differenceTotal": 134.64,
+          "differencePerItem": 134.64,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "POPPED_CHORUS_FRUIT",
       "cmiWorthPerItem": 0.3,
       "listingCount": 1,
@@ -28820,15 +31302,6 @@
           "policyReasons": []
         }
       ]
-    },
-    {
-      "material": "POTION",
-      "cmiWorthPerItem": 1.29,
-      "listingCount": 0,
-      "publishableListingCount": 0,
-      "minimumShopUnitPrice": null,
-      "maximumShopUnitPrice": null,
-      "listings": []
     },
     {
       "material": "POWDER_SNOW_BUCKET",
@@ -29502,6 +31975,90 @@
       ]
     },
     {
+      "material": "PURPLE_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "42",
+          "page": 3,
+          "slot": 21,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "PURPLE_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "58",
+          "page": 4,
+          "slot": 21,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "PURPLE_CUSHION",
+      "cmiWorthPerItem": 0.79,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 79,
+      "maximumShopUnitPrice": 79,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "116",
+          "page": 8,
+          "slot": 25,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 79,
+          "shopUnitPrice": 79,
+          "cmiWorthForQuantity": 0.79,
+          "differenceTotal": 78.21,
+          "differencePerItem": 78.21,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "PURPLE_DYE",
       "cmiWorthPerItem": 0.1,
       "listingCount": 1,
@@ -29718,6 +32275,62 @@
           "cmiWorthForQuantity": 0.51,
           "differenceTotal": 50.49,
           "differencePerItem": 50.49,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "PURPLE_WOOL_SLAB",
+      "cmiWorthPerItem": 0.26,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 26,
+      "maximumShopUnitPrice": 26,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "84",
+          "page": 6,
+          "slot": 25,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 26,
+          "shopUnitPrice": 26,
+          "cmiWorthForQuantity": 0.26,
+          "differenceTotal": 25.74,
+          "differencePerItem": 25.74,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "PURPLE_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.72,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 72,
+      "maximumShopUnitPrice": 72,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "100",
+          "page": 7,
+          "slot": 25,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 72,
+          "shopUnitPrice": 72,
+          "cmiWorthForQuantity": 0.72,
+          "differenceTotal": 71.28,
+          "differencePerItem": 71.28,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -30742,6 +33355,90 @@
       ]
     },
     {
+      "material": "RED_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "46",
+          "page": 3,
+          "slot": 25,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "RED_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "62",
+          "page": 4,
+          "slot": 25,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "RED_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "108",
+          "page": 8,
+          "slot": 15,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "RED_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -30994,6 +33691,52 @@
       ]
     },
     {
+      "material": "RED_POPLAR_LEAVES",
+      "cmiWorthPerItem": 0.4,
+      "listingCount": 2,
+      "publishableListingCount": 2,
+      "minimumShopUnitPrice": 40,
+      "maximumShopUnitPrice": 40,
+      "listings": [
+        {
+          "file": "survival_farming_trees.yml",
+          "shop": "survival_farming_trees",
+          "itemId": "25",
+          "page": 1,
+          "slot": 37,
+          "command": "/buy survival_farming_trees 1",
+          "quantity": 1,
+          "listedBuyPrice": 40,
+          "shopUnitPrice": 40,
+          "cmiWorthForQuantity": 0.4,
+          "differenceTotal": 39.6,
+          "differencePerItem": 39.6,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        },
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "90",
+          "page": 4,
+          "slot": 40,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 40,
+          "shopUnitPrice": 40,
+          "cmiWorthForQuantity": 0.4,
+          "differenceTotal": 39.6,
+          "differencePerItem": 39.6,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "RED_SAND",
       "cmiWorthPerItem": 0.04,
       "listingCount": 1,
@@ -31126,6 +33869,34 @@
           "cmiWorthForQuantity": 0.16,
           "differenceTotal": 15.84,
           "differencePerItem": 15.84,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "RED_SHRUB",
+      "cmiWorthPerItem": 0.3,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 30,
+      "maximumShopUnitPrice": 30,
+      "listings": [
+        {
+          "file": "survival_farming_plants.yml",
+          "shop": "survival_farming_plants",
+          "itemId": "53",
+          "page": 2,
+          "slot": 21,
+          "command": "/buy survival_farming_plants 2",
+          "quantity": 1,
+          "listedBuyPrice": 30,
+          "shopUnitPrice": 30,
+          "cmiWorthForQuantity": 0.3,
+          "differenceTotal": 29.7,
+          "differencePerItem": 29.7,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -31294,6 +34065,62 @@
           "cmiWorthForQuantity": 0.49,
           "differenceTotal": 48.51,
           "differencePerItem": 48.51,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "RED_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "76",
+          "page": 6,
+          "slot": 15,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "RED_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "92",
+          "page": 7,
+          "slot": 15,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -31907,6 +34734,15 @@
       ]
     },
     {
+      "material": "SAVANNA_VILLAGE_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "SCAFFOLDING",
       "cmiWorthPerItem": 0.07,
       "listingCount": 0,
@@ -32142,8 +34978,8 @@
     {
       "material": "SEA_PICKLE",
       "cmiWorthPerItem": 0.3,
-      "listingCount": 1,
-      "publishableListingCount": 1,
+      "listingCount": 2,
+      "publishableListingCount": 2,
       "minimumShopUnitPrice": 30,
       "maximumShopUnitPrice": 30,
       "listings": [
@@ -32154,6 +34990,24 @@
           "page": 2,
           "slot": 10,
           "command": "/buy survival_coral 2",
+          "quantity": 1,
+          "listedBuyPrice": 30,
+          "shopUnitPrice": 30,
+          "cmiWorthForQuantity": 0.3,
+          "differenceTotal": 29.7,
+          "differencePerItem": 29.7,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        },
+        {
+          "file": "survival_misc.yml",
+          "shop": "survival_misc",
+          "itemId": "45",
+          "page": 1,
+          "slot": 38,
+          "command": "/buy survival_misc 1",
           "quantity": 1,
           "listedBuyPrice": 30,
           "shopUnitPrice": 30,
@@ -32298,6 +35152,34 @@
       ]
     },
     {
+      "material": "SHELF_MUSHROOM",
+      "cmiWorthPerItem": 0.3,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 30,
+      "maximumShopUnitPrice": 30,
+      "listings": [
+        {
+          "file": "survival_farming_plants.yml",
+          "shop": "survival_farming_plants",
+          "itemId": "54",
+          "page": 2,
+          "slot": 41,
+          "command": "/buy survival_farming_plants 2",
+          "quantity": 1,
+          "listedBuyPrice": 30,
+          "shopUnitPrice": 30,
+          "cmiWorthForQuantity": 0.3,
+          "differenceTotal": 29.7,
+          "differencePerItem": 29.7,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "SHELTER_POTTERY_SHERD",
       "cmiWorthPerItem": 25,
       "listingCount": 1,
@@ -32402,7 +35284,7 @@
           "shop": "survival_farming_plants",
           "itemId": "38",
           "page": 2,
-          "slot": 21,
+          "slot": 22,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 20,
@@ -32430,7 +35312,7 @@
           "shop": "survival_farming_plants",
           "itemId": "40",
           "page": 2,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 20,
@@ -32718,7 +35600,7 @@
           "shop": "survival_farming_plants",
           "itemId": "48",
           "page": 2,
-          "slot": 33,
+          "slot": 34,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 70,
@@ -33227,6 +36109,15 @@
       "listings": []
     },
     {
+      "material": "SNOWY_VILLAGE_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "SNOW_BLOCK",
       "cmiWorthPerItem": 0.05,
       "listingCount": 1,
@@ -33253,6 +36144,42 @@
           "policyReasons": []
         }
       ]
+    },
+    {
+      "material": "SNOW_BRICKS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "SNOW_BRICK_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "SNOW_BRICK_STAIRS",
+      "cmiWorthPerItem": 0.07,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
+      "material": "SNOW_BRICK_WALL",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
     },
     {
       "material": "SOUL_CAMPFIRE",
@@ -33513,15 +36440,6 @@
           "policyReasons": []
         }
       ]
-    },
-    {
-      "material": "SPLASH_POTION",
-      "cmiWorthPerItem": 0,
-      "listingCount": 0,
-      "publishableListingCount": 0,
-      "minimumShopUnitPrice": null,
-      "maximumShopUnitPrice": null,
-      "listings": []
     },
     {
       "material": "SPONGE",
@@ -33788,7 +36706,7 @@
           "shop": "survival_farming_trees",
           "itemId": "11",
           "page": 1,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_farming_trees 1",
           "quantity": 1,
           "listedBuyPrice": 40,
@@ -34741,6 +37659,34 @@
       ]
     },
     {
+      "material": "STRAW_BED",
+      "cmiWorthPerItem": 2.8,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 280,
+      "maximumShopUnitPrice": 280,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "70",
+          "page": 3,
+          "slot": 30,
+          "command": "/buy survival_wools 3",
+          "quantity": 1,
+          "listedBuyPrice": 280,
+          "shopUnitPrice": 280,
+          "cmiWorthForQuantity": 2.8,
+          "differenceTotal": 277.2,
+          "differencePerItem": 277.2,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "STRING",
       "cmiWorthPerItem": 0.1,
       "listingCount": 2,
@@ -35319,6 +38265,62 @@
       ]
     },
     {
+      "material": "STRIPPED_POPLAR_LOG",
+      "cmiWorthPerItem": 1,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 100,
+      "maximumShopUnitPrice": 100,
+      "listings": [
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "85",
+          "page": 4,
+          "slot": 33,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 100,
+          "shopUnitPrice": 100,
+          "cmiWorthForQuantity": 1,
+          "differenceTotal": 99,
+          "differencePerItem": 99,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "STRIPPED_POPLAR_WOOD",
+      "cmiWorthPerItem": 1,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 100,
+      "maximumShopUnitPrice": 100,
+      "listings": [
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "86",
+          "page": 4,
+          "slot": 34,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 100,
+          "shopUnitPrice": 100,
+          "cmiWorthForQuantity": 1,
+          "differenceTotal": 99,
+          "differencePerItem": 99,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "STRIPPED_SPRUCE_LOG",
       "cmiWorthPerItem": 0.98,
       "listingCount": 1,
@@ -35821,6 +38823,15 @@
       "listings": []
     },
     {
+      "material": "SWAMP_HUT_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "SWEET_BERRIES",
       "cmiWorthPerItem": 0.3,
       "listingCount": 2,
@@ -35876,6 +38887,15 @@
       "listings": []
     },
     {
+      "material": "TAIGA_VILLAGE_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "TALL_DRY_GRASS",
       "cmiWorthPerItem": 0.2,
       "listingCount": 1,
@@ -35888,7 +38908,7 @@
           "shop": "survival_farming_plants",
           "itemId": "39",
           "page": 2,
-          "slot": 22,
+          "slot": 23,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 20,
@@ -35916,7 +38936,7 @@
           "shop": "survival_farming_plants",
           "itemId": "41",
           "page": 2,
-          "slot": 24,
+          "slot": 25,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 20,
@@ -36060,15 +39080,6 @@
           "policyReasons": []
         }
       ]
-    },
-    {
-      "material": "TIPPED_ARROW",
-      "cmiWorthPerItem": 0,
-      "listingCount": 0,
-      "publishableListingCount": 0,
-      "minimumShopUnitPrice": null,
-      "maximumShopUnitPrice": null,
-      "listings": []
     },
     {
       "material": "TNT",
@@ -36734,7 +39745,7 @@
           "shop": "survival_farming_plants",
           "itemId": "46",
           "page": 2,
-          "slot": 31,
+          "slot": 32,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 100,
@@ -36836,7 +39847,7 @@
           "shop": "survival_farming_plants",
           "itemId": "44",
           "page": 2,
-          "slot": 29,
+          "slot": 30,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 100,
@@ -36880,6 +39891,15 @@
       ]
     },
     {
+      "material": "WARM_OCEAN_RUINS_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "WARPED_BUTTON",
       "cmiWorthPerItem": 0.3,
       "listingCount": 1,
@@ -36892,7 +39912,7 @@
           "shop": "survival_wood_products",
           "itemId": "99",
           "page": 4,
-          "slot": 41,
+          "slot": 42,
           "command": "/buy survival_wood_products 4",
           "quantity": 1,
           "listedBuyPrice": 30,
@@ -36920,7 +39940,7 @@
           "shop": "survival_wood_products",
           "itemId": "75",
           "page": 3,
-          "slot": 41,
+          "slot": 42,
           "command": "/buy survival_wood_products 3",
           "quantity": 1,
           "listedBuyPrice": 61,
@@ -36948,7 +39968,7 @@
           "shop": "survival_wood_products",
           "itemId": "51",
           "page": 2,
-          "slot": 41,
+          "slot": 42,
           "command": "/buy survival_wood_products 2",
           "quantity": 1,
           "listedBuyPrice": 47,
@@ -36976,7 +39996,7 @@
           "shop": "survival_wood_products",
           "itemId": "63",
           "page": 3,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_wood_products 3",
           "quantity": 1,
           "listedBuyPrice": 101,
@@ -37060,7 +40080,7 @@
           "shop": "survival_wood_products",
           "itemId": "135",
           "page": 6,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_wood_products 6",
           "quantity": 1,
           "listedBuyPrice": 1812,
@@ -37162,7 +40182,7 @@
           "shop": "survival_wood_products",
           "itemId": "12",
           "page": 1,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 30,
@@ -37190,7 +40210,7 @@
           "shop": "survival_wood_products",
           "itemId": "111",
           "page": 5,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_wood_products 5",
           "quantity": 1,
           "listedBuyPrice": 61,
@@ -37274,7 +40294,7 @@
           "shop": "survival_wood_products",
           "itemId": "123",
           "page": 5,
-          "slot": 41,
+          "slot": 42,
           "command": "/buy survival_wood_products 5",
           "quantity": 1,
           "listedBuyPrice": 130,
@@ -37302,7 +40322,7 @@
           "shop": "survival_wood_products",
           "itemId": "25",
           "page": 1,
-          "slot": 41,
+          "slot": 42,
           "command": "/buy survival_wood_products 1",
           "quantity": 1,
           "listedBuyPrice": 15,
@@ -37330,7 +40350,7 @@
           "shop": "survival_wood_products",
           "itemId": "38",
           "page": 2,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_wood_products 2",
           "quantity": 1,
           "listedBuyPrice": 45,
@@ -37386,7 +40406,7 @@
           "shop": "survival_wood_products",
           "itemId": "87",
           "page": 4,
-          "slot": 23,
+          "slot": 24,
           "command": "/buy survival_wood_products 4",
           "quantity": 1,
           "listedBuyPrice": 91,
@@ -39598,7 +42618,7 @@
           "shop": "survival_farming_plants",
           "itemId": "45",
           "page": 2,
-          "slot": 30,
+          "slot": 31,
           "command": "/buy survival_farming_plants 2",
           "quantity": 1,
           "listedBuyPrice": 100,
@@ -39912,6 +42932,90 @@
       ]
     },
     {
+      "material": "WHITE_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "48",
+          "page": 3,
+          "slot": 29,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "WHITE_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "64",
+          "page": 4,
+          "slot": 29,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "WHITE_CUSHION",
+      "cmiWorthPerItem": 0.61,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 61,
+      "maximumShopUnitPrice": 61,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "103",
+          "page": 8,
+          "slot": 10,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 61,
+          "shopUnitPrice": 61,
+          "cmiWorthForQuantity": 0.61,
+          "differenceTotal": 60.39,
+          "differencePerItem": 60.39,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "WHITE_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -40156,6 +43260,62 @@
           "cmiWorthForQuantity": 0.4,
           "differenceTotal": 39.6,
           "differencePerItem": 39.6,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "WHITE_WOOL_SLAB",
+      "cmiWorthPerItem": 0.2,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 20,
+      "maximumShopUnitPrice": 20,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "71",
+          "page": 6,
+          "slot": 10,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 20,
+          "shopUnitPrice": 20,
+          "cmiWorthForQuantity": 0.2,
+          "differenceTotal": 19.8,
+          "differencePerItem": 19.8,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "WHITE_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.61,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 61,
+      "maximumShopUnitPrice": 61,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "87",
+          "page": 7,
+          "slot": 10,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 61,
+          "shopUnitPrice": 61,
+          "cmiWorthForQuantity": 0.61,
+          "differenceTotal": 60.39,
+          "differencePerItem": 60.39,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -40536,6 +43696,15 @@
       ]
     },
     {
+      "material": "WOODLAND_MANSION_MAP",
+      "cmiWorthPerItem": 1,
+      "listingCount": 0,
+      "publishableListingCount": 0,
+      "minimumShopUnitPrice": null,
+      "maximumShopUnitPrice": null,
+      "listings": []
+    },
+    {
       "material": "WRITABLE_BOOK",
       "cmiWorthPerItem": 1.67,
       "listingCount": 0,
@@ -40750,6 +43919,90 @@
       ]
     },
     {
+      "material": "YELLOW_CONCRETE_SLAB",
+      "cmiWorthPerItem": 0.02,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 2,
+      "maximumShopUnitPrice": 2,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "36",
+          "page": 3,
+          "slot": 13,
+          "command": "/buy survival_concrete 3",
+          "quantity": 1,
+          "listedBuyPrice": 2,
+          "shopUnitPrice": 2,
+          "cmiWorthForQuantity": 0.02,
+          "differenceTotal": 1.98,
+          "differencePerItem": 1.98,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "YELLOW_CONCRETE_STAIRS",
+      "cmiWorthPerItem": 0.05,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 5,
+      "maximumShopUnitPrice": 5,
+      "listings": [
+        {
+          "file": "survival_concrete.yml",
+          "shop": "survival_concrete",
+          "itemId": "52",
+          "page": 4,
+          "slot": 13,
+          "command": "/buy survival_concrete 4",
+          "quantity": 1,
+          "listedBuyPrice": 5,
+          "shopUnitPrice": 5,
+          "cmiWorthForQuantity": 0.05,
+          "differenceTotal": 4.95,
+          "differencePerItem": 4.95,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "YELLOW_CUSHION",
+      "cmiWorthPerItem": 0.73,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 73,
+      "maximumShopUnitPrice": 73,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "110",
+          "page": 8,
+          "slot": 19,
+          "command": "/buy survival_wools 8",
+          "quantity": 1,
+          "listedBuyPrice": 73,
+          "shopUnitPrice": 73,
+          "cmiWorthForQuantity": 0.73,
+          "differenceTotal": 72.27,
+          "differencePerItem": 72.27,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
       "material": "YELLOW_DYE",
       "cmiWorthPerItem": 0.09,
       "listingCount": 1,
@@ -40826,6 +44079,52 @@
           "cmiWorthForQuantity": 1.31,
           "differenceTotal": 129.69,
           "differencePerItem": 129.69,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "YELLOW_POPLAR_LEAVES",
+      "cmiWorthPerItem": 0.4,
+      "listingCount": 2,
+      "publishableListingCount": 2,
+      "minimumShopUnitPrice": 40,
+      "maximumShopUnitPrice": 40,
+      "listings": [
+        {
+          "file": "survival_farming_trees.yml",
+          "shop": "survival_farming_trees",
+          "itemId": "23",
+          "page": 1,
+          "slot": 33,
+          "command": "/buy survival_farming_trees 1",
+          "quantity": 1,
+          "listedBuyPrice": 40,
+          "shopUnitPrice": 40,
+          "cmiWorthForQuantity": 0.4,
+          "differenceTotal": 39.6,
+          "differencePerItem": 39.6,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        },
+        {
+          "file": "survival_logs.yml",
+          "shop": "survival_logs",
+          "itemId": "88",
+          "page": 4,
+          "slot": 38,
+          "command": "/buy survival_logs 4",
+          "quantity": 1,
+          "listedBuyPrice": 40,
+          "shopUnitPrice": 40,
+          "cmiWorthForQuantity": 0.4,
+          "differenceTotal": 39.6,
+          "differencePerItem": 39.6,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,
@@ -40966,6 +44265,62 @@
           "cmiWorthForQuantity": 0.49,
           "differenceTotal": 48.51,
           "differencePerItem": 48.51,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "YELLOW_WOOL_SLAB",
+      "cmiWorthPerItem": 0.24,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 24,
+      "maximumShopUnitPrice": 24,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "78",
+          "page": 6,
+          "slot": 19,
+          "command": "/buy survival_wools 6",
+          "quantity": 1,
+          "listedBuyPrice": 24,
+          "shopUnitPrice": 24,
+          "cmiWorthForQuantity": 0.24,
+          "differenceTotal": 23.76,
+          "differencePerItem": 23.76,
+          "differencePercent": 9900,
+          "multiplier": 100,
+          "publishable": true,
+          "policyReasons": []
+        }
+      ]
+    },
+    {
+      "material": "YELLOW_WOOL_STAIRS",
+      "cmiWorthPerItem": 0.74,
+      "listingCount": 1,
+      "publishableListingCount": 1,
+      "minimumShopUnitPrice": 74,
+      "maximumShopUnitPrice": 74,
+      "listings": [
+        {
+          "file": "survival_wools.yml",
+          "shop": "survival_wools",
+          "itemId": "94",
+          "page": 7,
+          "slot": 19,
+          "command": "/buy survival_wools 7",
+          "quantity": 1,
+          "listedBuyPrice": 74,
+          "shopUnitPrice": 74,
+          "cmiWorthForQuantity": 0.74,
+          "differenceTotal": 73.26,
+          "differencePerItem": 73.26,
           "differencePercent": 9900,
           "multiplier": 100,
           "publishable": true,

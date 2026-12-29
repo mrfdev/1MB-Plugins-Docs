@@ -1,8 +1,45 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 const guides = '/player-guides/custom-server-plugins/';
 const prices = guides + '1mb-shopgui-plus/price-catalogue/';
 const marketplace = guides + 'shopchest/marketplace-snapshot/';
+
+test('the price summary counts shops with listings and identifies Worth-only materials', async ({ page }) => {
+  await page.goto(prices);
+  const catalogue = page.locator('.price-catalogue');
+  const url = await catalogue.getAttribute('data-catalogue-url');
+  const response = await page.request.get(url);
+  const data = await response.json();
+  const listed = data.items.flatMap(item => item.listings.filter(offer => offer.publishable));
+  const shopCount = new Set(listed.map(offer => offer.shop)).size;
+  const worthOnly = data.items.filter(item => item.cmiWorthPerItem != null && !item.publishableListingCount);
+  const summary = catalogue.locator('.catalogue-summary');
+  await expect(summary).toContainText(`${listed.length.toLocaleString('en-US')} buy locations in ${shopCount.toLocaleString('en-US')} shops`);
+  await expect(summary).toContainText(`${worthOnly.length.toLocaleString('en-US')} have no /buy listing`);
+  await catalogue.getByRole('combobox', { name: 'Listings' }).selectOption('unlisted');
+  await expect(catalogue.locator('[data-summary]')).toContainText(worthOnly.length.toLocaleString('en-US'));
+  await expect(catalogue.locator('tbody tr').first()).toContainText('No /buy location');
+});
+
+for (const [url, id, file] of [
+  [prices, '1mb-shopgui-plus', 'price-catalogue'],
+  [marketplace, 'shopchest', 'marketplace-snapshot'],
+]) {
+  test(`${id} serves the reviewed JSON and CSV together`, async ({ page }) => {
+    await page.goto(url);
+    const catalogue = page.locator('.catalogue');
+    const jsonUrl = await catalogue.getAttribute(id === 'shopchest' ? 'data-snapshot-url' : 'data-catalogue-url');
+    const csvUrl = await catalogue.getByRole('link', { name: 'Download CSV' }).getAttribute('href');
+    for (const [type, href] of [['json', jsonUrl], ['csv', csvUrl]]) {
+      expect(href).toBe(`/catalogues/${id}/${file}.${type}`);
+      const source = new URL(`../../project-docs/${id}/docs/catalogue/${file}.${type}`, import.meta.url);
+      const response = await page.request.get(href);
+      expect(response.status()).toBe(200);
+      expect((await response.body()).equals(await readFile(source)), href).toBe(true);
+    }
+  });
+}
 
 test('shop prices find displayed names and retain the search in a copied link', async ({ page }) => {
   await page.goto(prices);
