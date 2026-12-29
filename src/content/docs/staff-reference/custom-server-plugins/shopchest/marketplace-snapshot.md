@@ -19,8 +19,9 @@ website.
 ## What the Snapshot Means
 
 The website shows the offers found at capture time. Keep the date, time
-zone and stock warning visible. A read-only capture shows `UNCHECKED`
-for every listing because it does not inspect shop inventories. That label
+zone and stock warning visible. The 29 December 2026 snapshot at 10:28 CET was exported
+by build 857 from an isolated copy of the shop records. All 417 offers show
+`UNCHECKED` because the export did not open live inventories. That label
 says nothing about whether the item has sold out.
 
 Players should use `/shops search <item>` in game for a fresher stock check.
