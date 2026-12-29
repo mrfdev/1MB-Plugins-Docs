@@ -33,6 +33,12 @@ only buy items from customers, suspended storefronts, malformed records, and
 locations outside `/warp shops` are excluded. `GLOBAL` discovery mode does not
 broaden the public website export.
 
+From ShopChest build 857, staff can leave `enable-worldguard-integration: false`.
+WorldGuard itself must be running. The command reads the configured region
+(default `shops` in world `general`) at capture time without enabling shop
+protection. If it cannot verify that boundary, it stops and keeps both
+previous files. Check the capture timestamp before reviewing a pair.
+
 The export records whether each listing was `IN_STOCK`, `OUT_OF_STOCK`, or
 `UNCHECKED` at capture time. An unloaded chunk is `UNCHECKED`; the export does
 not load it just to obtain a more favorable answer.
