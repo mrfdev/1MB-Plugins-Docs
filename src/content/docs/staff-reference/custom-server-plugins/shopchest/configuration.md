@@ -5,6 +5,40 @@ description: "Public-safe configuration for ShopChest."
 
 ShopChest creates `config.yml`, `hologram-format.yml`, and a `lang/` directory under `plugins/ShopChest/`. Keep backups before changing database settings or updating the plugin.
 
+## Editing settings in game
+
+Staff with `shopchest.config` can use tab completion to find editable settings.
+Use `set` for one value and `add` or `remove` for one entry in a list.
+
+```text
+/shops config set hologram-text-scale 0.80
+/shops config add blacklist DIAMOND
+/shops config remove blacklist DIAMOND
+```
+
+Wait for the save confirmation before making another edit or reloading. The
+command rejects unknown settings, invalid types, unsupported values, and
+numbers outside the documented bounds. For example, a text scale of `2`
+leaves the previous scale in place and shows the allowed range. The clamping
+rules below apply when loading YAML directly. List removal matches the value,
+including a numeric entry. Duplicate additions and missing removals leave the
+file unchanged. Price limits and blacklist additions match material and damage
+as they do when creating a shop. For example, `DIAMOND` and `minecraft:diamond`
+refer to the same item. Use the existing key when updating a price limit.
+
+The command writes a temporary copy and replaces `config.yml` atomically before
+applying the edit. If the file changed on disk, review those edits and reload
+before trying again. Keep all `database.*` settings in the private file and
+change them with the server stopped. Never enter credentials in commands,
+which can appear in server logs.
+
+The confirmation tells you when a change needs another step.
+
+- Restart for the command name, debug file, integration switches or WorldGuard flag defaults.
+- Use `/shops reload` for language, economy log cleanup, storefront discovery
+  and advertising terms, sound or polling. The advertising on/off switch applies immediately.
+- Reopen existing menus to see tooltip wrapping changes. Display settings update loaded shops after saving.
+
 ## General and Trading
 
 | Key | Default | Behavior |
@@ -67,7 +101,7 @@ never changes a shop and never force-loads a chunk.
 | `storefront-discovery.location-scope` | `MARKETPLACE` | `MARKETPLACE` includes only the named world and WorldGuard region. `GLOBAL` includes eligible normal shops in every loaded world. Any other value is treated conservatively as marketplace-only. |
 | `storefront-discovery.marketplace-world` | `general` | Exact world name for `/warp shops` marketplace discovery. |
 | `storefront-discovery.marketplace-region` | `shops` | Exact WorldGuard region ID for the marketplace. |
-| `storefront-discovery.search-cooldown-milliseconds` | `1500` | Minimum interval before one sender starts a new material search. Clamped from `0` through `10000`. Paging through a still-valid result does not rebuild it. |
+| `storefront-discovery.search-cooldown-milliseconds` | `1500` | Minimum interval before one sender starts a new search. Clamped from `0` through `10000`. Paging through a still-valid result does not rebuild it. |
 | `storefront-discovery.snapshot-seconds` | `30` | Time one viewer's immutable search result remains available for stable pagination. Clamped from `5` through `300`. |
 
 `MARKETPLACE` is the recommended public default. It fails closed if WorldGuard
@@ -77,16 +111,48 @@ not clickable for ordinary players. A trusted player with
 `shopchest.admin.list` receives a separate, revalidated teleport action.
 
 `GLOBAL` intentionally discloses eligible shop coordinates from every included
-world. It still excludes admin shops, suspended storefronts, and customer-sell-only
-shops from item search. The manually reviewed website export remains limited to
+world. It excludes admin shops and suspended storefronts. Each search only
+includes offers in the chosen direction. The manually reviewed website export remains limited to
 the configured marketplace even when in-game discovery is global.
 
 The catalogue refreshes in bounded batches at startup, every 15 minutes as a
 safety sweep, and after shop create/remove or profile moderation changes.
 Unchanged refreshes stay silent in the console; startup and eligible-listing
-count changes are announced. Search performs a bounded live stock inspection
+count changes are announced. Search performs a bounded live stock and capacity inspection
 of already-loaded containers. A result can therefore be `UNCHECKED` when its
 chunk or the other half of a double chest is unloaded.
+
+### Owner dashboard
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `owner-dashboard.statistics-days` | `7` | Initially selected period, 1 to 30 calendar days including today. Today, 7 and 30 days remain available. |
+| `owner-dashboard.low-stock-reminders` | `true` | Remind online owners after login, a later shop load or a finalized customer purchase. Requires `enable-vendor-messages`. |
+| `owner-dashboard.low-stock-bundles` | `2` | Flag normal shops at or below this many complete bundles, 0 to 64. Zero means out of stock. |
+| `owner-dashboard.cooldown-minutes` | `60` | Per-owner reminder cooldown, 1 to 1440 minutes. Reconnecting preserves the cooldown during the server run. |
+
+These settings apply to new requests after a successful configuration edit.
+Reports use `enable-economy-log` and the retained history. A shorter
+`cleanup-economy-log-days` period limits the records that remain available.
+Each report scans at most the newest 100,000 eligible records from the
+last 30 calendar days and flags truncation or invalid rows. The best
+seller groups sales by recorded product name and counts units. Customer
+activity at other shops, owner self-trades and admin shops are excluded.
+
+ShopChest starts checking loaded shops about five seconds after a
+request at normal tick speed. If no shop qualifies after login, it
+checks again when the owner's shops load naturally during that session.
+The check never loads chunks. Held, blocked, unloaded, missing and
+conflicting records cannot trigger a reminder.
+
+One message names a shop by product and ID and links to `/shops menu attention`.
+A shop that cannot fill one bundle takes priority over a shop with a
+few bundles left. A partial bundle shows the number of matching items
+and the number needed. The check verifies the stock again before using
+a low-stock result from an earlier tick. Only a delivered reminder starts
+the owner cooldown, which lasts across reconnects and resets on restart.
+A failed attempt to buy a full stack gives the owner a separate shortage
+warning only if the shop cannot fill its ordinary bundle.
 
 ### Storefront Advertising
 
@@ -198,9 +264,9 @@ by the built-in config migration are added to existing files automatically.
 | `floating-icon-bob-period-seconds` | `3.14` | Seconds per complete bob cycle, clamped from `0.50` through `60`. Larger values move more slowly. |
 | `floating-icon-rotation-enabled` | `true` | Enables rotation around the vertical axis. |
 | `floating-icon-rotation-period-seconds` | `6.28` | Seconds per complete rotation, clamped from `0.50` through `120`. Larger values rotate more slowly. |
-| `maximal-distance` | `2` | Hologram visibility radius in blocks. |
+| `maximal-distance` | `2` | Hologram visibility radius in blocks. YAML values are clamped to 0 through 256 to bound per-player sight checks. Non-finite values fall back to 2. |
 | `maximal-item-distance` | `40` | Floating product visibility radius in blocks. |
-| `append-potion-level-to-item-name` | `false` | Adds a Roman-numeral potion level when the product has no custom name. |
+| `append-potion-level-to-item-name` | `false` | Legacy key retained for existing files. It has no effect and is unavailable in the editor. |
 | `enable-vendor-messages` | `true` | Notifies online vendors about trades and empty stock. |
 | `enable-vendor-bungee-messages` | `false` | Publishes vendor notifications through the BungeeCord plugin channel. |
 
@@ -343,6 +409,9 @@ protection hook uses its own switch for shop creation and extension.
 shops; valid values are `DELETE`, `UNRENT`, `RESELL`, and `SELL`.
 
 ## Database
+
+Database settings take effect only at startup. Reloading reconnects to the
+existing database with the original table prefix.
 
 `database.type` accepts exactly `SQLite` or `MySQL`.
 `database.table-prefix` defaults to `shopchest_` and may contain only letters,

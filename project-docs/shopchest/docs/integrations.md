@@ -59,6 +59,53 @@ published ShopChest dependency. It never reads private fields or player data
 files. Incompatible API versions block purchases until compatibility is restored.
 The shipped English and German messages have defaults for existing language files.
 
+## Trading through a private Bolt lock
+
+With Bolt 1.2.37, a customer can buy and sell at a registered shop whose
+private stock lock belongs to the vendor. Customers keep their normal
+`shopchest.buy` and `shopchest.sell` permissions. Leave the stock private.
+No Bolt access grant, lock migration or change to WorldGuard is required.
+
+ShopChest checks the main-hand click before Bolt handles it, matches the
+private lock to the shop and checks both halves of a double chest. Bolt
+still denies physical block and item use. The trade goes through the normal
+region, permission, confirmation, AutoSell and journal checks. Replacing
+the lock before settlement stops the trade. A pending Bolt command, a shop
+management selection or a denial already present when ShopChest checks at
+`LOW` cannot qualify. Both block and hand use must be denied at `NORMAL`
+and `HIGHEST`. A conflicting result stops the trade and keeps the stock locked.
+
+Only the reviewed Bolt service and its memory cache enable this integration.
+Unknown versions retain normal protection behavior. The interaction marker
+used to suppress the redundant lock notice is specific to Bolt 1.2.37.
+Paper reports aggregate block and hand results. For an independent veto
+on a sale while the block is already locked, cancel `ShopBuySellEvent` or
+use a configured shop protection hook. A second identical block denial
+cannot identify its source.
+
+## BlueMap market
+
+1MoreBlock uses **1MB-BlueMapAddons 0.3.7-038** to read ShopChest 1.16.2
+shops and publish stock for loaded containers. MapHide and PlotMarkers
+remain separate. Build 033 rejects schema 3. If the market reports
+`Unsupported ShopChest database schema 3`, update the addon and restart
+Paper. Leave ShopChest's schema and trade history intact.
+
+1. Preserve the addon's configuration. Check the SQLite path and table
+   prefix. Size `database.maximum-shops` for **all** saved shops before
+   filtering. The default of 500 would reject the whole 1MoreBlock
+   catalogue. The deployment used 1,000.
+2. Check `/bmshops status` after the next refresh (30 seconds by default).
+   Look for a recent success, published offers and no recurring errors.
+   Use `/bmshops refresh` to request another check.
+3. Compare a shop in a loaded area with `/shops inspect` and check its
+   BlueMap listing after a trade. An inventory the addon cannot read
+   shows unknown stock. Only a confirmed shortage means out of stock.
+
+BlueMap filters offers by mapped world and supported product and bundle
+sizes. Its count can differ from both the number of saved shops and the
+dated website export for `/warp shops`.
+
 ## Optional Protection and World Integrations
 
 | Plugin | ShopChest hook |

@@ -215,7 +215,7 @@ export const reviewedExamples = new Map([
   ['/todo search <keyword>', '/todo search copper'],
   ['/todo <text>', '/todo Build a starter house'],
   ['/todo add <text>', '/todo add Build a starter house'],
-  ['/shops search <item>', '/shops search stone_bricks'],
+  ['/shops search', '/shops search stone_bricks'],
   ['/<skill>', '/mining'],
 ]);
 

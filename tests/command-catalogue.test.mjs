@@ -35,9 +35,11 @@ test('command tables use the documented purpose and example, regardless of audie
 });
 
 test('player commands in lists remain discoverable alongside commands in tables', async () => {
-  const index = await playerPage('commands.mdx');
+  const index = (await playerPage('commands.mdx')).replaceAll('<wbr />', '');
   for (const command of [
-    '/shops search &lt;item&gt; [page]', '/shops inspect', '/shops help',
+    '/shops search [buy|sell] &lt;item|held|category:all&gt; [filters] [page]',
+    '/shops profile featured &lt;add|remove|primary&gt; &lt;shop-id&gt;',
+    '/shops inspect', '/shops help',
     '/shops create &lt;amount&gt; &lt;buy-price&gt; &lt;sell-price&gt;',
     '/mcmmore skills', '/floatie progress', '/xrayhunter info',
   ]) {
@@ -91,6 +93,7 @@ test('examples use real arguments or stay empty if players must supply a value',
   }
   const example = prefix => commands.find(item => item.command.startsWith(prefix)).example;
   assert.equal(example('/market sell <quantity>'), '/ah sell 16 800');
+  assert.equal(example('/shops search '), '/shops search stone_bricks');
   assert.equal(example('/shops profile ['), '/shops profile');
   assert.equal(example('/afkshrine tools claim'), null);
   assert.equal(example('/mobhat mob'), '/mobhat mob rabbit');

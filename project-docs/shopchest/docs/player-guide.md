@@ -10,7 +10,7 @@ Run `/shops` for your dashboard, or look at a shop and run `/shops menu` to
 open that shop's details. When you are not looking at a shop, `/shops menu`
 opens the dashboard. `/shops help` still shows the command reference in chat.
 
-The dashboard brings together your shops, shops needing attention, recent
+The dashboard brings together guided shop creation, your shops, shops needing attention, recent
 transactions, Storefront Profile settings, advertising and help. Lists have
 page controls. The blue border surrounds the content; the bottom row has your
 player head to return home, a back arrow, page arrows when needed, a help book,
@@ -18,10 +18,12 @@ a Nether Star for the server's `/menu`, and a Barrier to close.
 Gold lines in item lore highlight click instructions; ordinary details stay gray.
 
 Click one of your shops to see its product, bundle prices, location and stock.
-Shops in unloaded chunks are labelled unchecked rather than guessed to be empty. The attention
-view highlights out-of-stock shops, full containers, unavailable containers
-and blocked display space. These are observations when the page opens; refresh
-or reopen it after restocking. Viewing a menu does not load remote chunks.
+Shops in unloaded chunks are labelled unchecked. **Needs attention**
+highlights low stock, full or unavailable containers, trade holds and
+blocked display space. Refresh or reopen the page after restocking. Viewing a menu does not load remote chunks.
+The back arrow on shop details returns to the same page and filter, even
+after a refresh, a price change or a change of orientation. Your head always
+returns to the dashboard.
 
 Your loaded shop's details include owner controls for bundle amount, buy and sell
 prices, and hologram orientation. Use Face me while in that shop's world, or
@@ -29,8 +31,9 @@ choose a fixed compass direction or automatic facing.
 Other players see information without those controls. Existing shop commands
 remain available, and their permission and ownership requirements still apply.
 
-Discover shops accepts a product name through private chat input and opens the
-existing clickable search results in chat.
+**Discover shops** helps you compare what you can buy or sell. Browse
+categories, search for your exact held item or enter a name privately.
+Results open in chat.
 
 Storefront settings show the current name, advertisement line, description,
 directions, Featured Listings and Storefront Display. These profile fields
@@ -48,12 +51,44 @@ from ordinary players, and each staff action checks its own permission.
 Left-click controls with an empty cursor. Menu icons cannot be taken, moved,
 swapped or used as storage.
 
+## Owner Dashboard
+
+Choose **Owner dashboard** in `/shops`, or type `/shops menu dashboard`.
+The chest shows active normal shops and complete bundles remaining.
+A loaded, unobstructed shop counts as active when it has stock or space
+for at least one enabled direction. Payment is checked at trade time.
+A shop can be both active and low on stock.
+
+- **Needs attention** opens `/shops menu attention`. By default, two or
+  fewer complete bundles trigger a restock flag. A reminder names one
+  shop. Click it for the list, with shops short of a full bundle first.
+  Shops can load after you log in, so a reminder may arrive later.
+  Stand near your shops and choose **Refresh** for a fresh count.
+- Open a shop to see how many complete bundles remain. If it is missing from
+  search, check the discovery message, its prices, its stock and free space.
+  Choose **History for shop** to see trades at that shop alone.
+- Choose **Today**, **7 days** or **30 days** for your normal shops' sales,
+  purchases, income, spending and net amount. The best seller is the
+  recorded product name with the most units sold. An extra period may
+  appear if the server uses a different default.
+- All periods include today so far in server time. Only recorded trades
+  count. Logging gaps and deleted records can leave a period incomplete.
+  The page warns when logging is disabled. Your personal shopping at
+  other stores appears separately under `/shops recent`.
+
 ## Quick Start
 
 1. Place a supported container with open space directly above it.
 2. Hold the exact item you want the shop to trade.
-3. Run `/shops create <amount> <buy-price> <sell-price>`.
-4. Click the container within 15 seconds.
+3. Open `/shops` and click **Create a shop**. You can also use `/shops create`,
+   the empty **My shops** list or the chest in Help. Set **Items per trade**,
+   **Customers pay** and **Customers receive**. Each price covers the entire
+   bundle. Enter answers privately in chat. Type `cancel` to keep the previous
+   value. Zero disables that offer. At least one price must be positive.
+4. Check your product, shop slots used, bundle prices and creation fee.
+   Click **Choose a container** and right-click the container within 15 seconds.
+   **Cancel creation** discards your draft for free. Keep the same item in
+   hand while editing. If the fee changes, review it again.
 5. Wait for the saved-shop confirmation before adding stock. Put stock in the container when players should be able to buy from you. Leave room in it when players should be able to sell to you.
 
 Supported containers are normal and trapped chests, barrels, undyed and dyed
@@ -61,6 +96,10 @@ shulker boxes, and every copper chest oxidation and waxed variant available in
 Paper 26.4.1. Ender chests, hoppers, furnaces, and other inventory blocks are not
 shop containers. Use an ordinary chest or barrel to buy shulker boxes from
 other players. A shulker box cannot accept another shulker box as stock.
+
+Both halves of a double chest belong to one shop. If you see
+**Record conflict** or two entries at the same spot, leave the chest and shop in
+place. Give staff the shop IDs so they can check which one handles trades.
 
 To remove a shop, run `/shops remove` and click its container. Sneaking with
 an axe also requests removal when you break the last shop block. Wait for
@@ -83,7 +122,7 @@ Standard vanilla item names use Minecraft's client-side language, including
 items introduced by newer supported server releases. Renamed items retain the
 name chosen by the player.
 
-Example: `/shops create 8 40 20` creates a shop that trades 8 held items at a time. Other players pay 40 to buy that bundle and receive 20 when selling that bundle to the shop.
+The direct command `/shops create 8 40 20` creates a shop that trades 8 held items at a time. Other players pay 40 to buy that bundle and receive 20 when selling that bundle to the shop.
 
 Set either price to `0` to disable that direction. For example, `/shops create 16 100 0` only sells items to players.
 
@@ -125,7 +164,16 @@ exact `north`, `south`, `east`, or `west` direction. Use
 
 ## How Players Use It
 
+You can buy and sell at a shop with the owner's private Bolt lock in place.
+The owner can keep the chest locked and customers can trade without
+access to the inventory.
+
 By default, right-click buys from a shop and left-click sells to it. The server can invert those controls. Sneak while clicking to trade up to one full item stack instead of the shop's normal bundle size. A shop cannot complete a trade when the buyer, vendor, container, or inventory lacks the required money, items, or space.
+
+If the server requires confirmation, the first click shows the item, actual
+quantity, total and controls. Repeat that action within 60 seconds. A changed
+quote asks for confirmation again. When a trade fails, check the message for
+missing items, space or money. The shop owner's balance stays private.
 
 Wait for the result of a trade before clicking again. Stay close to the same
 shop and keep your inventory available. ShopChest checks your permissions,
@@ -155,6 +203,21 @@ contact staff. Once AutoSell is off, do not toggle it again just to retry buying
 
 ## Find Shops and Browse Storefronts
 
+Open **Discover shops** from `/shops`. Pick **I want to buy** or **I want
+to sell**, then choose **Search by name**, **Search held item** or **Browse
+marketplace**. Select a category or **All**. The back arrow remembers which
+way you want to trade. Results appear privately in chat.
+
+- `/shops search sell diamond` compares buyer payouts per bundle and per item.
+  Check how many full bundles fit. `CAPACITY UNCHECKED` means the container
+  is unloaded. The shop owner's funds are checked at trade time.
+- `/shops search held` matches your exact sample, including its components.
+  Keep it in hand while paging. Your off hand works if your main hand is empty.
+- `/shops search category:books enchant:mending` finds Mending books.
+- `/shops search potion effect:speed:2 duration:60` finds Speed II potions
+  lasting at least a minute. Short details are visible without hovering.
+  Hover the item for its full Minecraft tooltip.
+
 Use an exact base item name to find eligible normal player shops selling that
 material. Results include shops with verified stock and unloaded shops whose
 stock has not yet been checked:
@@ -179,7 +242,7 @@ load the chunk and verify current stock. The listing and price are known, but
 ShopChest does not pretend the unseen chest inventory is current and never
 force-loads it for search. Confirmed out-of-stock shops are summarized but not
 listed. Admin shops, suspended storefronts, and shops that only buy items from
-customers are not search results.
+customers are excluded from this default buying view.
 
 By default, public discovery includes only shops inside the server's
 `/warp shops` marketplace region. Shops elsewhere can still trade, but do not
@@ -201,9 +264,13 @@ location when you need the shop ID.
 
 When you browse your own storefront's shop pages, each row shows its shop ID.
 Eligible Customer-Buy Offers include a clickable Feature action, while current
-Featured Listings include a Remove action. The grey
+Featured Listings include Remove and, for later selections, Make primary. The grey
 `/shops profile featured add <shop-id>` prompt opens this picker, and pressing
 Tab after `/shops profile featured add ` suggests your eligible shop IDs.
+
+On BlueMap, **unknown** stock means the map couldn't check the inventory.
+Visit the shop to check it in person. Stock updates on the next map refresh
+while the shop is loaded.
 
 The [searchable marketplace snapshot](https://docs.1moreblock.com/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/)
 can also be searched by owner or item. It clearly shows when its data was
@@ -240,23 +307,27 @@ listing:
 /shops profile shopowner 00000000-0000-0000-0000-000000000000
 ```
 
-The overview summarizes how many public shops sell to players and buy from
-players. Customer-Buy Offers show stock; Customer-Sell Offers show whether the
-container has room for at least one complete exact bundle, is full, unchecked,
-or unavailable. Shop pages show each direction separately with its price and
-current stock or capacity state.
+The overview counts your public shops that sell to players and those that
+buy from players. Unavailable shops and shops on a trade hold stay out of
+public profiles. If none qualify, your profile stays private. Each shop page
+shows the price for each direction. When you buy, check the stock. When
+you sell, look for room for at least one matching bundle. An unchecked
+container still needs a capacity check.
 
 Choose up to three ordered Featured Listings for advertising. `/shops list`
 shows each owned shop's `#ID`:
 
 ```text
 /shops profile featured add 123
+/shops profile featured add 456
+/shops profile featured primary 456
 /shops profile featured remove 123
 /shops profile featured clear
 ```
 
-The first Featured Listing is the primary advertised product; the next two can
-support it. Only your eligible normal shops that sell to customers can be
+The first Featured Listing is the primary advertised product. Choose
+**Make primary** on another selection to move it to the front and keep the
+other two in order. The primary shop needs stock before an ad can run. Only your eligible normal shops that sell to customers can be
 featured. Remove a field without affecting the others with, for example,
 `/shops profile clear description`.
 
@@ -384,12 +455,12 @@ follow the status message before attempting another purchase.
 - `/shops limits` - Show used and available normal-shop slots.
 - `/shops list [page]` - List every shop you created and summarize how many are ready, need attention, are out of stock, full, blocked, unavailable, or unchecked. Hover a compact row for its prices, stock, type, world, and coordinates. Known problem shops are marked `[Out of stock]`, `[Full]`, `[Blocked]`, or `[Unavailable]`; distant unloaded shops remain unchecked rather than being treated as broken. The locations are informational and do not teleport you.
 - `/shops recent [page]` - Review recent purchases and sales, including trades at your normal shops and the money you earned or spent. Hover a compact trade row for its date, per-item price, and shop location. History is available only for trades recorded by the server.
-- `/shops search <item> [page]` - Find normal player offers for an exact base material, four per page; unloaded shop stock is clearly marked unchecked.
+- `/shops search [buy|sell] <item|held|category:all> [filters] [page]` - Compare public offers, four per page.
 - `/shops profile [shops [page]]` - View your Storefront Profile and scoped public shops.
 - `/shops profile shopowner <player|uuid> [shops [page]]` - View another seller's Storefront Profile and scoped public shops; player names are suggested after `shopowner`.
 - `/shops profile set <name|advertisement|description|location> <text>` - Set one public profile field.
 - `/shops profile clear <field>` - Clear one public profile field.
-- `/shops profile featured <add|remove> <shop-id>` - Manage up to three ordered Featured Listings; use `featured clear` to remove all.
+- `/shops profile featured <add|remove|primary> <shop-id>` - Manage up to three ordered Featured Listings. Use `featured clear` to remove all.
 - `/shops profile display <create|remove|status>` - Place, remove, or inspect your one persistent Ender Chest-anchored Storefront Display.
 - `/shops advertise` - Open the Advertising Pass, preview, and queue dashboard.
 - `/shops advertise status` - Show the active pass, remaining broadcasts, cooldown, and open request.

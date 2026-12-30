@@ -13,12 +13,16 @@ Generating an export never publishes it. Staff must review the files and copy
 the approved snapshot into the documentation source before deploying the
 website.
 
+If a profile changes during capture, ShopChest cancels the export. Wait
+for the catalogue refresh and repeat the command. Confirm the new capture
+time on both files before reviewing them. Check for later moderation
+changes before publication.
+
 ## What the Snapshot Means
 
 The website shows the offers found at capture time. Keep the date, time
-zone and stock warning visible. The 29 December 2026 snapshot at 10:28 CET was exported
-by build 857 from an isolated copy of the shop records. All 417 offers show
-`UNCHECKED` because the export did not open live inventories. That label
+zone and stock warning visible. A read-only capture shows `UNCHECKED`
+for every listing because it does not inspect shop inventories. That label
 says nothing about whether the item has sold out.
 
 Players should use `/shops search <item>` in game for a fresher stock check.
@@ -31,17 +35,25 @@ only buy items from customers, suspended storefronts, malformed records, and
 locations outside `/warp shops` are excluded. `GLOBAL` discovery mode does not
 broaden the public website export.
 
-From ShopChest build 857, staff can leave `enable-worldguard-integration: false`.
-WorldGuard itself must be running. The command reads the configured region
-(default `shops` in world `general`) at capture time without enabling shop
-protection. If it cannot verify that boundary, it stops and keeps both
-previous files. Check the capture timestamp before reviewing a pair.
+Staff can leave `enable-worldguard-integration: false`. WorldGuard itself
+must be running. ShopChest reads the configured region at capture time,
+even with shop protection disabled. A missing world or region keeps both
+previous files intact. Check the capture timestamp before reviewing them.
+A verified region can still have no eligible offers. ShopChest checks
+candidate locations again after the last batch. If a location no longer
+belongs to that region, or the check runs past its time budget, both prior
+files stay in place. Retry when the region is stable and the server is quiet.
 
 The export records whether each listing was `IN_STOCK`, `OUT_OF_STOCK`, or
 `UNCHECKED` at capture time. An unloaded chunk is `UNCHECKED`; the export does
 not load it just to obtain a more favorable answer.
 
 ## Public Data Boundary
+
+The optional `variantSummary` uses up to three vanilla enchantment or effect
+labels with numeric levels and potion durations, plus an overflow count.
+It never reads lore, PDC, nested items or a custom potion name. Validate both
+files together with the site importer before reviewing a replacement.
 
 The JSON and CSV contain only the website allowlist:
 

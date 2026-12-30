@@ -8829,8 +8829,8 @@
       ]
     },
     {
-      "command": "/shops search <item> [page]",
-      "description": "Find normal player offers for an exact base material, four per page; unloaded shop stock is clearly marked unchecked.",
+      "command": "/shops search [buy|sell] <item|held|category:all> [filters] [page]",
+      "description": "Compare public offers, four per page.",
       "example": "/shops search stone_bricks",
       "aliases": [],
       "feature": "ShopChest",
@@ -8909,8 +8909,8 @@
       ]
     },
     {
-      "command": "/shops profile featured <add|remove> <shop-id>",
-      "description": "Manage up to three ordered Featured Listings; use featured clear to remove all.",
+      "command": "/shops profile featured <add|remove|primary> <shop-id>",
+      "description": "Manage up to three ordered Featured Listings.",
       "example": null,
       "aliases": [],
       "feature": "ShopChest",
