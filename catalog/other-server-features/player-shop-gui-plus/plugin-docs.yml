@@ -2,14 +2,12 @@
 id: player-shop-gui-plus
 name: "PlayerShopGUIPlus"
 category: other-server-feature
-summary: "Let players list items in a shared marketplace and buy listings from other players."
-# Floris confirmed build 040 installed live and the GUI chat-privacy report resolved on 14 October.
-# Build 038 was directly inspected on 7 October; no new live hash/runtime inspection accompanies 040 confirmation.
+summary: "Buy and sell items with other players, request supplies, compare prices and track favourite shops."
+# Live build 070, confirmed 1 January 2027.
 main_command: "/market"
 docs_url: https://docs.1moreblock.com/other-server-features/player-shop-gui-plus/
 player_guide: player-guide.md
 staff_guide: staff-guide.md
 official_project: false
 official_wiki: https://docs.brcdev.net/#/playershopgui/commands-permissions
-# Local candidate 042 automatically prepares AutoSell safe-off on confirmed purchases; no new live deployment is confirmed.
-last_reviewed: "2026-11-26"
+last_reviewed: "2027-01-01"

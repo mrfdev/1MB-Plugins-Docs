@@ -10497,7 +10497,7 @@
     },
     {
       "command": "/market",
-      "description": "Open the marketplace.",
+      "description": "Open the player market.",
       "example": "/ah",
       "aliases": [
         "/ah"
@@ -10515,7 +10515,7 @@
     },
     {
       "command": "/market info",
-      "description": "Introduction, next step, help and docs.",
+      "description": "Get an introduction and a link to this guide.",
       "example": "/ah info",
       "aliases": [
         "/ah"
@@ -10532,9 +10532,9 @@
       ]
     },
     {
-      "command": "/market help",
-      "description": "List commands available to you.",
-      "example": "/ah help",
+      "command": "/market help [topic]",
+      "description": "Find commands you can use by task.",
+      "example": "/ah help requests",
       "aliases": [
         "/ah"
       ],
@@ -10550,9 +10550,9 @@
       ]
     },
     {
-      "command": "/market sell <price>",
-      "description": "Immediately list the entire main-hand stack for this total price.",
-      "example": "/ah sell 500",
+      "command": "/market request",
+      "description": "Start a buy order and review the total.",
+      "example": "/ah request",
       "aliases": [
         "/ah"
       ],
@@ -10568,9 +10568,9 @@
       ]
     },
     {
-      "command": "/market sell",
-      "description": "Open the selling wizard when enabled; otherwise show usage.",
-      "example": "/ah sell",
+      "command": "/market request <material> [quantity] [total]",
+      "description": "Preview a bid for a specific item.",
+      "example": "/ah request stone_bricks 5000 1250",
       "aliases": [
         "/ah"
       ],
@@ -10586,9 +10586,27 @@
       ]
     },
     {
-      "command": "/market sell <quantity> <price>",
-      "description": "Offer an explicit quantity from your hand, using the configured direct/wizard behavior.",
-      "example": "/ah sell 16 800",
+      "command": "/market request browse [material]",
+      "description": "Find other players’ orders to supply.",
+      "example": "/ah request browse held",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market request mine",
+      "description": "Collect deliveries or cancel the unfilled part.",
+      "example": "/ah request mine",
       "aliases": [
         "/ah"
       ],
@@ -10605,7 +10623,7 @@
     },
     {
       "command": "/market search <material or keyword>",
-      "description": "Search vanilla materials; Tab suggests material names only.",
+      "description": "Search for materials by name.",
       "example": "/ah search blue",
       "aliases": [
         "/ah"
@@ -10623,7 +10641,7 @@
     },
     {
       "command": "/market <name>",
-      "description": "Open a locally known player's shop using their real full username.",
+      "description": "Open a shop using the player’s real username, including any Bedrock prefix.",
       "example": "/ah Steve",
       "aliases": [
         "/ah"
@@ -10640,9 +10658,243 @@
       ]
     },
     {
+      "command": "/market price-history [material] [period]",
+      "description": "Check completed sales for a plain or held item.",
+      "example": "/ah price-history held 7d",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market sell",
+      "description": "Open the selling wizard when enabled.",
+      "example": "/ah sell",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market sell <price>",
+      "description": "Immediately list the whole held stack for this total.",
+      "example": "/ah sell 80.50",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market sell <quantity> <price>",
+      "description": "Sell a specific quantity. This can list immediately.",
+      "example": "/ah sell 16 800",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market my-shop",
+      "description": "Check active listings, free slots and returns.",
+      "example": "/ah my-shop",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market my-shop sales",
+      "description": "See seven days of gross sales and recent offline sales.",
+      "example": "/ah my-shop sales",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market unclaimed-items",
+      "description": "Collect returns or review an expired listing for relisting.",
+      "example": "/ah unclaimed-items",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market shop-tools",
+      "description": "Open your private lists, alerts and market shortcuts.",
+      "example": "/ah shop-tools",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market favourite-shops",
+      "description": "Revisit a shop you starred.",
+      "example": "/ah favourite-shops",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market watch-list",
+      "description": "Browse offers for watched materials.",
+      "example": "/ah watch-list",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market shopping-list",
+      "description": "Check your building targets and find offers.",
+      "example": "/ah shopping-list",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market shop-alerts",
+      "description": "Manage online alerts for materials and shops.",
+      "example": "/ah shop-alerts",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
       "command": "/market recent [sales|purchases] [page]",
-      "description": "Show your own completed sales and purchases.",
+      "description": "See your own sales and purchases.",
       "example": "/ah recent purchases 2",
+      "aliases": [
+        "/ah"
+      ],
+      "feature": "PlayerShopGUIPlus",
+      "guide": "/player-guides/other-server-features/player-shop-gui-plus/",
+      "category": "Other Server Features",
+      "audience": "player",
+      "relatedGuides": [
+        "/player-guides/custom-server-plugins/1mb-shopgui-plus/price-catalogue/",
+        "/player-guides/plugins/autosell/",
+        "/player-guides/custom-server-plugins/shopchest/marketplace-snapshot/",
+        "/player-guides/other-server-features/jobs/"
+      ]
+    },
+    {
+      "command": "/market my-holds [page]",
+      "description": "Check waiting actions and copy private review references.",
+      "example": "/ah my-holds",
       "aliases": [
         "/ah"
       ],

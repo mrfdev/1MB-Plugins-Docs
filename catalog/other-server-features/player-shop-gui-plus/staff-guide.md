@@ -1,24 +1,111 @@
 # PlayerShopGUIPlus Staff Reference
 
-This is the public technical and operations guide for 1MoreBlock's maintained PlayerShopGUIPlus fork. For player instructions, use the [player guide](/player-guides/other-server-features/player-shop-gui-plus/). The plugin name and data directory remain `PlayerShopGUIPlus`.
+**Build `070` is live on 1MoreBlock.** Floris confirmed the update from `1.43.0-052-j25-26.4.1` to `1.43.0-070-j25-26.4.1` on 1 January 2027. Use `/market debug status` to check the running version and server details. The plugin and data directory retain the name `PlayerShopGUIPlus`.
 
-**Local candidate `042`, verified 26 November 2026.** A valid purchase confirmation prepares AutoSell safe-off, waits for its save, notifies the player, and leaves it off. The candidate artifact is `1MB-PlayerShopGuiPlus-v1.42.0-042-j25-26.3.jar`, SHA-256 `025edabbb28803c9f9b7a2a0ff95058f800f4d74f42c7f77b8c9a21841e73bc6`. Isolated checks used Paper 26.3-262 STABLE, Oracle JDK 27.0.1.1, and matching 1MB-Library Core and AutoSell 1.0.4-868. The player and transaction workflow tests use controlled player, inventory, and payment fixtures. Last-confirmed live remains `040`.
+For player support, share the [player guide](/player-guides/other-server-features/player-shop-gui-plus/). In game, use `/market help staff` for the actions you can access.
 
-**Release status, updated 14 October 2026:** Floris confirmed live build `040` is installed and resolves the reported GUI search chat-privacy issue. This is user confirmation; no fresh live jar hash, startup log or runtime inspection was taken. The previous direct inspection established build `038` on 7 October. Build 040 retains 039’s observed texture-property preservation, but first-menu head visual acceptance remains pending.
-
-| Release fact | Reviewed value |
+| Staff task | Where to start |
 | --- | --- |
-| Build 040 artifact | `1MB-PlayerShopGuiPlus-v1.42.0-040-j25-26.3.jar` |
-| Built artifact SHA-256; live hash not re-read | `77b0405813c584185ee9a40d1d34f13ff13b30efdbe02cf98d0cf7870fa45337` |
-| Historical live artifact, inspected 7 October | `1MB-PlayerShopGuiPlus-v1.42.0-038-j25-26.3.jar` |
-| Historical live SHA-256, 7 October | `fc940bc45963176e14c4598a6a62ed9ccbbb487aa5e1519a2338c163ba60fecb` |
-| Historical live runtime, 7 October | macOS, Paper 26.3-159, Java 27 |
-| Build | Gradle 9.8.0, Java 25 bytecode, Paper API 26.3.build.49-alpha |
-| Last confirmed live | `040`, user-confirmed 14 October. [Current commands](#current-commands) |
+| Investigate a payment, delivery or pickup | Ask for the reference from `/market my-holds` privately. [Check waiting and held actions](#seller-tools-and-staff-triage-in-059) before advising the player. |
+| Trace a buy order | [Check funding, supply, pickup and refund](#buy-orders-and-escrow-in-063). Order pickups and listing returns are separate. |
+| Explain a quote or fee | Check [price guidance](#prices-and-payments), [listing controls](#listing-controls) and [fee records](#listing-fees-and-refunds). |
+| Check access | Compare [current commands](#current-commands) and [permissions](#permissions). |
+| Review configuration | Use `/market admin validate` before [reload or restart](#reload-or-restart). See [hidden settings](#hidden-configuration-options) and [placeholders](#placeholders). |
+| Plan maintenance | Review [installation and backups](#build-install-and-preserve-existing-listings) and [transaction recovery](#durable-transactions-and-autosell-build-036). |
 
-Live 040 includes durable transaction holds and the optional 1MB-Library AutoSell guard, personal history, staff logs/statistics, consistent menus and bounded background work. The 037 checks passed 37 isolated Paper scenarios and 793 saved-item round trips. Player/inventory/payment boundaries are controlled test fixtures; these results do not certify every connected client, provider, machine-crash boundary or live performance characteristic.
+## Release details
 
-Start with [commands](#current-commands), [permissions](#permissions), [installation](#build-install-and-preserve-existing-listings), [hidden settings](#hidden-configuration-options), [placeholders](#placeholders) or [transaction recovery](#durable-transactions-and-autosell-build-036).
+| Build 070 | Reviewed value |
+| --- | --- |
+| Release file | `1MB-PlayerShopGuiPlus-v1.43.0-070-j25-26.4.1.jar` |
+| Release artifact SHA-256 | `048e967dcc3ab7753fa265863ddf7c8f3230311d4308e3e8499c86629b5a347c` |
+| Build | Gradle 9.8.0, Java 25 bytecode, Paper API `26.4.1.build.91-beta` |
+| Local test environment | Stock Paper 26.4.1 build 94, Oracle JDK 27 |
+
+The checksum identifies the reviewed release file. Check the installed file separately when troubleshooting. The update preserves existing shop and item data. Keep the transaction and claim journals, buy order history and fee records with the database.
+
+## Prices and payments
+
+**Optional price references.** In `config.yml`, `priceReferences.cmiWorth` and `priceReferences.shopBuy` both default to `false`. Each accepts a boolean and can be enabled independently. Check `/market admin validate` before `/market admin reload`. Only plain items with positive whole-cent unit prices qualify.
+
+| Reference | What to check |
+| --- | --- |
+| **CMI worth** | CMI 9.8.12.3, `cmi.command.worth` and the bound `VAULT:CMIEconomy` provider. The base sell value excludes player bonuses. |
+| **Shop buy** | ShopGUIPlus 1.113.3 or 1.114.0, build 001 through 999 with the `-j25-26.4.1` suffix. Check `shopguiplus.shop` and the player’s shop and item access. Both plugins must use the same Vault service. Unit, pack and quantity prices must agree. |
+
+**Shop buy** is a catalogue price. ShopGUIPlus can show it even when its own checkout is paused. Check purchase availability separately and leave its inventory checks enabled. After a provider upgrade, check the plugin version with `/market debug hooks` and compare a known listing in an isolated preview. The version check uses the plugin descriptor. Renaming a file has no effect.
+
+The order estimate uses the average paid per matching item over the past 30 days in the current currency when the sample is complete. Without a reliable sample, the midpoint between CMI worth and Shop buy can guide a plain item if both are available and worth does not exceed buy. The market rounds once on the requested total. Otherwise the starting guide is one per item plus one per enchantment level per item. The player may bid outside the range. Only **Confirm fund** reserves the reviewed total.
+
+**Checkout.** The first line of the purchase button’s tooltip shows the selected quantity and full amount. Keep `%quantity%` and `%currentprice%` in `SHOPITEM.BUY.QUOTE` or the built-in line is used. `MSG.BUY.BALANCELIMIT` explains a refusal before payment. The market checks the Vault provider’s declared precision and, for `CMIEconomy`, CMI’s default-group minimum and maximum. It checks each receipt against the amount and the account balance after the call. A contradictory result leaves a persistent review hold. Compare both accounts, the listing and the inventory. Never repeat or refund an uncertain payment automatically.
+
+Use `/market debug health 3` for each journal’s current row and payload usage. Each allows 100,000 rows and 256 MiB of evidence. The transaction journal includes an 8 MiB reservation for each prepared or executing operation. A warning at 80% or a critical warning at 95% of either limit calls for a verified private backup and planned offline archiving. Preserve every unresolved receipt and all order revisions. Warnings can include projected usage before a request is admitted. Each journal suppresses repeats for 15 minutes unless severity increases.
+
+<a id="commands-after-the-update"></a>
+
+## Market tools and support
+
+### Task help and Tab in 068
+
+Use `/market help [topic]` or `/ah help [topic]`. The topic links on help and info use current grants. Players can see `buy`, `sell`, `requests`, `lists`, `history` and `returns`. The `staff` topic shows only granted admin and debug commands. Console can use staff help with the appropriate grants. No new permission is required.
+
+- A seller with only `playershopguiplus.playershop.sell` gets selling guidance and personal holds. Collecting returned listings still requires `playershopguiplus.playershop`. Supplying an order requires both grants.
+- `/market debug commands` includes order and list routes. Validation follows the reload grant, including legacy reload. Staff holds follow `playershopguiplus.admin.log`.
+- If Tab offers nothing, check spelling, argument order and permissions. The plugin never completes order IDs, player names, confirmation tokens or prices. Enchantment suggestions use a fresh vanilla item and show compatible maximum levels. Players can type lower legal levels. Availability and balances are checked during the action.
+- `lang.yml` gains ten descriptions under `GUIDE`. Existing custom messages and access defaults remain in place. The topic words are fixed command arguments.
+
+### Returns
+
+Build 056 introduced `/market unclaimed-items` and `/ah unclaimed-items`. Both require `playershopguiplus.playershop` and open only the caller’s returns. The command accepts no arguments. The link in a blocked-sale message opens the same screen. Collection still has its own confirmation or claim action.
+
+### Buy orders and escrow in 063
+
+Use `/market request` or `/ah request` with `playershopguiplus.playershop`. Supply also requires `playershopguiplus.playershop.sell`. Creative and spectator cannot transact. No new permission, configuration key or external pricing command is required.
+
+| After `/market request` | Effect |
+| --- | --- |
+| `<material or held> [quantity] [total or auto] [enchantments]` | Private review, e.g. `diamond_sword 1 32.50 sharpness:5,mending:1`. Compatible enchantments only. Held selects the base material. |
+| `browse [material or held] [page]`, `mine [page]`, `view <id>` | Open funded requests or personal pickups. Use the controls for the correct order ID. |
+| `fill <id> [quantity]` | Another player can supply exact items for the displayed payout. |
+| `claim <id> [quantity]` | Collect paid goods. Check free space and allow AutoSell to switch off. |
+| `cancel <id>` | Return only the unpaid remainder. No delivered goods are forfeited. |
+
+Reviews last one minute. Only a fresh confirmation can submit. Supply checks new items in the main inventory and hotbar against the exact template, including enchantments. Damage, names, prior anvil work and custom data can prevent a match. Buyers cannot fill their own orders. Funding withdraws the whole Vault bid. The limit is ten open or uncollected orders per buyer and 2,000 overall. Each request covers 1 to 5,000 items for up to 72 hours. The total must fit the configured market price limits, cover 0.01 per item and be at most 1,000,000,000.00. Provider precision also applies. No listing fee is deducted. Cumulative payouts round down to whole cents. The final fill receives the balance.
+
+An expired order awaiting a refund cannot accept more items. Check the original Vault provider and balance limits. An unavailable service or verified refusal leaves escrow reserved for a later attempt. A held payment requires manual reconciliation. Use `/market admin holds`, match the transaction reference to the order ID and check the economy record and player inventories. Never manually repeat an uncertain payout or refund.
+
+Preserve all `ORDER_` revisions in `one_mb_transactions`, including finalized history. A partial index supports revision lookups. The market restores escrow and unclaimed deliveries from finalized receipts. Paid deliveries remain available through `/market request mine` after cancellation or expiry. Ordinary sales history excludes these transfers. Never downgrade while liabilities, pickups or review holds remain.
+
+### Seller tools and staff triage in 059
+
+**Shop summary.** In `/market my-shop`, the book shows free slots, active listings, offers ending within 24 hours and returns. Left-click for seven days of gross sales by currency and up to five recent sales while the seller was offline. Right-click for returns. Each uncollected return occupies a listing slot.
+
+**Lists and alerts.** Players can save a seller with the star in a shop, watch a material with `/market watch-list add held`, or plan a quantity with `/market shopping-list set stone 64`. Each private list holds 48 entries. Shopping targets range from 1 to 1,000,000 per material and never spend money. Alerts start off. Use `/market shop-alerts watches on` and `/market shop-alerts shops on` independently or `/market shop-alerts off` to mute both. Both sources share one online notice per 30 seconds.
+
+**Personal references.** Ask the player to use `/market my-holds` and send the full **Copy** reference privately. They can see only their own actions. **Waiting** means an action is still in progress. For **Held**, ask them to stop attempts while staff investigate. A reconnect reminder points back to the same list. Players can use this command while the market is paused once shops are loaded.
+
+**Find the right action.** All staff hold views require `playershopguiplus.admin.log`. Use `/market admin holds review` for unresolved cases or `/market admin holds waiting` for in-progress actions. Let waiting actions finish. The `claims` view covers single returns, bulk collections and order pickups. The `orders` view includes those pickups and all other order actions. Use `all` for both states. Each page shows up to five actions. Previous and Next keep the filter. A page may change between clicks.
+
+**Check the evidence privately.** Use **Details** or enter the full transaction reference after `/market admin holds`. Order IDs and transaction references are different. The staff view shows the participants, state, note and audit link. It omits serialized order data. A reference alone grants no access. Match the timestamp, participant IDs and journal state on a stopped copy. For bulk collection, check the batch and saved inventory against the player file. For a purchase, check stock and the buyer inventory alongside both sides of the economy ledger. For an order fill, check the supplier payout, removed items, escrow change and outstanding pickups.
+
+**Keep the hold in place.** The audit trail can help locate events. Missing events or a reference no longer listed cannot prove whether delivery succeeded. These commands cannot release a hold, retry a delivery, pay anyone or refund a charge. Never repeat an uncertain action.
+
+**Returns.** Left-click collects. A seller with base access and the listing wizard enabled can right-click an expired stack for a new quote. The final confirmation replaces the original row under the owner lock. It can reuse that listing slot. Cancelled items cannot be relisted this way. Keep `%quantity%` and `%price%` in `SHOPITEM.SELL.RELIST.QUOTE`. The collection prompt uses `SHOPITEM.SELL.RELIST.HINT`.
+
+**Records.** Preserve player data with the market files. The plugin saves favourites, watches, shopping targets and alert choices in `playershopguiplus:market_preferences`. Unknown formats block changes and alerts while preserving the original data. The statistics database now records an exact item fingerprint and whether the seller was offline for new completed sales. Older receipts can contribute to gross totals without appearing in exact price samples or offline details. Report gaps and separate currencies matter when interpreting a price.
+
+**Preview limits.** `/market admin validate` checks saved configuration, messages, categories and menus without applying changes. Changes to database, economy, spawner provider, automatic refresh or logging require restart. Menu changes also wait for restart. Confirm actual providers, item previews and menu behaviour in a disposable test before staging.
+
+<a id="listing-controls-in-candidate-070"></a>
+
+### Listing controls
+
+- `enableStartGui` and `playershopguiplus.playershop.sell` control **Sell held item**. The price-only command still lists the full main-hand stack immediately. The wizard never takes an item on **Next**, a preset click or a chat reply.
+- Price entry accepts a positive decimal total of up to 32 characters with digits on both sides of any decimal point. Use a period, even when the display groups digits differently. Currency signs, exponents, unrepresentable values and prices outside configured bounds are rejected. Cancellation and invalid input return to review at the previous price. An expired prompt discards the draft after two minutes.
+- Check quantity, total, listing fee and duration on the final button. Changes to the main hand, selected slot, sale permissions, limits, quoted fee or duration can prevent a listing. A refused sale with a review reference still needs reconciliation. Avoid repeating a command until the transaction state is clear.
+- The active listing sort uses the original total and units. Right-click cycles through lowest unit price, highest unit price, earliest expiry and saved time. Left-click returns to the saved order or toggles and saves it when already sorting by time. Only newest or oldest is saved. Unclaimed items and Collect All keep the saved time order.
+- **Find held material** searches by type. Keyword search holds the text only in the open result and its return route. **Refresh** repeats the query. Sorting and paging retain the reviewed keyword results until refresh.
+- Existing `menu.yml` files receive missing buttons in memory. The added IDs are `sellHeld`, `tools`, `dashboard`, `favourite`, `history`, `held`, `preset1`, `preset16`, `preset32`, `presetFull` and `typePrice`. Review `%unitprice%` and `%action%` on active listing templates. Review the `SHOPITEM.SELL` language entries for the Next and List summaries, fee and duration. Keep all required tokens to retain custom text. Custom action titles stay visible with the quote at the top of the lore. No database conversion or new permission grant is required.
 
 <a id="commands-in-build-007"></a>
 
@@ -73,7 +160,7 @@ Start with [commands](#current-commands), [permissions](#permissions), [installa
 
 ## GUI chat privacy, build 040
 
-On 14 October 2026, Floris confirmed build 040 was installed live and fixed the reported issue. Previously, text entered through **Search & Browse → Search items**, including `cancel`, reached other players and Discord while search/cancellation still succeeded; shop-search cancellation was also reported. Floris confirmed direct material-command search stayed out of chat during the incident. The latest confirmation resolves the report without supplying a separate client/provider test checklist. `/ah search dirt` and other material-search commands remain available; they end a pending prompt and do not match custom item names.
+On 14 October 2026, Floris confirmed build 040 was installed live and fixed the reported issue. Previously, text entered through **Search & Browse → Search items**, including `cancel`, reached other players and Discord while search/cancellation still succeeded; shop-search cancellation was also reported. Floris confirmed direct material-command search stayed out of chat during the incident. `/ah search dirt` and other material-search commands remain available; they end a pending prompt and do not match custom item names.
 
 The fix cancels active market prompt input before ordinary chat broadcasters, covering the legacy and modern Paper chat stages. Ordinary deferred chat keeps its later renderer handling. Search/rename rules, permissions, the cancellation word, timeout, queue limits and stored data remain unchanged; there is no CMI or Discord configuration change. The ordering defect was reproduced in an isolated event-dispatch regression; the exact live provider responsible remains unverified.
 
@@ -89,25 +176,25 @@ Category counts are computed from current listings for each render, avoiding sta
 
 ## Durable transactions and AutoSell, build 036
 
-Listing, purchase, cancellation, expiry and individual collection require an acknowledged SQLite intent before execution. The final shop state and receipt commit together. PREPARED requests interrupted before execution safely become FAILED; EXECUTING requests become REVIEW_REQUIRED. Actor and shop-owner holds are restored before trading opens. Confirmed immediate compensation is recorded as REFUNDED. No ambiguous payment or delivery is automatically replayed.
+Listing, relisting, purchase, cancellation, expiry, individual collection and buy order actions require an acknowledged SQLite intent before execution. The final state and receipt commit together. PREPARED requests interrupted before execution safely become FAILED; EXECUTING requests become REVIEW_REQUIRED. Actor and shop-owner holds are restored before trading opens. Confirmed immediate compensation is recorded as REFUNDED. No ambiguous payment or delivery is automatically replayed.
 
 `/market admin status` and `/market debug health` show pending/review counts with their existing staff permissions. Preserve the transaction UUID shown in chat/logs. The maintainer's private read-only transaction report can inspect/export an exact ID from a consistent stopped backup. Pause the market, preserve market/economy/player data together, reconcile actual balances and inventory, then review the specific repair. Restart or downgrade must never be used to clear a hold. Older jars do not enforce the new journal.
 
-The optional **1MB-CMIAPI-AutoSell** feature uses the public reward-delivery guard from **1MB-CMIAPI-Lib**, separate from CMI AutoSell. Live 040 blocks buying while AutoSell is on; affected players use `/autosell toggle` to turn it off before retrying. Bare `/autosell` opens its menu to check the setting; players whose AutoSell is already off should leave it off.
+The optional **1MB-CMIAPI-AutoSell** feature uses the public reward-delivery guard from **1MB-CMIAPI-Lib**, separate from CMI AutoSell. `/autosell` opens the Library menu. Buyers can use `/autosell toggle` to enable it again after checking their inventory.
 
-Candidate **042** validates the purchase, prepares safe-off through the Library API, then waits for its acknowledged save before any payment. It sends one notice and leaves AutoSell off, even if a later purchase step fails. Opening menus and refused competing requests do not change preferences. No toggle command is dispatched. One pending transaction per buyer/shop and 32 globally remain; the extra safety wait has a 100-tick timeout, a five-second completion deadline and at most four readiness waits. Existing shop-wide reservations can briefly block another listing by the same seller. Repeated requests are refused before shop scans, item copies or provider work.
+Since build **042**, the market validates the purchase, prepares safe-off through the Library API, then waits for its acknowledged save before any payment. It sends one notice and leaves AutoSell off, even if a later purchase step fails. Opening menus and refused competing requests do not change preferences. No toggle command is dispatched. One pending transaction per buyer/shop and 32 globally remain. The extra safety wait has a 100-tick timeout, a five-second completion deadline and at most four readiness waits. Existing shop-wide reservations can briefly block another listing by the same seller. Repeated requests are refused before shop scans, item copies or provider work.
 
 The guard rechecks after events and payment callbacks. A manual re-enable stops the purchase; confirmed payments are reversed and uncertain compensation stays held. A save failure, timeout, changed session or unavailable provider refuses the purchase, and late callbacks cannot revive it. AutoSell may already be off after a failed save or timeout; check the setting before enabling it manually. This protects the purchase handoff, not items after a deliberate later re-enable.
 
-Install matching Core and AutoSell binaries with the asynchronous `readiness` contract and their CMI/CMILib requirements. Build **1.0.4-868** was verified with CMI 9.8.12.0 and CMILib 1.6.1.4. A disabled or incompatible guard blocks buying with staff guidance. Servers without AutoSell use the ordinary purchase flow.
+Install matching Core and AutoSell binaries with the asynchronous `readiness` contract and their CMI/CMILib requirements. The build 070 local checks on Paper 26.4.1 build 94 used matching Core and AutoSell **1.0.6-987** with CMI 9.8.12.3 and CMILib 1.6.1.6. Purchase and buy order pickup can both switch AutoSell off. A disabled or incompatible guard blocks delivery with staff guidance. Servers without AutoSell use the ordinary delivery flow.
 
 Keep `tax.refund.purchase`, `tax.refund.cancelled` and `tax.refund.expired` **false**. Any true flag rejects startup/reload because the legacy item format does not persist a paid-fee entitlement. Nonrefundable fees and confirmed immediate compensation remain supported; the old tax-refund permission does not override this restriction.
 
 The additive `one_mb_transactions` table preserves original shop/player schemas and item format. Each journal has bounded retained payloads and admission; safely returned Collect all snapshots are compacted. Preserve evidence before deliberate offline archival; unresolved receipts must not be deleted. The private technical reference describes exact limits and read-only reporting commands.
 
-SQLite, the economy provider and Minecraft player files have no shared atomic commit. A finalized market receipt does not prove the other two flushed to disk. A machine crash after finalization can still need coordinated reconciliation. Actual provider cap/rounding and connected-client crash acceptance remain separate; tests use real Paper/SQLite/AutoSell with controlled player/inventory/payment boundaries.
+SQLite, the economy provider and Minecraft player files have no shared atomic commit. A finalized market receipt does not prove the other two flushed to disk. A machine crash after finalization can still need coordinated reconciliation. Checks with a local CMI provider cover selected account limits. Other providers, delayed persistence and machine-level crash recovery require separate verification.
 
-New MiniMessage keys are `MSG.TRANSACTION.UNAVAILABLE`, `BUSY`, `CHANGED`, `REVIEW` (with `%id%`), plus `MSG.BUY.AUTOSELL.ACTIVE`, `UNAVAILABLE` and, from candidate 042, `DISABLED`. Missing defaults are added without replacing custom language text. Build 041 also migrates the exact stock `MSG.BUY.AUTOSELL.ACTIVE` warning to name `/autosell toggle`; customized warnings are preserved.
+New MiniMessage keys are `MSG.TRANSACTION.UNAVAILABLE`, `BUSY`, `CHANGED`, `REVIEW` (with `%id%`), plus `MSG.BUY.AUTOSELL.ACTIVE`, `UNAVAILABLE` and, from build 042, `DISABLED`. Missing defaults are added without replacing custom language text. Build 041 also migrates the exact stock `MSG.BUY.AUTOSELL.ACTIVE` warning to name `/autosell toggle`. Customized warnings are preserved.
 
 <span id="commands-in-build-035"></span>
 
@@ -122,10 +209,22 @@ New MiniMessage keys are `MSG.TRANSACTION.UNAVAILABLE`, `BUSY`, `CHANGED`, `REVI
 | Command | Permission | Behavior |
 | --- | --- | --- |
 | `/market info` | None | Introduction, next action, help, and clickable player-guide link. |
-| `/market help` | None | Available commands, descriptions, examples, and clickable suggestions. |
+| `/market help [topic]` | None | [Task help](#task-help-and-tab-in-068) shows permitted commands and editable suggestions. |
 | `/market` | `playershopguiplus.playershop` | Open the marketplace. |
 | `/market search <material or keyword>` | `playershopguiplus.playershop` | Exact vanilla item ID, otherwise substring keyword. Tab uses API materials only; in-game and active market required. |
+| `/market request` | `playershopguiplus.playershop` | [Request items, browse orders and collect deliveries](#buy-orders-and-escrow-in-063). Supplying also requires `playershopguiplus.playershop.sell`. |
+| `/market shop-tools` | `playershopguiplus.playershop` | Open links to requests, sales, lists, returns, alerts and holds. |
+| `/market my-shop [sales]` | `playershopguiplus.playershop` | Check listings and capacity or open the seven-day sales report. |
+| `/market favourite-shops [page]` | `playershopguiplus.playershop` | Revisit or remove a saved shop. |
+| `/market watch-list [page]` | `playershopguiplus.playershop` | Use `add` or `remove` followed by a material or `held`. |
+| `/market shopping-list [page]` | `playershopguiplus.playershop` | Use `set` or `add` with a material and quantity. Use `remove` with the material alone. |
+| `/market shop-alerts` | `playershopguiplus.playershop` | Manage online alerts for watched materials and saved shops. |
+| `/market price-history [held or material] [period]` | `playershopguiplus.playershop` | Use `24h`, `7d` or `30d`. Defaults to the held variant and 30 days. A material selects its plain variant. The checkout clock uses 30 days. |
+| `/market unclaimed-items` | `playershopguiplus.playershop` | Open returns. Relisting expired items also requires sell access and the listing wizard. |
+| `/market my-holds [page]` | `playershopguiplus.playershop` or `playershopguiplus.playershop.sell` | View waiting and held actions on your account and copy references. |
 | `/market recent [sales\|purchases] [page]` | `playershopguiplus.recent` | Your sales/purchases by server UUID; five entries per section/page, including empty roles. |
+| `/market admin holds [filter] [page]` or `/market admin holds <UUID>` | `playershopguiplus.admin.log` | [Inspect active holds](#seller-tools-and-staff-triage-in-059) and check evidence. |
+| `/market admin validate` | `playershopguiplus.admin.reload` or `playershopguiplus.playershop.reload` | Preview saved configuration problems and reload or restart scope without applying changes. |
 | `/market admin log [filter] [page]` | `playershopguiplus.admin.log` | Structured activity stages, with `transaction <uuid> [page]` detail. [Audit guide](#transaction-audit-032). |
 | `/market admin recent [page]` | `playershopguiplus.admin.recent` | Whole-market completed sales, with buyers, sellers and paid totals. |
 | `/market sell <price>` | `playershopguiplus.playershop.sell` | Immediately list the exact main-hand stack for this total price. |
@@ -153,7 +252,7 @@ Help/info are read-only and available to players and console, including before s
 
 Sell/start/s, admin actions and reload/r are case-insensitive. Admin actions and reload/r work from console or for permitted staff before gameplay gates, including while dormant. Extra arguments show usage. Trading, menus and player lookup require an active market, an in-game player, loaded shop/player data, and an allowed world/game mode unless bypassed. Reserved command names keep their existing command routes. Other single arguments may open a locally known player’s shop; unknown or unsafe matches receive the guidance described below.
 
-Buying, cancelling and claiming use menus. `buy`, `cancel`, `cancelothers`, `claim` and `player` are not subcommands. `/market search <material or keyword>` opens material-filtered results; the GUI chat prompt also supports custom item names. `/market recent [sales|purchases] [page]` and its `/ah` alias are the same personal read-only chat command; see [recent sales](#recent-sales-012).
+Use menus to buy or cancel a listing or claim a return. Buy order cancellation and pickup use the separate `/market request` controls. There are no top-level `buy`, `cancel`, `cancelothers`, `claim` or `player` subcommands. `/market search <material or keyword>` opens material-filtered results; the GUI chat prompt also supports custom item names. `/market recent [sales|purchases] [page]` and its `/ah` alias are the same personal read-only chat command; see [recent sales](#recent-sales-012).
 
 ### Consistent menu layout (035)
 
@@ -165,8 +264,8 @@ All 19 menu definitions use a light blue glass-pane outer border, with no filler
 | 1 | Previous page |
 | 2 | Refresh |
 | 3 | Change item order |
-| 4 | Edit shop name |
-| 5 | Collect all, in Unclaimed items only |
+| 4 | Edit name in your shop, Favourite in another shop or Price history at checkout |
+| 5 | Shop summary in your shop or Collect all in Unclaimed items |
 | 6 | Next page |
 | 7 | Back, using an arrow; absent on the main menu |
 | 8 | Close, using a barrier |
@@ -179,19 +278,19 @@ Each menu's `buttons.playerDetails.enabled` defaults to `true`; an explicit `fal
 
 Generic Back and Close never confirm a purchase, cancel a listing or collect an item. Confirmation and notification screens use their existing return route when going back. Back from the price wizard returns to quantity while preserving its current setup; leaving the wizard clears that unfinished setup. Existing explicit transaction buttons, ownership checks, permissions, cooldowns and session validation remain in force. No new command, permission, dependency, item format or database migration is introduced.
 
-For deployment, preserve the previous jar and saved configuration and perform a clean stop/start. The saved YAML remains usable for a cosmetic rollback; keep current market/economy/player data rather than restoring old trades to undo a layout. Human-client appearance and real-provider acceptance remain separate from isolated Paper tests. This layout was introduced in 035 and remains in live 040.
+For deployment, preserve the previous jar and saved configuration and perform a clean stop/start. The saved YAML remains usable for a cosmetic rollback. Preserve current market, economy and player data when rolling back a layout. Human-client appearance and real-provider acceptance remain separate from isolated Paper tests. Build 035 introduced this layout.
 
 ### Search & Browse menus in build 028
 
-The main menu keeps four actions: **Browse all items**, **Search & Browse** (spyglass), **Your shop** and **Unclaimed items**, plus its personal head and Close. The three-row submenu offers **Search items**, **Search player shops**, **Browse player shops** (green copper chest) and **Browse categories**. From build 029, both the main menu and submenu have light blue glass only around their perimeter, with empty interior slots apart from controls, pastel non-italic text, an arrow at bottom-right-minus-one and a barrier at bottom right. All four routes use `playershopguiplus.playershop`; no new permission, command, dependency or database migration is introduced.
+The main menu offers **Browse all items**, **Search & Browse** (spyglass), **Your shop**, **Lists and alerts** and **Unclaimed items**. **Sell held item** appears for sellers when the wizard is enabled. The three-row submenu offers **Search items**, **Search player shops**, **Find held material**, **Browse player shops** (green copper chest) and **Browse categories**. All five search and browse options use `playershopguiplus.playershop`.
 
 Back retains the route and page through shop/category lists, individual shops/categories, search results and buy/cancel confirmations. Refresh and sorting retain that route. Chat item search still accepts custom names; cancelling the prompt returns to the submenu. Material command search remains available through `/market search` and `/ah search`, using only vanilla material suggestions. Closed inventories are not reused: returning creates a fresh checked GUI session. Existing cooldown, movement, permission and stale-session protections apply.
 
-Configuration is in `menu.yml`: `menu.main.buttons.browse` is the spyglass; `menu.searchBrowse` defines the four choices (`searchItems`, `searchShops`, `shops`, `categories`) and `back`/`close`. Build 035 enforces the light blue perimeter and common footer in memory for these and all other menus, including saved configurations. Earlier build 029 required setting `fill.item.material` to `LIGHT_BLUE_STAINED_GLASS_PANE` in those two saved sections. Back up custom files before editing and restart cleanly. The main layout uses five rows with `items`, `browse`, `own`, `unclaimed` at zero-based slots 11, 15, 29, 33, and `close` at 44. The submenu uses slots 10, 12, 14, 16, with Back at 25 and Close at 26. `%number%` in its shops button counts shops with active listings; its categories button counts categories. Labels on list-page back buttons are rendered as **Back** to avoid an incorrect old “main menu” label.
+Configuration is in `menu.yml`: `menu.main.buttons.browse` is the spyglass; `menu.searchBrowse` defines the five choices (`searchItems`, `searchShops`, `held`, `shops`, `categories`) and `back`/`close`. Build 035 enforces the light blue perimeter and common footer in memory for these and all other menus, including saved configurations. Earlier build 029 required setting `fill.item.material` to `LIGHT_BLUE_STAINED_GLASS_PANE` in those two saved sections. Back up custom files before editing and restart cleanly. The default main layout uses five rows with `items`, `browse`, `sellHeld`, `own`, `tools` and `unclaimed` at zero-based slots 11, 15, 22, 29, 31 and 33. Close is at 44. The submenu uses slots 10, 12, 13, 14 and 16, with Back at 25 and Close at 26. `%number%` in its shops button counts shops with active listings; its categories button counts categories. Labels on list-page back buttons are rendered as **Back** to avoid an incorrect old “main menu” label.
 
-For a saved menu without `menu.main.buttons.browse`, startup supplies the new main layout in memory, preserving the configured item definitions on the three surviving actions. It also supplies a missing `menu.searchBrowse` section. This does not write or erase the saved YAML. Review custom layouts before deployment. To save the new layout explicitly, back up `menu.yml`, merge the packaged `menu.main` and `menu.searchBrowse` sections while retaining intended customizations, and restart cleanly. The test clone receives only those two sections; all other saved menu sections remain unchanged. `/market admin reload` does not reload `menu.yml`.
+For a saved menu without `menu.main.buttons.browse`, startup supplies the new main layout in memory, preserving the configured item definitions on the three surviving actions. It also supplies a missing `menu.searchBrowse` section. This does not write or erase the saved YAML. Review custom layouts before deployment. To save the new layout explicitly, back up `menu.yml`, merge the packaged `menu.main` and `menu.searchBrowse` sections while retaining intended customizations, and restart cleanly. `/market admin reload` does not reload `menu.yml`.
 
-Rollback to 027 requires restoring the matching previous menu sections as well as the prior jar: that version expects the four old buttons on the main menu. Keep current market, economy and player data when reverting a visual update; do not restore an old database over later trades. User-installed live build 038 was directly verified on 7 October 2026. Isolated macOS Paper tests use synthetic players and economy boundaries; connected-client acceptance of this layout is still pending.
+For a visual rollback, preserve current market, economy and player data. Never downgrade with outstanding order liabilities, pickups or transaction holds.
 
 ### GUI safety in build 017
 
@@ -252,11 +351,11 @@ Its sell syntax is quantity-first. With smart selling GUI enabled, omitted argum
 
 | Permission | Purpose |
 | --- | --- |
-| `playershopguiplus.playershop` | Opens the main marketplace and inherits recent history. Declared with default op in 012, retaining prior effective default. |
+| `playershopguiplus.playershop` | Browse, use private lists and reports, request items, collect deliveries and returns, and view personal holds. Inherits recent history. Default op. |
 | `playershopguiplus.recent` | View only your own sales/purchases including counterparties; default op, inherited by market access and wildcard. Explicit denial wins. |
-| `playershopguiplus.playershop.sell` | Creates listings. |
+| `playershopguiplus.playershop.sell` | Create listings and view personal holds. Supplying orders and relisting expired offers also require base market access. |
 | `playershopguiplus.playershop.player` | Opens another player's shop by name. |
-| `playershopguiplus.playershop.reload` | Legacy grant for admin reload, reload and r. |
+| `playershopguiplus.playershop.reload` | Legacy grant for admin validation and reload, including `reload` and `r`. |
 | `playershopguiplus.debug` | Grants all six read-only diagnostic topics; default op. |
 | `playershopguiplus.debug.status` | Mode, saved preference, runtime versions, loaded counts and scheduled tasks. Default op. |
 | `playershopguiplus.debug.health` | Read-only readiness, database connection and transaction-review checks. Default op. |
@@ -264,12 +363,12 @@ Its sell syntax is quantity-first. With smart selling GUI enabled, omitted argum
 | `playershopguiplus.debug.commands` | Native command registration, syntax, permissions and routing limits. Default op. |
 | `playershopguiplus.debug.permissions` | Declared nodes, configured limit tiers and your effective grants. Default op. |
 | `playershopguiplus.debug.placeholders` | Plugin-local formatting tokens and their supported contexts. Default op. |
-| `playershopguiplus.admin` | Grants all seven admin actions; default op. |
-| `playershopguiplus.admin.log` | Read transaction audit records; default op, included in the admin umbrella. |
+| `playershopguiplus.admin` | Grants all seven admin permission nodes, covering nine actions. Default op. |
+| `playershopguiplus.admin.log` | Read transaction audit records and inspect holds. Default op, included in the admin umbrella. |
 | `playershopguiplus.admin.stats` | Read paginated current-market and seller/sales statistics; default op. |
 | `playershopguiplus.admin.recent` | View all market sales; default op, included in the admin umbrella. |
 | `playershopguiplus.admin.status` | Read status; default op. |
-| `playershopguiplus.admin.reload` | Reload supported settings; default op. |
+| `playershopguiplus.admin.reload` | Validate saved configuration and reload supported settings. Default op. |
 | `playershopguiplus.admin.disable` | Persistently pause the market; default op. |
 | `playershopguiplus.admin.enable` | Persistently enable the market; default op. |
 | `playershopguiplus.bypassgamemode` | Bypasses configured game-mode restrictions. |
@@ -277,7 +376,7 @@ Its sell syntax is quantity-first. With smart selling GUI enabled, omitted argum
 | `playershopguiplus.editshopname` | Enables the GUI shop-name editing flow. |
 | `playershopguiplus.cancelothers` | Enables the configured GUI action to cancel another player's listing. |
 | `playershopguiplus.tax.exempt` | Exempts the player from listing tax and associated refund eligibility. |
-| `playershopguiplus.tax.refund` | Legacy node; deferred refunds are unavailable in 036 pending fee-entitlement storage. |
+| `playershopguiplus.tax.refund` | Legacy node. Deferred refunds remain disabled, including for listings with verified fees. |
 | `playershopguiplus.limit.<name>` | Selects the retained-listing limit from `limits`, including active, cancelled, and expired entries. |
 | `playershopguiplus.unclaimedlimit.<name>` | Selects a cancelled/expired-item limit from `unclaimedLimits`. |
 | `playershopguiplus.*` | Grants recent history, the admin and debug umbrellas plus the descriptor's inherited reload, sell, player-shop browsing, bypass, edit-name, cancel-others, and tax-exemption children. |
@@ -288,7 +387,7 @@ The wildcard's declared children do not include main-menu access, refund permiss
 
 The bundled tiers are `limits.default: 10`, `limits.donator: 50`, `unclaimedLimits.default: 20`, and `unclaimedLimits.donator: 40`. Their concrete nodes are `playershopguiplus.limit.default`, `playershopguiplus.limit.donator`, `playershopguiplus.unclaimedlimit.default`, and `playershopguiplus.unclaimedlimit.donator`. Keep the `default` entries when customizing tiers.
 
-The base-menu node, recent node, eight admin nodes (umbrella plus seven actions) and seven debug nodes explicitly default to operators. Debug and admin are separate umbrellas; explicit child denials are respected. Debug grants do not add trading or administration access. Inherited nodes retain their previous unspecified defaults. Configure grants deliberately and check effective permissions with the installed permission manager. A normal player who should browse and sell needs the base menu node and sell node; player-name lookup is a separate grant. Do not grant the staff wildcard as a substitute. For a LuckPerms user-specific change, use the player's verified server UUID, including Bedrock identities; group grants target the intended group ID.
+The base-menu node, recent node, eight admin nodes (umbrella plus seven child nodes) and seven debug nodes explicitly default to operators. Debug and admin are separate umbrellas; explicit child denials are respected. Debug grants do not add trading or administration access. Inherited nodes retain their previous unspecified defaults. Configure grants deliberately and check effective permissions with the installed permission manager. A normal player who should browse and sell needs the base menu node and sell node; player-name lookup is a separate grant. Do not grant the staff wildcard as a substitute. For a LuckPerms user-specific change, use the player's verified server UUID, including Bedrock identities; group grants target the intended group ID.
 
 ## Collect all unclaimed items (030)
 
@@ -329,7 +428,7 @@ Keep the existing button name, icon, slot and other menu settings. A jar upgrade
 
 There are 15 categories. Existing category IDs 1–13 and their labels remain. Build 035 retains valid content slots and repairs conflicting or out-of-bounds icon positions in memory. ID 14, **Storage & Containers**, uses a waxed oxidized copper chest at zero-based slot 24 (the old gap); ID 15, **Collectibles**, uses a decorated pot at slot 31. Storage includes all coloured bundles and shulker boxes, normal/copper chests, barrels, shelves and bookshelves. Collectibles includes discs/fragments, pottery, armour trims, banner patterns, decorative heads, horns and selected rare finds. Chest boats/minecarts stay in Transportation; netherite upgrade templates stay in Materials. Enchanted books stay in Miscellaneous; a separate book category is deferred.
 
-The refreshed defaults explicitly list 1,645 item materials verified against Paper 26.3 build 133. Other remains a catch-all for unmatched items, including 12 deliberately unlisted operator/technical materials. New Paper materials require another review; they are not assigned automatically. Broad categories match the underlying material, so renamed/custom items usually follow their vanilla material. Exact custom matching rules can still send a variant to Other; the inherited explicit APPLE metadata rule is retained.
+The bundled defaults retained from 052 explicitly list 1,673 of the 1,685 item materials on Paper 26.4.1. The 28 additions cover building blocks, decoration, combat, a spawn egg and a music disc. Other remains a catch-all for unmatched items, including 12 deliberately unlisted operator/technical materials. New Paper materials require another review. They are not assigned automatically. Broad categories match the underlying material, so renamed/custom items usually follow their vanilla material. Exact custom matching rules can still send a variant to Other. The inherited explicit APPLE metadata rule is retained.
 
 The category-entry option `matchMaterialOnly: true` groups all variants of that material, ignoring the comparison flags for that entry only. Its default is false, retaining existing matching semantics. The refreshed player-head, potion, spawner and goat-horn entries enable it so textured heads, actual potion variants and configured spawners appear. A goat-horn entry still needs valid `musicInstrument` metadata when loaded, such as `minecraft:ponder_goat_horn`. Do not enable material-only matching for a category intended to distinguish specific provider items or metadata. Purchase comparison, item contents, ownership and payment validation are unchanged; no remote profile lookup is added.
 
@@ -341,9 +440,9 @@ Shop heads remember locally observed skin textures across restarts. A complete c
 
 Build 038 observes the viewing player’s already-present profile before rendering and selects viewer buttons by UUID. It passed isolated UUID/URL/model assertions, but Floris’s live Java-client check still showed generic first-menu heads. Those tests did not establish the full visible recovery.
 
-Build 039, retained by live 040, preserves the observed texture property’s literal value and signature in the existing 500-entry head cache. Vanilla Minecraft 26.3 includes that property and UUID in its skin-cache key; rebuilding it from only the URL/model creates a different cache entry even for the same skin. Unchanged properties reuse the template; changed properties replace it. The persisted UUID/name/URL/model/time records and CMI fallback remain unchanged, with no raw profile or signature written to disk. No new fetch, setting or schema migration is added.
+Since build 039 the market preserves the observed texture property’s literal value and signature in the existing 500-entry head cache. Vanilla Minecraft 26.3 includes that property and UUID in its skin-cache key. Rebuilding it from only the URL/model creates a different cache entry even for the same skin. Unchanged properties reuse the template. Changed properties replace it. The persisted UUID/name/URL/model/time records and CMI fallback remain unchanged, with no raw profile or signature written to disk. No new fetch, setting or schema migration is added.
 
-The 039 strict build/packaging and focused isolated Paper tests passed; Floris confirmed 040’s live deployment, while Java-client visual acceptance of the inherited head change remains pending. Tests of actual vanilla client classes cover 14 cache-key and nine rendering-cache cases. These establish why property preservation matters, not a guarantee of a textured first frame: the client’s SkinManager lookup cache expires entries after 15 seconds without access, and asynchronous lookups can still show a temporary default. Missing local textures continue using the existing generic fallback.
+Packet checks on Paper 26.4.1 validate the profile sent to the client. A graphical client is still needed for first-menu visual acceptance. Earlier tests of vanilla client classes covered 14 cache-key and nine rendering-cache cases. The client’s SkinManager lookup cache expired entries after 15 seconds without access. Even with the original properties, asynchronous lookups can still show a temporary default. Missing local textures continue using the existing generic fallback.
 
 ```yaml
 playerSkins:
@@ -358,7 +457,7 @@ The private `plugins/PlayerShopGUIPlus/player-skins.db` stores up to 10,000 UUID
 
 `/market debug hooks [page]` reports skin load state, counts, persistence, CMI reuse and the disabled remote-lookup policy, without player records. Corrupt/unavailable/unsupported caches and failed writes retain the file, log a warning and leave in-memory rendering available. Repair the underlying problem while stopped and restart; newly learned skins may not persist after a warning or a crash before commit. Include the cache and any SQLite sidecars in stopped-server plugin backups. Build 023 ignores the added cache, so a cosmetic jar rollback can keep current market data; never restore old trades just to roll back heads.
 
-Isolated Paper 26.3-262 checks exercise the loaded maps in CMI 9.8.12.0 and CMILib 1.6.1.4 with synthetic profiles. They cover malformed or conflicting entries, disabled reuse, missing-entry cooldowns and restart with CMI removed. Separate tests cover observed skin changes, clone isolation, persistence and a corrupt cache. Connected-client visual acceptance remains open.
+Isolated Paper 26.4.1 checks exercise the loaded maps in CMI 9.8.12.3 and CMILib 1.6.1.6 with synthetic profiles. They cover malformed or conflicting entries, disabled reuse, missing-entry cooldowns and restart with CMI removed. Separate tests cover observed skin changes, clone isolation, persistence and a corrupt cache. Connected-client visual acceptance remains open.
 
 ## Browse-shops copper chest (023)
 
@@ -370,15 +469,15 @@ Correction to earlier menu-update guidance: `/market admin reload` applies suppo
 
 Build 022 defaults all nine back-navigation buttons to `ARROW`, keeping their labels, positions and destinations. **Return to main menu**, **Return to shops** and **Return to categories** use the same navigation symbol. The earlier proposed nether-star back icon is superseded. Build 035 completes the shared border, player-head, Back and Close layout across all menus.
 
-Build 035 normalizes Back to an arrow in the common footer, without rewriting `plugins/PlayerShopGUIPlus/menu.yml`. For earlier candidates, the 022 upgrade required setting `menu.<section>.buttons.back.item.material` to `ARROW` for `shops`, `items`, `categories`, `own`, `shop`, `category`, `searchShops`, `searchItems` and `unclaimed`. Keep backups of intended custom text and settings. Restart cleanly after menu edits; `/market admin reload` does not read `menu.yml`. No market/player-data migration is needed.
+Build 035 normalizes Back to an arrow in the common footer, without rewriting `plugins/PlayerShopGUIPlus/menu.yml`. The upgrade to 022 required setting `menu.<section>.buttons.back.item.material` to `ARROW` for `shops`, `items`, `categories`, `own`, `shop`, `category`, `searchShops`, `searchItems` and `unclaimed`. Keep backups of intended custom text and settings. Restart cleanly after menu edits; `/market admin reload` does not read `menu.yml`. No market/player-data migration is needed.
 
 ## Item ordering and player preferences (021)
 
-Item listing menus default to newest first. The top-left listing is the one with the latest creation timestamp; different expiry durations and no-expiry listings cannot change that meaning. **Change Item Order** toggles oldest/newest for that player, shared across all items, own/other shops, categories, search results and unclaimed items. This does not change the shop-list ordering or what `/ah` opens.
+Item listing menus default to newest first. The top-left listing is the one with the latest creation timestamp; different expiry durations and no-expiry listings cannot change that meaning. Left-click **Change Item Order** to switch between oldest and newest while sorting by time. Right-click on active listings to cycle through unit price ascending, unit price descending, earliest expiry and saved time order. Left-clicking a temporary sort returns to the saved order. Unclaimed items and Collect all use the saved time preference. This does not change the shop-list ordering or what `/ah` opens.
 
 Paper stores the choice in the player's persistent data under `playershopguiplus:item_order_oldest_first`: byte `1` means oldest first, `0` newest first. Missing, wrong-type or other values default to newest. A valid click records either explicit choice; merely opening a menu does not write a default. Paper saves it through its normal player-data lifecycle, retaining it across reconnects and clean restarts. This is per authoritative player UUID and works independently of names and Java/Bedrock prefixes. It is not an immediate forced disk flush or a guarantee against losing the latest unsaved choice after a crash.
 
-Back up/copy Paper's player data when moving the server; copying only the market plugin folder does not carry these preferences. On this Paper 26.3 clone the files live under the primary world's `players/data/`; inspect the actual layout on another server. No market database, saved item, ownership, quantity, price or economy migration occurs. The plugin updates only its namespaced preference key and preserves foreign player PDC and item metadata. No new permission, config or language key is added. Older jars ignore the preference; returning to 021 can restore it from retained player data.
+Back up/copy Paper's player data when moving the server. Copying only the market plugin folder does not carry these preferences. Check the primary world's player storage layout on the server being backed up. No market database, saved item, ownership, quantity, price or economy migration occurs. Changing the time order updates only its namespaced preference key and preserves foreign player PDC and item metadata. No new permission, config or language key is added. Older jars ignore the preference. Returning to 021 can restore it from retained player data.
 
 ## Direct material search (020)
 
@@ -469,7 +568,7 @@ Only exact matches for stock defaults are modernized automatically: the vendor p
 
 MiniMessage's lenient parser leaves invalid/unknown tags as text. If parsing raises a runtime exception, the renderer sends a literal component fallback with safe substitutions so a cosmetic error does not abort a transaction or recovery response. Static template caching is bounded to 512 entries; messages containing runtime values are not cached.
 
-Official syntax: [MiniMessage format](https://docs.papermc.io/adventure/minimessage/format/). The pinned Paper 26.3 API/runtime supplies Adventure 5.2.0. No additional MiniMessage plugin or 1MB-library dependency is required.
+See the official [MiniMessage format](https://docs.papermc.io/adventure/minimessage/format/). The pinned Paper 26.4.1 API supplies Adventure 5.2.0. No additional MiniMessage plugin or 1MB-library dependency is required.
 
 ## Placeholders
 
@@ -480,7 +579,11 @@ These are plugin-local message and menu replacements, not PlaceholderAPI expansi
 | Shop-card lore | `%id%`, `%name%`, `%owner%`, `%items%` (active listing count) |
 | Category-card lore | `%name%`, `%items%` |
 | Listing text, sale log, and expiry notification | `%owner%`, `%start%`, `%end%`, `%quantity%`, `%item%`, `%price%`, `%duration%`, `%timeleft%`, `%taxamount%` |
+| Active listing lore | `%unitprice%` (price per item) and `%action%` (click hint) |
 | Buying item lore | `%currentprice%` (price of the selected purchase quantity) |
+| `SHOPITEM.BUY.QUOTE` | `%quantity%` and `%currentprice%` |
+| `SHOPITEM.SELL.QUOTE` and `SHOPITEM.SELL.RELIST.QUOTE` | `%quantity%` and `%price%` |
+| `SHOPITEM.SELL.NEXT`, `SHOPITEM.SELL.FEE`, `SHOPITEM.SELL.DURATION` | `%quantity%`, `%fee%` and `%duration%`, respectively |
 | Main-menu buttons | `%number%` (the corresponding shop, active listing, category, own active listing, or unclaimed count) |
 | Item-order button | `%order%` (localized sort order) |
 | Bought transaction log | `%buyer%`, `%owner%`, `%quantity%`, `%item%`, `%price%` |
@@ -501,20 +604,21 @@ The inherited `TIME.LESSTHAN` message contains `%time%`, but no active renderer 
 
 | Requirement | Operational meaning |
 | --- | --- |
-| Paper 26.3 | Current supported Minecraft/Paper target. Later releases require explicit verification; forward compatibility is a goal, not a guarantee. |
+| Paper 26.4.1 | Minimum and tested target for 070. Check every later Paper build before deployment. |
 | Java 25 | Compile toolchain and target bytecode. The maintained local Paper test server runs Java 27. |
 | Vault | Required server plugin, including when another economy type is configured. |
-| Economy service | `economy.type: VAULT` requires a registered Vault economy provider. Purchases and nonzero direct-command fees require confirmed transaction support, implemented by the Vault adapter. |
+| Economy service | `economy.type: VAULT` requires a registered Vault economy provider. Purchases, funded orders and nonzero listing fees require confirmed transaction support from the Vault adapter. |
 | Vault permission service | Existing registration is retained; deferred tax-refund queries/payments are disabled. |
 
 For CMI economy, install a compatible CMI and CMILib pair and Vault's CMI edition. Set `Economy.Enabled: true` in `plugins/CMI/config.yml` because fresh CMI configs disable economy. Restart cleanly with `economy.type: VAULT` in the market config. Check `/market debug hooks` for `CMIEconomy` as the bound current service and `/market admin status` for market readiness. [CMI first-run guide](https://www.zrips.net/cmi/first-run/) [CMI Vault setup](https://www.zrips.net/cmi/)
 
-The market can optionally reuse local CMI names and skins, resolve allowlisted PlaceholderAPI text, and guard purchases through 1MB-Library Core and AutoSell. Keep ShopGUIPlus `/buy` separate from player-market trading. Gson and NBT-API ship inside the maintained jar.
+The market can optionally reuse local CMI names and skins, resolve allowlisted PlaceholderAPI text, and guard purchases and buy order pickups through 1MB-Library Core and AutoSell. Keep ShopGUIPlus `/buy` separate from player-market trading. Gson and NBT-API ship inside the maintained jar.
 
 | Optional integration | Purpose and limits |
 | --- | --- |
-| GemsEconomy (`GEMS_ECONOMY`), Gringotts (`GRINGOTTS`), PlayerPoints (`PLAYER_POINTS`), TokenEnchant (`TOKEN_ENCHANT`) | Retained alternate economies. Purchases and nonzero direct-command fees are unavailable through these adapters until confirmed-transaction support is implemented. |
-| DeluxeChat | Search and rename chat-input hooks. |
+| GemsEconomy (`GEMS_ECONOMY`), Gringotts (`GRINGOTTS`), PlayerPoints (`PLAYER_POINTS`), TokenEnchant (`TOKEN_ENCHANT`) | Retained alternate economies. Purchases, funded orders and nonzero listing fees are unavailable through these adapters. |
+| CMI and ShopGUIPlus | Optional [price references](#prices-and-payments) for plain items. Both default to off. |
+| DeluxeChat | Market chat-input hooks. |
 | LangUtils | Item-name localization. |
 | CrackShot, Oraxen, CustomItems, Brewery, Slimefun | Optional item providers. |
 | ExecutableItems with SCore | Item provider enabled when both plugins are present. |
@@ -523,6 +627,8 @@ The market can optionally reuse local CMI names and skins, resolve allowlisted P
 Install each provider's own required dependencies and verify its exact version with representative items. A retained hook is not a compatibility guarantee. `EXP` appears in an inherited configuration comment but has no implemented economy provider; do not select it. `CUSTOM` requires an externally registered implementation and is not a bundled economy.
 
 ## Configuration and routine operations
+
+In `plugins/PlayerShopGUIPlus/config.yml`, `gui.auto-wrap-tooltips` defaults to `false` for authored lines. Set it to `true` to enable Minecraft wrapping, run `/market admin reload`, and reopen the menu.
 
 | File or setting | Purpose |
 | --- | --- |
@@ -541,15 +647,17 @@ Default `clickActions` are left-click to buy, right-click to cancel your own lis
 
 ### Listing fees and refunds
 
-`tax.tax` enables a listing fee; `tax.taxAmount` is the fraction of the total listing price, so `0.2` means 20%. All three deferred-refund flags, `tax.refund.purchase`, `tax.refund.cancelled` and `tax.refund.expired`, must be **false**. Build 036 and newer reject startup/reload if any is true, even when tax is disabled or the fee is zero. The legacy `tax.refundAmount` setting and refund permission cannot re-enable refunds: the item format does not persist a paid-fee entitlement.
+`tax.tax` enables a listing fee; `tax.taxAmount` is the fraction of the total listing price, so `0.2` means 20%. All three deferred-refund flags, `tax.refund.purchase`, `tax.refund.cancelled` and `tax.refund.expired`, must be **false**. Build 036 and newer reject startup/reload if any is true, even when tax is disabled or the fee is zero. The legacy `tax.refundAmount` setting and refund permission cannot re-enable refunds.
 
-Confirmed immediate compensation for a failed trade is separate from deferred listing-tax refunds. Enabling deferred refunds requires a deliberately designed entitlement migration; there is no supported configuration-only opt-in.
+Since build 065, the market records the original fee once for each confirmed listing or relist. A partial sale keeps that record with the remainder. Older listings have unknown payment history, even if a display shows zero. No record grants a deferred refund. Immediate compensation for a failed trade remains separate.
+
+Keep `one_mb_listing_fees` and its location index with the full `database.db`, including transaction notes and claim batches. If the market reports mismatched fee evidence, stop trading and preserve the complete database, provider history and player files for review. Avoid changing a receipt, retrying a held payment or switching to an older writer.
 
 Treat any message requesting payment or delivery review as an operational stop for that trade. Ask a maintainer to reconcile the economy, item, and listing records privately before any retry, compensation, or restart. A restart is not a recovery procedure, and a success receipt alone does not certify every provider limit or crash scenario.
 
 ### Reload or restart?
 
-`/market admin reload` (also `reload`/`r`; older live: `/playershop reload`) closes market sessions, pauses new activity, reads supported configuration/language/category files in the background and applies them on the server thread. It preserves the enabled/disabled preference. Invalid YAML or application errors leave trading paused; correct the cause and explicitly enable it. A successful reload does not clear an earlier error pause.
+`/market admin reload` (also `/market reload` or `/market r`) closes market sessions, pauses new activity, reads supported configuration/language/category files in the background and applies them on the server thread. It preserves the enabled/disabled preference. Invalid YAML or application errors leave trading paused; correct the cause and explicitly enable it. A successful reload does not clear an earlier error pause.
 
 It does **not** rebuild `menu.yml`, reconnect storage, reinitialize providers, or reschedule startup tasks. Changed database, economy, logger, spawner and refresh-task settings are rejected because they require a clean restart. Console and permitted staff can reload while dormant. This is not a full validator for every historical setting.
 
@@ -574,11 +682,13 @@ The separate `plugins/PlayerShopGUIPlus/player-names.db` file keeps verified UUI
 
 Check `/market debug hooks` for readiness and cache health. An unreadable/corrupt/unsupported cache logs a warning and preserves its file; current in-memory resolution continues but new names may not survive restart. Correct the cause while stopped and restart to restore persistence. A crash before a queued cache write commits can lose that display update. Keep the cache private and back it up with the plugin data. Rollback to 012 ignores it; retain current trades and data rather than restoring an older market database for this cosmetic change.
 
-## Paper 26.3+ maintenance (014)
+<a id="paper-263-maintenance-014"></a>
 
-Paper 26.3 is the minimum version. Build 014 removed the older Minecraft adapters, Maven modules and version-specific default resources. The market compiles to Java 25 bytecode and the maintained local Paper tests use Oracle JDK 27. Candidate 042 was tested on Paper 26.3-262 STABLE. Verify later Paper releases before deployment. The supported runtime is Paper.
+## Paper 26.4.1 maintenance
 
-The market schema, serialized item field, ownership UUIDs, quantities, prices and listing states are unchanged. Keep existing plugin data and configuration. Default templates now have plain `config.yml`, `menu.yml` and `categories.yml` paths inside the jar; existing server files are preserved. Commands, permissions and placeholders are unchanged. GUI titles, item names/lore and chat prompts use current Paper/Adventure APIs. Menu decoration preserves existing item components and foreign PDC. Already-cancelled chat is ignored; chat deferred during a market prompt retains per-viewer formatting and returns when input finishes. No remote player/profile lookup is introduced.
+Paper 26.4.1 is the minimum for build 070. Build 014 removed the older Minecraft adapters, Maven modules and version-specific default resources. The current market compiles to Java 25 bytecode. Local checks run on Oracle JDK 27 with stock Paper 26.4.1 build 94. Verify later Paper releases separately.
+
+Build 065 added a separate listing fee index to SQLite. The serialized shop items, ownership UUIDs, quantities, prices and listing states retain their existing formats. Keep existing plugin data and configuration. Default templates now have plain `config.yml`, `menu.yml` and `categories.yml` paths inside the jar; existing server files are preserved. For the current command and configuration details, see [commands](#current-commands), [permissions](#permissions) and [placeholders](#placeholders). GUI titles, item names/lore and chat prompts use current Paper/Adventure APIs. Menu decoration preserves existing item components and foreign PDC. Already-cancelled chat is ignored; chat deferred during a market prompt retains per-viewer formatting and returns when input finishes. No remote player/profile lookup is introduced.
 
 Supported configuration forms remain available:
 
@@ -611,7 +721,7 @@ Replace wanted configuration heads deliberately with native `material: PLAYER_HE
 
 Player-head icons, persisted local skins and CMI's loaded UUID skin-cache reuse work independently and remain supported. No new remote lookup is introduced. Never install test probes on gameplay or live servers.
 
-For rollback, use the preserved earlier jar with current market/economy data. Do not restore a stale database over subsequent trades. The original 027 cleanup did not implement transaction recovery. Builds 036/037 now add durable admission/review and bounded SQL lifecycle handling; connected-client/provider acceptance, cross-store crash boundaries and startup YAML I/O remain explicit follow-up work.
+For rollback, follow the [coordinated backup and recovery procedure](#upgrade-an-existing-market). A previous jar may read the listing fields but cannot maintain newer order and fee records.
 
 ## Hidden configuration options
 
@@ -648,7 +758,7 @@ Our defaults differ from the upstream general-page example in three places: `min
 | Key | Type and default | Behavior |
 | --- | --- | --- |
 | `capitalizeItemNames` | Boolean, `true` | Capitalizes the first letter of words in generated item names, including names returned by the configured language provider. Existing custom item display names are returned unchanged. With `false`, material names remain in their generated lowercase form, and localized names retain the provider's casing. This changes displayed text, not the stored item's name or metadata. |
-| `cancelWord` | String, `"cancel"` | The word players type in chat to abandon a shop search, item search, or shop-name edit. Matching ignores case; it is chat input, not a slash command or listing-cancellation command. The core chat listener and the DeluxeChat hooks use this value. |
+| `cancelWord` | String, `"cancel"` | The word players type in chat to abandon a shop search, item search, shop-name edit or private price entry. Cancelling price entry keeps the previous price for review. Matching ignores case. Enter the word without a slash. The core chat listener and the DeluxeChat hooks use this value. |
 | `spawnerProvider` | String, `""` (empty) | Selects a registered external spawner provider by its registration name, ignoring case, **only when more than one provider is registered**. Use a name from the startup log, not an assumed plugin filename. One registered provider is selected automatically, regardless of this setting; no registered providers use built-in support. With multiple providers, an empty or unrecognized value leaves built-in support active and logs the available names. This setting does not install or register a provider. |
 
 For example, `capitalizeItemNames: false` changes a generated `Diamond Sword` label to `diamond sword` without renaming a custom item. To use `stop` for chat cancellation, set `cancelWord: "stop"`. Keep `%cancel%` in the relevant `lang.yml` input prompts so the instructions match the configured word; update any prompts that hardcode the old word.
@@ -659,21 +769,21 @@ All paths below start under `numberFormat` in `config.yml`. These settings contr
 
 | Key under `numberFormat` | Type and default | Behavior |
 | --- | --- | --- |
-| `decimalSeparator` | String, `"."` | Character between the integer and fractional parts in ordinary formatting. Supply one nonempty character; the implementation uses only the first character. |
-| `groupingSeparator` | String, `","` | Character between groups of digits in ordinary formatting. Supply one nonempty character. See the `hideFraction` caveat below before using `"."`. |
-| `minimumIntegerDigits` | Integer, `1` | Minimum ordinary-format integer digits; smaller values are padded with leading zeroes. |
-| `maximumIntegerDigits` | Integer, `32` | Maximum ordinary-format integer digits. A limit too small for the value can remove leading digits from the displayed amount. |
-| `minimumFractionDigits` | Integer, `0` | Minimum ordinary-format decimal places, padding with trailing zeroes where needed. `hideFraction` can remove the fraction for some whole values. |
-| `maximumFractionDigits` | Integer, `8` | Maximum ordinary-format decimal places; excess fractional digits are rounded for display. |
-| `hideFraction` | Boolean, `true` | Attempts to remove the fractional part from whole values in ordinary formatting. Its current implementation has separator, zero, and large-value limitations described below. |
-| `shortScale.enableShortScaleNumbering` | Boolean, `false` | Enables abbreviated display for values at or above `shortScaleLimit`. With it disabled, values use ordinary formatting. |
-| `shortScale.shortScaleLimit` | Integer, `1000000` | Inclusive lower threshold for abbreviated display. Use at least `1000`; smaller thresholds can produce a literal `null` suffix for values below one thousand. |
-| `shortScale.shortHandDecimalLimit` | Integer, `2` | Maximum decimal places in the abbreviated number; excess digits are rounded for display. |
-| `shortScale.shortHandNumberLimit` | Integer, `32` | Maximum integer digits in the abbreviated number. A low limit can remove leading digits from the displayed amount. |
+| `decimalSeparator` | String, `"."` | Fraction marker in full and short prices. |
+| `groupingSeparator` | String, `","` | Group marker. Use two different single characters. Digits, control characters and the colour markers `&`, `§` and `#` are rejected. |
+| `minimumIntegerDigits` | Integer, `1` | Minimum whole digits. |
+| `maximumIntegerDigits` | Integer, `32` | Upper bound on padding. Full prices retain all leading digits. |
+| `minimumFractionDigits` | Integer, `0` | Minimum decimal places. |
+| `maximumFractionDigits` | Integer, `8` | Decimal places in ordinary summaries. The full charge remains visible. |
+| `hideFraction` | Boolean, `true` | Suppresses fractional padding on whole amounts, including zero. |
+| `shortScale.enableShortScaleNumbering` | Boolean, `false` | Adds an approximate hint to the full amount. |
+| `shortScale.shortScaleLimit` | Integer, `1000000` | Minimum abbreviation threshold, never below 1,000. |
+| `shortScale.shortHandDecimalLimit` | Integer, `2` | Decimal places in abbreviated hints. |
+| `shortScale.shortHandNumberLimit` | Integer, `32` | Use ordinary formatting if the abbreviated value exceeds this width. |
 
-With the defaults, one million is shown as `1,000,000` before the economy provider adds its currency prefix/suffix. Enabling short scale changes that to `1 Million` with the default English suffixes and an English server number locale. Short-scale display uses the server JVM's number locale and its own two digit-limit settings; it does not honor the ordinary separator, minimum-digit, maximum-digit, or `hideFraction` settings. An abbreviated fractional value can therefore use a different decimal separator than an ordinary one.
+Since 054 the plugin validates these settings on startup and reload. Use whole-digit limits from 1 to 309 and fractional limits from 0 to 340. The whole-digit minimum can also be zero. Keep minimums at or below maximums. With short scale enabled, a full amount can appear as `$1,000,000 (≈ 1 Million)`. Rounding and abbreviation affect the hint only.
 
-The current `hideFraction` implementation splits text at a literal `.` rather than the configured decimal separator. For example, with `decimalSeparator: ","`, `groupingSeparator: "."`, and `minimumFractionDigits: 2`, it can show a whole value of 1234 as `1` instead of `1.234,00`. Use `hideFraction: false` with that separator combination. It also does not reliably remove padded fractional digits for zero or large whole values. Check representative prices on a test server before changing formatting; these display limitations do not change the underlying transaction amount.
+On builds through 052, choose `hideFraction: false` when grouping with a period. Otherwise `1234` can display as `1`. From 054 onward it displays as `1.234` with fractional padding hidden. Formatting does not change the stored price.
 
 ### Short-scale labels in `lang.yml`
 
@@ -700,7 +810,7 @@ These labels cover successive powers of 1000, from one thousand (10³) through o
 
 ### Applying changes
 
-A full, clean server restart reliably applies all settings above. The in-game reload command (`/market admin reload` in live 040; historically `/playershop reload` in build 001) refreshes item-name capitalization, the cancellation word, number-format settings, and language labels for subsequent formatting and input; reopen existing menus to see refreshed text. External spawner selection happens during startup and requires a restart. The 007 reload cancels outstanding market prompts; players should reopen the relevant menu afterward.
+A full, clean server restart reliably applies all settings above. The in-game reload command (`/market admin reload`, historically `/playershop reload` in build 001) refreshes item-name capitalization, the cancellation word, number-format settings, and language labels for subsequent formatting and input. Reopen existing menus to see refreshed text. External spawner selection happens during startup and requires a restart. The 007 reload cancels outstanding market prompts. Players should reopen the relevant menu afterward.
 
 ## Persistent maintenance mode (007)
 
@@ -718,7 +828,7 @@ Older jars, including 001 and 006, do not honor the dormant file. Stop the serve
 
 ## Staff diagnostics and pagination (008)
 
-Use `/market debug` to list topics you can access. Every topic accepts an optional positive page number, starting at 1, and displays at most six entries. Click Previous/Next or type `/market debug permissions 2`; tab completion offers valid pages. Invalid/out-of-range pages show guidance. `/ah debug health` and `/market debug health` run the same handler. Console can use every topic with its permission, including while the market is dormant or shop/player data is loading.
+Use `/market debug` to list topics you can access. Every topic accepts an optional positive page number, starting at 1, and displays at most six entries. Click Previous/Next or type `/market debug permissions 2`. Type `/market debug hooks` followed by a space and Tab to see all available pages, including the final page. The count depends on installed providers. Invalid/out-of-range pages show guidance. `/ah debug health` and `/market debug health` run the same handler. Console can use every topic with its permission, including while the market is dormant or shop/player data is loading.
 
 Grant `playershopguiplus.debug` for all topics, or an individual `playershopguiplus.debug.<topic>` node from the table. These seven nodes default to op. Explicit child denials remain effective. A delayed health response rechecks the sender's permission and connection. Permission output concerns only the sender running the command; it does not inspect another player's grants or change permissions.
 
@@ -733,7 +843,7 @@ Examples:
 /market debug placeholders 3
 ```
 
-`status` shows mode, saved preference, plugin/server/Java versions, loaded shop/listing counts and scheduler state. `health` reports readiness, selected economy receipt support, item readiness, durable pending/review counts and separately labelled current-process payment details. Its only database operation is `SELECT 1` on the existing storage worker and connection. Results are cached for five seconds and simultaneous requests share one probe. A four-second response deadline includes queue time; a busy or stalled query returns a warning. A timed-out pending probe is not duplicated, and a queued probe skips SQL if it has already timed out. Driver query timeout is requested at three seconds; the response deadline does not forcibly stop a driver. No reconnect, repair, schema scan, economy payment or recovery operation runs.
+`status` shows mode, saved preference, plugin/server/Java versions, loaded shop/listing counts and scheduler state. `health` reports readiness, selected economy receipt support, item readiness, durable pending/review counts and separately labelled current-process payment details. The existing storage worker runs `SELECT 1` on its open connection. Since 054, the plugin also reads one aggregate per journal for the configured shops table and shows the results on page 3. Results are cached for five seconds and simultaneous requests share one probe. A four-second response deadline includes queue time; a busy or stalled query returns a warning. A timed-out pending probe is not duplicated, and a queued probe skips SQL if it has already timed out. Driver query timeout is requested at three seconds; the response deadline does not forcibly stop a driver. No reconnect, repair, schema scan, economy payment or recovery operation runs.
 
 `hooks` shows the selected economy adapter and its bound economy and permission services. The `1MB library / economy` row describes the economy path. The optional Core and AutoSell entries list installed versions. The purchase guard checks readiness at valid purchase confirmation. Local name/skin and PlaceholderAPI rows show their configuration, readiness and cache counts. `commands` checks native Bukkit registration for `/market`, `/ah` and their namespaced forms. Check external CMI aliases or chat interceptors separately.
 
@@ -753,11 +863,11 @@ python3 scripts/check-tooling.py
 python3 scripts/check-tooling.py --artifact
 ```
 
-For explicit installed selections, use `ONE_MB_BUILD_JAVA_HOME` (Oracle 25) and `ONE_MB_TEST_JAVA_HOME` (Oracle 27). Both are required on systems without macOS discovery; automatic JDK downloads and fallback vendors are disabled. The installable result is `build/libs/1MB-PlayerShopGuiPlus-v<version>.jar`; the local candidate is `1MB-PlayerShopGuiPlus-v1.42.0-042-j25-26.3.jar`. Use the maintainer's recorded checksum to verify the supplied artifact. Test probes, compile stubs, old NMS handlers, and source archives are not server plugins to install.
+For explicit installed selections, use `ONE_MB_BUILD_JAVA_HOME` (Oracle 25) and `ONE_MB_TEST_JAVA_HOME` (Oracle 27). Both are required on systems without macOS discovery. Automatic JDK downloads and fallback vendors are disabled. The installable result is `build/libs/1MB-PlayerShopGuiPlus-v<version>.jar`. The reviewed 070 release file is `1MB-PlayerShopGuiPlus-v1.43.0-070-j25-26.4.1.jar`. Every new plugin compilation consumes its own build number. Use the maintainer's recorded checksum to verify the supplied artifact. Test probes, compile stubs, old NMS handlers, and source archives are not server plugins to install.
 
 For portable harness checks, run `python3 -m unittest discover -s scripts/tests -v`. After a successful strict build, `python3 scripts/test-dependency-guards.py` proves that tampered checksums, missing locks and incompatible upgrades fail, using offline disposable copies. Linux/macOS/Windows CI runs these tooling/build checks without private player data. Real Paper regression tests still require local Java 27, a prepared matching Paper bootstrap/cache, an already accepted EULA and approved provider jars; real-server coverage is currently macOS only. Tests select free loopback ports and unique directories, default to packaged configuration, accept explicit Java/server/config/provider/probe/output paths, reject stale results and stop timed-out test processes. They never use a gameplay server as their output directory. The three codec/sell/buy probes remain separate from the runtime jar. The obsolete HeadDatabase probe/task and `hdb-*` scenarios were removed in 027; `removed-headdatabase` verifies rejected legacy configuration without a provider jar.
 
-Maintainers must follow the private repository's `docs/DEVELOPMENT-TOOLING.md` before changing Gradle or dependencies. Investigate checksum mismatches against the publisher and the reviewed artifacts before updating verification metadata. Wrapper and distribution checksums came from official Gradle metadata. The compile API remains pinned to 26.3.build.49-alpha.
+Maintainers must follow the private repository's `docs/DEVELOPMENT-TOOLING.md` before changing Gradle or dependencies. Investigate checksum mismatches against the publisher and the reviewed artifacts before updating verification metadata. Wrapper and distribution checksums came from official Gradle metadata. The compile API remains pinned to `26.4.1.build.91-beta`.
 
 ### Fresh installation
 
@@ -769,15 +879,15 @@ Maintainers must follow the private repository's `docs/DEVELOPMENT-TOOLING.md` b
 ### Upgrade an existing market
 
 1. Verify the intended artifact and release behavior on a fresh test copy, including existing listings and unclaimed items.
-2. Stop the target server normally. Back up the installed jar together with the complete `plugins/PlayerShopGUIPlus` directory, configured database, Paper player data (including inventories and market sorting preferences), and the related economy state using the site's established backup procedure.
+2. Stop the target server normally. Back up the installed jar together with the complete `plugins/PlayerShopGUIPlus` directory, configured database, Paper player data (including inventories, sort preferences, saved lists and alerts), and the related economy state using the site's established backup procedure.
 3. Replace the old jar with exactly one maintained jar. Preserve the `PlayerShopGUIPlus` folder, backend, table names, owner identities, configuration, and permission grants. Do not delete the database to make an empty market start.
 4. When upgrading from 001, update scripts/menu links using former roots to `/market` or `/ah`. Review CMI and server command overrides and retire the quantity-inserting `/ah` shortcut when native `/ah` takes over. Verify both roots with real player permissions.
 5. Start normally and check successful plugin enablement and complete market loading. Compare existing listings and unclaimed items with the pre-upgrade state before admitting trades.
-6. Check representative selling, whole/partial buying, cancellation, expiry/claim, permissions, fees, balances, and metadata on the test copy. Include full inventories and a clean restart. Passing startup alone does not verify transactions.
+6. Check selling, whole and partial purchases, relisting, cancellation, expiry, claims, permissions, fees, balances and item metadata on the test copy. Include order funding, partial supply, refunds and pickups, full inventories and a clean restart. Check that outstanding holds persist without replay.
 
-The original shop/player schema and item field format remain compatible. Builds 030 and 036 add recovery journals inside `database.db`; preserve those tables and their holds. No conversion of existing listing payloads is required. Back up the added `market-state.yml` preference, separate `statistics.db` analytics file, `player-names.db` and `player-skins.db` caches with the rest of the plugin data. Build 015 supports SQLite only. Existing SQLite data needs no migration; a MySQL installation must retain its previous jar until a separate offline migration is designed and verified. Fully sold or claimed entries leave the shop store. Build 010 records new activity in a separate analytics file from its displayed start date; it cannot reconstruct earlier sales.
+The original shop/player schema and item field format remain compatible. Keep the full `database.db` including `one_mb_transactions`, `one_mb_claim_batches` and `one_mb_listing_fees`. Preserve all order revisions and fee associations. No conversion of existing listing payloads is required. Back up the added `market-state.yml` preference, separate `statistics.db` analytics file, `player-names.db` and `player-skins.db` caches with the rest of the plugin data. Build 015 supports SQLite only. Existing SQLite data needs no migration; a MySQL installation must retain its previous jar until a separate offline migration is designed and verified. Fully sold or claimed entries leave the shop store. Build 010 records new activity in a separate analytics file from its displayed start date; it cannot reconstruct earlier sales.
 
-For rollback, preserve the then-current jar and data first and follow the maintainer's verified rollback record. An older jar is not automatically safer, and newer Paper item data may not load on an older server. Restoring an old database can erase trades made since that backup; do not restore one just to change command names. Future storage changes require a tested migration and recovery plan.
+**Do not swap in an older jar over the current database.** Older writers cannot maintain the listing fee associations. Never downgrade with pending payments, holds, order liabilities, pickups or unreviewed claims. Preserve the current jar, market, provider and player data together. Reconcile intervening trades and verify a coordinated restore on a stopped private copy before any rollback.
 
 ## Troubleshooting
 
@@ -795,7 +905,9 @@ For rollback, preserve the then-current jar and data first and follow the mainta
 | A custom item looks wrong | Check provider startup and version compatibility, then compare representative metadata on a test copy. |
 | Price text looks wrong | Review number formatting and the separator caveats in the hidden-options section. Enter command prices with a decimal point; display text is not a transaction receipt. |
 | `/market recent` or `/ah recent` fails | Requires 012 and `playershopguiplus.recent` (inherited from base market access). Check external aliases, page syntax and storage errors. A storage error is not an empty history. Since 018, this is personal; staff use `/market admin recent` with its separate grant. |
-| A charge, delivery, or refund needs review | Stop attempts on the affected trade and involve a maintainer. Privately collect time, authoritative player UUIDs, item/quantity, price, messages, and relevant records. |
+| A player cannot find an order pickup | Ask them to open `/market request mine` for orders. `/market unclaimed-items` is for cancelled or expired listings. Check free space and any AutoSell warning. |
+| A player cannot supply an order | Check both base and sell access, ownership, expiry and the requested item. Only exact, eligible items from the main inventory and hotbar count. |
+| A charge, delivery or refund needs review | Stop attempts and ask the player to copy the reference from `/market my-holds` privately. Use `/market admin holds <UUID>` and [check the evidence](#seller-tools-and-staff-triage-in-059) with a maintainer. |
 
 Keep raw logs, databases, player records, credentials, and incident recovery instructions out of public reports. Staff should follow the private recovery record for actual reconciliation. Do not use a display name alone as proof of an account's identity.
 
@@ -866,7 +978,7 @@ Buyers and sellers remain keyed by their stored server UUID. Presentation names 
 
 `plugins/PlayerShopGUIPlus/statistics.db` is a separate local SQLite analytics file. Build 015 removed MySQL support; marketplace storage is SQLite-only. Paper already supplies its driver; no extra plugin or dependency is required. Existing `database.db` shop tables, item serialization, ownership and financial state transitions are unchanged. This is a single-server statistics store; multiple servers are not aggregated.
 
-The file stores compact event IDs, kind, UUIDs, timestamp, material, quantity, amount and provider identity, plus per-seller aggregates. Build 012 adds optional bounded plain-text item names in `stats_sale_details` and the `stats_events_recent` index, retaining the v1 event layout. Names commit with the event/aggregate and duplicate IDs do not replace them. Build 032 adds [structured audit stages](#transaction-audit-032) in `stats_audit` and its coverage start in `stats_audit_meta`, plus an event-time index. It stores no item payloads or credentials. Events and aggregates commit in one SQLite transaction, and duplicate event IDs do not increment totals twice. Decimal arithmetic avoids accumulating binary rounding error in aggregate totals. These are analytics records, not a payment ledger or crash-recovery mechanism for trading.
+The file stores compact event IDs, kind, UUIDs, timestamp, material, quantity, amount and provider identity, plus per-seller aggregates. Build 012 adds optional bounded plain-text item names in `stats_sale_details` and the `stats_events_recent` index, retaining the v1 event layout. Names commit with the event/aggregate and duplicate IDs do not replace them. Build 032 adds [structured audit stages](#transaction-audit-032) in `stats_audit` and its coverage start in `stats_audit_meta`, plus an event-time index. Since 059, the statistics store also records item fingerprints and offline seller status for new completed sales. It stores no item payloads or credentials. Events and aggregates commit in one SQLite transaction, and duplicate event IDs do not increment totals twice. Decimal arithmetic avoids accumulating binary rounding error in aggregate totals. These are analytics records, not a payment ledger or crash-recovery mechanism for trading.
 
 All statistics I/O, sorting and aggregation use a dedicated worker. Historical windows stream the existing events with exact decimal arithmetic, at most 500,000 events or 2.5 seconds of aggregation per read, plus a three-second SQL timeout. If a range exceeds the bound or a read fails, history is labelled unavailable with shorter-window guidance; it is never silently truncated. Current listing snapshots remain available when history storage fails. Read/scan failures do not disable the recorder. Daily totals include only the selected part of a day, and materials combine all metadata variants, so their prices are observed trades, not item valuations or worth suggestions. Only primitive listing snapshots are captured on the server thread; replies return to that thread and recheck permissions/connection. Reports share a five-second cache and a pending computation. Requests have a four-second reply deadline, one pending reply per player, and a global reply bound. Recording is queued with a 1,024-operation bound. A saturated/failed writer logs the problem and reports unavailable/incomplete history; it never reverses or interrupts trading. Correct the cause and cleanly restart to reopen the writer.
 
@@ -1021,7 +1133,7 @@ This is an **observational audit**, not a durable financial recovery ledger. Wri
 
 Reads have a three-second SQL timeout and commands a four-second reply deadline. A five-second cache shares pending reads, with at most 128 cached filter/transaction queries and bounded pending replies. Replies return to the main thread and recheck the sender's permission and connection. Logging uses the existing 1,024-operation queue and fault reporting; a failed writer needs its cause corrected and a clean restart. Read failures do not poison the recorder.
 
-Use a stopped, coordinated jar/market/economy/player-data backup for deployment. Older jars ignore the additive audit tables; keep the file on downgrade and record the audit coverage gap for time spent on an older jar. Never restore stale market/economy data just to restore analytics. The pre-030 collect-all downgrade precautions still apply.
+Use a stopped, coordinated jar/market/economy/player-data backup for deployment. Older jars ignore the additive audit tables; keep the file on downgrade and record the audit coverage gap for time spent on an older jar. Never restore stale market/economy data just to restore analytics. The [order, claim and fee rollback precautions](#upgrade-an-existing-market) still apply.
 
 
 ## Player details and PlaceholderAPI (033)
@@ -1030,7 +1142,7 @@ Build 033 introduced the pastel, non-italic **Your market** head on the main men
 
 Counts are **listing entries**, not individual stack quantities. The general listing limit counts all retained entries, including cancelled and expired listings. The unclaimed limit blocks new listings when reached; it does not delete overflow or older items. Collecting unlisted items frees their slots. These details describe capacity, not a guarantee that a new listing will pass the other selling checks.
 
-The viewer's actual server UUID selects their listings, cached skin and external placeholder context, including Floodgate/Bedrock players. The existing local player/CMI skin cache supplies complete textures; a missing skin remains a plain head. Build 038 observes the connected viewer’s already-present local profile before rendering; live 040 inherits 039’s complete texture-property and signature preservation in memory. Java-client visual acceptance remains pending. Rendering does not wait for database work, query balances or request a remote identity; observed skins retain the existing background persistence path. No new commands, permissions, exported placeholders or storage migration are introduced. Each menu retains its existing access checks; the informational head grants no additional access.
+The viewer's actual server UUID selects their listings, cached skin and external placeholder context, including Floodgate/Bedrock players. The existing local player/CMI skin cache supplies complete textures; a missing skin remains a plain head. The market observes the connected viewer’s existing local profile before rendering and preserves the complete texture property and signature in memory. Java-client visual acceptance remains pending. Rendering does not wait for database work, query balances or request a remote identity; observed skins retain the existing background persistence path. No new commands, permissions, exported placeholders or storage migration are introduced. Each menu retains its existing access checks; the informational head grants no additional access.
 
 ## Menu configuration
 
@@ -1099,4 +1211,4 @@ Expansion callbacks run on the server thread because arbitrary expansions may ac
 
 `/market debug hooks` reports the configured allowlist count, activation/pause state and cache size without printing player values. `/market debug placeholders` documents the six local head tokens and limited external scope.
 
-The integration was tested on macOS Paper 26.3-133 / Java 27 with PlaceholderAPI 2.12.3 and synthetic players/expansions. Individual third-party expansions and human-client appearance still require acceptance. No player data schema changes. Floris confirmed live build 040 and the GUI chat-privacy fix on 14 October; first-menu head visual acceptance remains pending after the failed live 038 check.
+The local build 070 provider checks included PlaceholderAPI 2.12.4-DEV-270 on macOS with Paper 26.4.1 and Java 27. Test individual expansions separately. Graphical first-menu head rendering still requires client verification.

@@ -4012,56 +4012,140 @@ Find a command by name, alias or task. Access depends on your rank and world.
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
       <td><code>/market</code></td>
-      <td>Open the marketplace.</td>
+      <td>Open the player market.</td>
       <td><code>/ah</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
       <td><code>/market info</code></td>
-      <td>Introduction, next step, help and docs.</td>
+      <td>Get an introduction and a link to this guide.</td>
       <td><code>/ah info</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
-      <td><code>/market help</code></td>
-      <td>List commands available to you.</td>
-      <td><code>/ah help</code></td>
+      <td><code>/market help [topic]</code></td>
+      <td>Find commands you can use by task.</td>
+      <td><code>/ah help requests</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
-      <td><code>/market sell &lt;price&gt;</code></td>
-      <td>Immediately list the entire main-hand stack for this total price.</td>
-      <td><code>/ah sell 500</code></td>
+      <td><code>/market request</code></td>
+      <td>Start a buy order and review the total.</td>
+      <td><code>/ah request</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
-      <td><code>/market sell</code></td>
-      <td>Open the selling wizard when enabled; otherwise show usage.</td>
-      <td><code>/ah sell</code></td>
+      <td><code>/market request &lt;material&gt; [quantity] [total]</code></td>
+      <td>Preview a bid for a specific item.</td>
+      <td><code>/ah request stone_bricks 5000 1250</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
-      <td><code>/market sell &lt;quantity&gt; &lt;price&gt;</code></td>
-      <td>Offer an explicit quantity from your hand, using the configured direct/wizard behavior.</td>
-      <td><code>/ah sell 16 800</code></td>
+      <td><code>/market request browse [material]</code></td>
+      <td>Find other players’ orders to supply.</td>
+      <td><code>/ah request browse held</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market request mine</code></td>
+      <td>Collect deliveries or cancel the unfilled part.</td>
+      <td><code>/ah request mine</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
       <td><code>/market search &lt;material or keyword&gt;</code></td>
-      <td>Search vanilla materials; Tab suggests material names only.</td>
+      <td>Search for materials by name.</td>
       <td><code>/ah search blue</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
       <td><code>/market &lt;name&gt;</code></td>
-      <td>Open a locally known player's shop using their real full username.</td>
+      <td>Open a shop using the player’s real username, including any Bedrock prefix.</td>
       <td><code>/ah Steve</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="/ah">
       <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market price-history [material] [period]</code></td>
+      <td>Check completed sales for a plain or held item.</td>
+      <td><code>/ah price-history held 7d</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market sell</code></td>
+      <td>Open the selling wizard when enabled.</td>
+      <td><code>/ah sell</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market sell &lt;price&gt;</code></td>
+      <td>Immediately list the whole held stack for this total.</td>
+      <td><code>/ah sell 80.50</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market sell &lt;quantity&gt; &lt;price&gt;</code></td>
+      <td>Sell a specific quantity. This can list immediately.</td>
+      <td><code>/ah sell 16 800</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market my-shop</code></td>
+      <td>Check active listings, free slots and returns.</td>
+      <td><code>/ah my-shop</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market my-shop sales</code></td>
+      <td>See seven days of gross sales and recent offline sales.</td>
+      <td><code>/ah my-shop sales</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market unclaimed-items</code></td>
+      <td>Collect returns or review an expired listing for relisting.</td>
+      <td><code>/ah unclaimed-items</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market shop-tools</code></td>
+      <td>Open your private lists, alerts and market shortcuts.</td>
+      <td><code>/ah shop-tools</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market favourite-shops</code></td>
+      <td>Revisit a shop you starred.</td>
+      <td><code>/ah favourite-shops</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market watch-list</code></td>
+      <td>Browse offers for watched materials.</td>
+      <td><code>/ah watch-list</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market shopping-list</code></td>
+      <td>Check your building targets and find offers.</td>
+      <td><code>/ah shopping-list</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market shop-alerts</code></td>
+      <td>Manage online alerts for materials and shops.</td>
+      <td><code>/ah shop-alerts</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
       <td><code>/market recent [sales|<wbr />purchases] [page]</code></td>
-      <td>Show your own completed sales and purchases.</td>
+      <td>See your own sales and purchases.</td>
       <td><code>/ah recent purchases 2</code></td>
+    </tr>
+    <tr data-category="Other Server Features" data-aliases="/ah">
+      <td><a href="../other-server-features/player-shop-gui-plus/">PlayerShopGUIPlus</a></td>
+      <td><code>/market my-holds [page]</code></td>
+      <td>Check waiting actions and copy private review references.</td>
+      <td><code>/ah my-holds</code></td>
     </tr>
     <tr data-category="Other Server Features" data-aliases="">
       <td><a href="../other-server-features/plotsquared/">PlotSquared</a></td>
